@@ -1,0 +1,15 @@
+{
+  "name": "vlink-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VLink roadside assistance and vehicle service platform backend (Supabase + Edge Functions)",
+  "scripts": {
+    "test": "node --test tests/e2e.test.mjs",
+    "test:functions": "node --test tests/edge-functions.test.mjs",
+    "test:all": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4"
+  }
+}

@@ -1,0 +1,33 @@
+name: Daily Database Backup (pg_dump)
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create pg_dump backup (PostgreSQL 17)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret is not set" >&2
+            exit 1
+          fi
+          mkdir -p backups
+          STAMP=$(date -u +"%Y%m%dT%H%M%SZ")
+          docker run --rm -e SUPABASE_DB_URL="$SUPABASE_DB_URL" postgres:17-alpine \
+            sh -c 'pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --format=plain' \
+            | gzip > "backups/vlink-${STAMP}.sql.gz"
+          ls -lh "backups/vlink-${STAMP}.sql.gz"
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vlink-db-backup-${{ github.run_number }}
+          path: backups/*.sql.gz
+          retention-days: 30
