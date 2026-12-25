@@ -43,7 +43,11 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
         run: >-
           flutter build web --release
+<<<<<<< HEAD
           --base-href "/${{ github.event.repository.name }}/"
+=======
+          --base-href "/"
+>>>>>>> parent of 42499bd (Revert "Merge pull request #1 from TheNoirMan/integrate-admin")
           --dart-define=ENV=prod
           --dart-define=SUPABASE_URL="$SUPABASE_URL"
           --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
