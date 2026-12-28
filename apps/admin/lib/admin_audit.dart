@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:vlink_core/stitch_theme.dart';
 
 import 'admin_navigation.dart';
 
 class AdminAudit extends StatefulWidget {
   const AdminAudit({super.key});
+
   @override
   State<AdminAudit> createState() => _AdminAuditState();
 }
@@ -12,6 +14,7 @@ class AdminAudit extends StatefulWidget {
 class _AdminAuditState extends State<AdminAudit> {
   List<Map<String, dynamic>> rows = const [];
   bool loading = true;
+
   @override
   void initState() {
     super.initState();
@@ -37,62 +40,65 @@ class _AdminAuditState extends State<AdminAudit> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('Audit log'),
-      actions: const [AdminNavigationActions()],
-    ),
-    body: loading
-        ? const Center(child: CircularProgressIndicator())
-        : RefreshIndicator(
-            onRefresh: load,
-            child: rows.isEmpty
-                ? ListView(
-                    padding: EdgeInsets.all(20),
-                    children: [
-                      SizedBox(height: 120),
-                      Card(
-                        child: Padding(
-                          padding: EdgeInsets.all(28),
+  Widget build(BuildContext context) {
+    return AdminShell(
+      currentRoute: '/audit',
+      title: 'Audit log',
+      subtitle: 'Administrative actions and review history',
+      headerActions: IconButton(
+        tooltip: 'Refresh',
+        onPressed: load,
+        icon: const Icon(Icons.refresh),
+      ),
+      body: loading
+          ? const Center(child: CircularProgressIndicator())
+          : RefreshIndicator(
+              onRefresh: load,
+              child: rows.isEmpty
+                  ? ListView(
+                      padding: const EdgeInsets.all(StitchSpacing.xl),
+                      children: const [
+                        AdminCard(child: Text('No audit events yet.')),
+                      ],
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.all(StitchSpacing.xl),
+                      children: [
+                        AdminCard(
+                          padding: EdgeInsets.zero,
                           child: Column(
                             children: [
-                              Icon(Icons.fact_check_outlined, size: 44),
-                              SizedBox(height: 12),
-                              Text('No audit events yet'),
-                              Text('Administrative actions will appear here.'),
+                              for (var i = 0; i < rows.length; i++) ...[
+                                ListTile(
+                                  leading: const Icon(Icons.history_outlined),
+                                  title: Text(
+                                    rows[i]['action']?.toString() ?? 'Action',
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  subtitle: Text(
+                                    '${rows[i]['target_type'] ?? ''} ${rows[i]['target_id'] ?? ''}',
+                                    style:
+                                        Theme.of(context).textTheme.labelSmall,
+                                  ),
+                                  trailing: Text(
+                                    (rows[i]['created_at'] ?? '')
+                                        .toString()
+                                        .split('T')
+                                        .first,
+                                    style:
+                                        Theme.of(context).textTheme.labelSmall,
+                                  ),
+                                ),
+                                if (i < rows.length - 1)
+                                  const Divider(height: 1),
+                              ],
                             ],
                           ),
                         ),
-                      ),
-                    ],
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: rows.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 8),
-                    itemBuilder: (_, i) {
-                      final r = rows[i];
-                      return Card(
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          side: BorderSide(
-                            color: Theme.of(context).colorScheme.outlineVariant,
-                          ),
-                        ),
-                        child: ListTile(
-                          leading: const Icon(Icons.history_outlined),
-                          title: Text(r['action'] ?? 'Action'),
-                          subtitle: Text(
-                            '${r['target_type'] ?? ''} ${r['target_id'] ?? ''}',
-                          ),
-                          trailing: Text(
-                            (r['created_at'] ?? '').toString().substring(0, 10),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-          ),
-  );
+                      ],
+                    ),
+            ),
+    );
+  }
 }

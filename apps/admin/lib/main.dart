@@ -35,8 +35,28 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const AdminForgotPassword(),
       ),
       GoRoute(path: '/', builder: (_, _) => const AdminDashboard()),
+      GoRoute(
+        path: '/mechanics',
+        builder: (_, _) => const AdminRecords(initialSection: AdminRecordSection.mechanics),
+      ),
+      GoRoute(
+        path: '/requests',
+        builder: (_, _) => const AdminRecords(initialSection: AdminRecordSection.requests),
+      ),
+      GoRoute(
+        path: '/customers',
+        builder: (_, _) => const AdminRecords(initialSection: AdminRecordSection.customers),
+      ),
+      GoRoute(
+        path: '/reviews',
+        builder: (_, _) => const AdminRecords(initialSection: AdminRecordSection.reviews),
+      ),
       GoRoute(path: '/records', builder: (_, _) => const AdminRecords()),
       GoRoute(path: '/finance', builder: (_, _) => const AdminFinance()),
+      GoRoute(
+        path: '/mismatch',
+        builder: (_, _) => const AdminFinance(initialMismatchOnly: true),
+      ),
       GoRoute(path: '/audit', builder: (_, _) => const AdminAudit()),
       GoRoute(path: '/services', builder: (_, _) => const AdminServices()),
       GoRoute(path: '/settings', builder: (_, _) => const AdminSettings()),
