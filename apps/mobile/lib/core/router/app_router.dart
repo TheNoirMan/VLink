@@ -361,11 +361,15 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
           sections: [
             SettingsInfoSection(
               'Cancellation',
-              'Cancellation is free before the mechanic arrives. After GPS-verified arrival, a distance-based convenience fee may apply and is shown before confirmation.',
+              'Customers can cancel free before GPS-verified mechanic arrival. After arrival, a distance-based convenience fee (₹20 base + ₹5/km, max ₹80) applies.',
             ),
             SettingsInfoSection(
               'Refunds',
-              'Online payment outcomes are confirmed by the server. Contact support with the job reference for a payment or refund question.',
+              'Verified duplicate or excess online Razorpay payments are refunded to the original payment method within 5–7 business days. Contact hello.skiit@gmail.com or open Support with your job reference.',
+            ),
+            SettingsInfoSection(
+              'Terms & Privacy',
+              'View the full Terms of Service and Privacy Policy in Settings → Support & legal.',
             ),
           ],
         ),

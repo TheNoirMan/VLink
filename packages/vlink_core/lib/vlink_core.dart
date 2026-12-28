@@ -3,6 +3,7 @@ export 'src/config/env_config.dart';
 export 'src/data/supabase_rpc.dart';
 export 'src/errors/app_error.dart';
 export 'src/errors/error_localizer.dart';
+export 'src/legal/legal_documents.dart';
 export 'src/models/catalog.dart';
 export 'src/models/engagement_and_money.dart';
 export 'src/models/enums.dart';

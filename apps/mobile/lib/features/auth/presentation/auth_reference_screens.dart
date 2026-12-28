@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,7 @@ class _SignUpReferenceScreenState extends ConsumerState<SignUpReferenceScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirmPassword = TextEditingController();
-  bool _acceptedTerms = true;
+  bool _acceptedTerms = false;
   bool _busy = false;
 
   @override
@@ -139,9 +140,38 @@ class _SignUpReferenceScreenState extends ConsumerState<SignUpReferenceScreen> {
                     value: _acceptedTerms,
                     onChanged: (v) =>
                         setState(() => _acceptedTerms = v ?? false),
-                    title: Text(
-                      'I agree to VLink Terms of Service and Privacy Policy',
-                      style: Theme.of(context).textTheme.labelSmall,
+                    title: Text.rich(
+                      TextSpan(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: StitchColors.onSurface,
+                            ),
+                        children: [
+                          const TextSpan(text: 'I agree to the '),
+                          TextSpan(
+                            text: 'Terms of Service',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
+                              color: StitchColors.onSurface,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () => context.push('/settings/terms'),
+                          ),
+                          const TextSpan(text: ' and '),
+                          TextSpan(
+                            text: 'Privacy Policy',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
+                              color: StitchColors.onSurface,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap =
+                                  () => context.push('/settings/privacy'),
+                          ),
+                          const TextSpan(text: '.'),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: StitchSpacing.md),
