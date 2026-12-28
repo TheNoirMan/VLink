@@ -138,20 +138,13 @@ class _AdminSidebar extends StatelessWidget {
             padding: const EdgeInsets.all(StitchSpacing.lg),
             child: Row(
               children: [
-                Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(
-                    color: StitchColors.primary,
-                    borderRadius: BorderRadius.circular(StitchRadii.md),
-                    border: Border.all(color: StitchColors.onPrimary),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'V',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: StitchColors.onPrimary,
-                    ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(StitchRadii.md),
+                  child: Image.asset(
+                    'assets/admin_icon.png',
+                    width: 38,
+                    height: 38,
+                    fit: BoxFit.cover,
                   ),
                 ),
                 const SizedBox(width: StitchSpacing.md),

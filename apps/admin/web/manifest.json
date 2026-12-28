@@ -1,11 +1,11 @@
 {
-    "name": "vlink_admin",
-    "short_name": "vlink_admin",
+    "name": "VLink Admin",
+    "short_name": "VLink Admin",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F6FAFA",
+    "theme_color": "#85CED1",
+    "description": "VLink Admin Operations Console",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

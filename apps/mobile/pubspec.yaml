@@ -56,7 +56,6 @@ dependencies:
   url_launcher: ^6.3.3
   connectivity_plus: ^7.3.2
   sentry_flutter: ^10.8.0
-  video_player: ^2.10.0
   intl: ^0.20.3
   shared_preferences: ^2.3.0
   flutter_localizations:
@@ -84,8 +83,6 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - assets/videos/vlink_road.mp4
-    - assets/images/vlink_app_icon.png
     - assets/images/no_internet.jpg
 
   # To add assets to your application, add an assets section, like this:
