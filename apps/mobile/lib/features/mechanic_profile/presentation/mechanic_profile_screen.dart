@@ -192,6 +192,14 @@ class _MechanicProfileScreenState extends ConsumerState<MechanicProfileScreen> {
               ],
             ),
           ),
+          const SizedBox(height: StitchSpacing.lg),
+          StitchButton(
+            label: VLinkLocalizations.of(context).signOut,
+            icon: Icons.logout,
+            variant: StitchButtonVariant.secondary,
+            onPressed: () =>
+                ref.read(sessionControllerProvider.notifier).signOut(),
+          ),
           const SizedBox(height: StitchSpacing.xl),
           Text(
             'Customer reviews',

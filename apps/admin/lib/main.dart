@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/stitch_theme.dart';
 import 'package:vlink_core/vlink_core.dart';
@@ -15,6 +18,76 @@ import 'admin_records.dart';
 import 'admin_services.dart';
 import 'admin_settings.dart';
 import 'admin_support.dart';
+
+final adminThemeModeProvider =
+    NotifierProvider<AdminThemeModeNotifier, ThemeMode>(
+      AdminThemeModeNotifier.new,
+    );
+
+class AdminThemeModeNotifier extends Notifier<ThemeMode> {
+  static const _prefKey = 'vlink_admin_theme_mode';
+
+  @override
+  ThemeMode build() {
+    Future.microtask(_load);
+    return ThemeMode.system;
+  }
+
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_prefKey);
+      if (saved == 'light') state = ThemeMode.light;
+      if (saved == 'dark') state = ThemeMode.dark;
+      if (saved == 'system') state = ThemeMode.system;
+    } catch (_) {}
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    state = mode;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefKey, mode.name);
+    } catch (_) {}
+  }
+}
+
+final adminLocaleProvider = NotifierProvider<AdminLocaleNotifier, Locale>(
+  AdminLocaleNotifier.new,
+);
+
+class AdminLocaleNotifier extends Notifier<Locale> {
+  static const _prefKey = 'vlink_admin_locale';
+
+  @override
+  Locale build() {
+    Future.microtask(_load);
+    return const Locale('en');
+  }
+
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_prefKey);
+      if (saved == 'en' || saved == 'ta' || saved == 'te') {
+        state = Locale(saved!);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> setLocale(Locale locale) async {
+    final code = switch (locale.languageCode) {
+      'ta' => 'ta',
+      'te' => 'te',
+      _ => 'en',
+    };
+    state = Locale(code);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefKey, code);
+    } catch (_) {}
+  }
+}
 
 final adminRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -91,12 +164,16 @@ class VLinkAdminApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(adminRouterProvider);
+    final themeMode = ref.watch(adminThemeModeProvider);
+    final locale = ref.watch(adminLocaleProvider);
 
     return MaterialApp.router(
       title: 'VLink Admin',
       debugShowCheckedModeBanner: false,
       theme: VLinkStitchTheme.light(),
-      themeMode: ThemeMode.light,
+      darkTheme: VLinkStitchTheme.dark(),
+      themeMode: themeMode,
+      locale: locale,
       supportedLocales: VLinkLocalizations.supportedLocales,
       localizationsDelegates: VLinkLocalizations.localizationsDelegates,
       routerConfig: router,

@@ -28,11 +28,13 @@ class CustomerShell extends ConsumerStatefulWidget {
   ConsumerState<CustomerShell> createState() => _CustomerShellState();
 }
 
-class _CustomerShellState extends ConsumerState<CustomerShell> {
+class _CustomerShellState extends ConsumerState<CustomerShell>
+    with WidgetsBindingObserver {
   int _tabIndex = 0;
   _MapFilterCategory _selectedFilter = _MapFilterCategory.all;
   GeoPoint _userCenter = LocationService.defaultFallbackChennai;
   bool _hasLocationPermission = true;
+  bool _hasResolvedUserCenter = false;
   String? _locationLabel;
   int _unreadNotifications = 0;
   String? _lastServiceSummary;
@@ -40,18 +42,28 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
   List<CategoryPlace> _evPlaces = const [];
   List<CategoryPlace> _mechanicPlaces = const [];
   PointAnnotationManager? _pinManager;
+  MapboxMap? _mapboxMap;
   final ViewportController _viewportController = ViewportController();
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     Future.microtask(_initHomeData);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _viewportController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_hasLocationPermission) {
+      unawaited(_locateUser());
+    }
   }
 
   Future<void> _initHomeData() async {
@@ -62,27 +74,63 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
     ]);
   }
 
-  Future<void> _locateUser() async {
-    final res = await ref.read(locationServiceProvider).getCurrentOrFallback();
+  Future<void> _moveCameraTo(GeoPoint point, {bool animate = true}) async {
+    final target = Point(coordinates: Position(point.lng, point.lat));
+    final map = _mapboxMap;
+    if (map != null) {
+      final opts = CameraOptions(center: target, zoom: 14.5);
+      if (animate) {
+        await map.easeTo(opts, MapAnimationOptions(duration: 280));
+      } else {
+        await map.setCamera(opts);
+      }
+      return;
+    }
+    _viewportController.moveTo(CameraViewportState(center: target, zoom: 14.5));
+  }
+
+  Future<void> _locateUser({bool refreshPins = true}) async {
+    final locService = ref.read(locationServiceProvider);
+    final fast = await locService.getLastKnownIfPermitted();
+    if (fast != null && mounted) {
+      setState(() {
+        _userCenter = fast.point;
+        _hasLocationPermission = true;
+        _hasResolvedUserCenter = true;
+      });
+      unawaited(_moveCameraTo(fast.point, animate: false));
+    }
+
+    final res = await locService.getCurrentOrFallback();
     if (!mounted) return;
     setState(() {
       _userCenter = res.point;
       _hasLocationPermission = res.hasPermission;
+      _hasResolvedUserCenter = res.hasPermission;
     });
     if (res.hasPermission) {
-      _viewportController.moveTo(
-        CameraViewportState(
-          center: Point(coordinates: Position(res.point.lng, res.point.lat)),
-          zoom: 14.5,
-        ),
-      );
-      final address = await ref
-          .read(mapboxRestServiceProvider)
-          .reverseGeocodeAreaTown(res.point);
-      if (!mounted) return;
-      setState(() => _locationLabel = address);
-      unawaited(_loadMapPins(res.point));
+      unawaited(_moveCameraTo(res.point, animate: fast != null));
+      unawaited(_syncMapAnnotations());
+      if (refreshPins || _locationLabel == null) {
+        final address = await ref
+            .read(mapboxRestServiceProvider)
+            .reverseGeocodeAreaTown(res.point);
+        if (!mounted) return;
+        setState(() => _locationLabel = address);
+      }
+      if (refreshPins) {
+        unawaited(_loadMapPins(res.point));
+      }
     }
+  }
+
+  Future<void> _recenterMap() async {
+    if (_hasLocationPermission && _hasResolvedUserCenter) {
+      unawaited(_moveCameraTo(_userCenter, animate: true));
+      unawaited(_locateUser(refreshPins: false));
+      return;
+    }
+    await _locateUser();
   }
 
   Future<void> _loadMapPins(GeoPoint center) async {
@@ -134,6 +182,10 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
   }
 
   Future<void> _onMapCreated(MapboxMap map) async {
+    _mapboxMap = map;
+    if (_hasLocationPermission && _hasResolvedUserCenter) {
+      unawaited(_moveCameraTo(_userCenter, animate: false));
+    }
     await Future.wait([
       map.scaleBar.updateSettings(ScaleBarSettings(enabled: false)),
       map.compass.updateSettings(CompassSettings(enabled: false)),
@@ -381,17 +433,20 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
   }
 
   Future<void> _enableLocation() async {
-    await _locateUser();
-    if (!mounted || _hasLocationPermission) return;
     final serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       await Geolocator.openLocationSettings();
       return;
     }
-    final perm = await Geolocator.checkPermission();
+    var perm = await Geolocator.checkPermission();
+    if (perm == LocationPermission.denied) {
+      perm = await Geolocator.requestPermission();
+    }
     if (perm == LocationPermission.deniedForever) {
       await Geolocator.openAppSettings();
+      return;
     }
+    await _locateUser();
   }
 
   Future<void> _loadUnreadNotifications() async {
@@ -792,7 +847,7 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                       child: StitchIconButton(
                         icon: Icons.my_location,
                         tooltip: l10n.recenterMap,
-                        onPressed: _locateUser,
+                        onPressed: _recenterMap,
                       ),
                     ),
                     const SizedBox(height: StitchSpacing.sm),

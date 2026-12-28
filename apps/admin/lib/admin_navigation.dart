@@ -23,20 +23,21 @@ class AdminShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final width = MediaQuery.sizeOf(context).width;
     final isDesktop = width >= 900;
 
     return Scaffold(
-      backgroundColor: StitchColors.surface,
+      backgroundColor: scheme.surface,
       drawer: isDesktop ? null : Drawer(child: _AdminSidebar(currentRoute: currentRoute)),
       appBar: isDesktop
           ? null
           : AppBar(
-              backgroundColor: StitchColors.card,
+              backgroundColor: scheme.surfaceContainerLowest,
               title: Text(title),
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(1),
-                child: Container(height: 1, color: StitchColors.outlineVariant),
+                child: Container(height: 1, color: scheme.outlineVariant),
               ),
             ),
       body: SafeArea(
@@ -57,10 +58,10 @@ class AdminShell extends StatelessWidget {
                       horizontal: StitchSpacing.xl,
                       vertical: StitchSpacing.lg,
                     ),
-                    decoration: const BoxDecoration(
-                      color: StitchColors.surface,
+                    decoration: BoxDecoration(
+                      color: scheme.surface,
                       border: Border(
-                        bottom: BorderSide(color: StitchColors.outlineVariant),
+                        bottom: BorderSide(color: scheme.outlineVariant),
                       ),
                     ),
                     child: Wrap(
@@ -125,10 +126,11 @@ class _AdminSidebar extends StatelessWidget {
       ('Settings', Icons.settings_outlined, '/settings'),
     ];
 
+    final scheme = Theme.of(context).colorScheme;
     return Container(
-      decoration: const BoxDecoration(
-        color: StitchColors.card,
-        border: Border(right: BorderSide(color: StitchColors.outlineVariant)),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        border: Border(right: BorderSide(color: scheme.outlineVariant)),
       ),
       child: Column(
         children: [
@@ -281,8 +283,8 @@ class _NavTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
                       color: active
-                          ? StitchColors.onPrimaryContainer
-                          : StitchColors.onSurface,
+                          ? Theme.of(context).colorScheme.onPrimaryContainer
+                          : Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -314,12 +316,13 @@ class AdminCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final content = Container(
       decoration: BoxDecoration(
-        color: backgroundColor ?? StitchColors.card,
+        color: backgroundColor ?? scheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(StitchRadii.md),
         border: Border.all(
-          color: borderColor ?? StitchColors.outlineVariant,
+          color: borderColor ?? scheme.outlineVariant,
         ),
         boxShadow: const [
           BoxShadow(

@@ -57,6 +57,9 @@ class VLinkLocalizationsTa extends VLinkLocalizations {
   String get languageTamil => 'தமிழ்';
 
   @override
+  String get languageTelugu => 'తెలుగు';
+
+  @override
   String get welcomeHeadline => 'நீங்கள் எங்கிருந்தாலும் விரைவான சாலையோர உதவி';
 
   @override
@@ -521,7 +524,7 @@ class VLinkLocalizationsTa extends VLinkLocalizations {
   String get messageUser => 'செய்தி';
 
   @override
-  String etaMinutes(int mins, String km) {
+  String etaMinutes(int mins, String km, Object minutes) {
     return '$mins நிமிடம் · $km கி.மீ';
   }
 

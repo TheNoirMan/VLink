@@ -7,7 +7,7 @@ import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/core/router/app_router.dart';
 import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
 import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
-import 'package:vlink_mobile/main.dart' show localeProvider;
+import 'package:vlink_mobile/main.dart' show localeProvider, themeModeProvider;
 
 /// Settings screen matching `CustomerSettings.html` and `PartnerSettings.html`.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -51,10 +51,33 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  String _languageLabel(String code) {
+    switch (code) {
+      case 'ta':
+        return 'தமிழ் (Tamil)';
+      case 'te':
+        return 'తెలుగు (Telugu)';
+      default:
+        return 'English';
+    }
+  }
+
+  String _themeLabel(ThemeMode mode) {
+    switch (mode) {
+      case ThemeMode.light:
+        return 'Bright';
+      case ThemeMode.dark:
+        return 'Dark';
+      case ThemeMode.system:
+        return 'System default';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
     final session = ref.watch(sessionControllerProvider);
     final isPartner = session.mechanic != null;
     final phone = session.profile?.phone?.trim();
@@ -153,10 +176,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 _SettingsRow(
                   icon: Icons.translate_outlined,
                   title: 'Language',
-                  subtitle: locale.languageCode == 'ta'
-                      ? 'தமிழ் (Tamil)'
-                      : 'English',
+                  subtitle: _languageLabel(locale.languageCode),
                   onTap: () => context.push('/settings/language'),
+                ),
+                const Divider(height: 1),
+                _SettingsRow(
+                  icon: Icons.brightness_6_outlined,
+                  title: 'Appearance',
+                  subtitle: _themeLabel(themeMode),
+                  onTap: () => context.push('/settings/theme'),
                 ),
                 const Divider(height: 1),
                 _SettingsRow(

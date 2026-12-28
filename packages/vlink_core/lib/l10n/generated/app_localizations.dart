@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_ta.dart';
+import 'app_localizations_te.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +97,7 @@ abstract class VLinkLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('ta'),
+    Locale('te'),
   ];
 
   /// No description provided for @appTitle.
@@ -187,6 +189,12 @@ abstract class VLinkLocalizations {
   /// In en, this message translates to:
   /// **'தமிழ்'**
   String get languageTamil;
+
+  /// No description provided for @languageTelugu.
+  ///
+  /// In en, this message translates to:
+  /// **'తెలుగు'**
+  String get languageTelugu;
 
   /// No description provided for @welcomeHeadline.
   ///
@@ -1014,7 +1022,7 @@ abstract class VLinkLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{mins} min · {km} km'**
-  String etaMinutes(int mins, String km);
+  String etaMinutes(int mins, String km, Object minutes);
 
   /// No description provided for @iveArrived.
   ///
@@ -1912,7 +1920,7 @@ class _VLinkLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'ta'].contains(locale.languageCode);
+      <String>['en', 'ta', 'te'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_VLinkLocalizationsDelegate old) => false;
@@ -1925,6 +1933,8 @@ VLinkLocalizations lookupVLinkLocalizations(Locale locale) {
       return VLinkLocalizationsEn();
     case 'ta':
       return VLinkLocalizationsTa();
+    case 'te':
+      return VLinkLocalizationsTe();
   }
 
   throw FlutterError(

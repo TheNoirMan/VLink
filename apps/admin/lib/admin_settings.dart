@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/stitch_theme.dart';
 
 import 'admin_navigation.dart';
+import 'main.dart' show adminLocaleProvider, adminThemeModeProvider;
 
 /// Admin Settings matching `stitch-screens/admin/admin-settings/Settings.html`.
-class AdminSettings extends StatefulWidget {
+class AdminSettings extends ConsumerStatefulWidget {
   const AdminSettings({super.key});
 
   @override
-  State<AdminSettings> createState() => _AdminSettingsState();
+  ConsumerState<AdminSettings> createState() => _AdminSettingsState();
 }
 
-class _AdminSettingsState extends State<AdminSettings> {
+class _AdminSettingsState extends ConsumerState<AdminSettings> {
   final _commissionCtrl = TextEditingController();
   final _feeBaseCtrl = TextEditingController();
   final _feePerKmCtrl = TextEditingController();
@@ -173,6 +175,75 @@ class _AdminSettingsState extends State<AdminSettings> {
                                   ),
                                 ),
                               ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: StitchSpacing.xl),
+                      AdminCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Appearance & language',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: StitchSpacing.md),
+                            Text(
+                              'Theme',
+                              style: Theme.of(context).textTheme.labelMedium,
+                            ),
+                            const SizedBox(height: StitchSpacing.xs),
+                            SegmentedButton<ThemeMode>(
+                              segments: const [
+                                ButtonSegment(
+                                  value: ThemeMode.light,
+                                  icon: Icon(Icons.light_mode_outlined),
+                                  label: Text('Bright'),
+                                ),
+                                ButtonSegment(
+                                  value: ThemeMode.dark,
+                                  icon: Icon(Icons.dark_mode_outlined),
+                                  label: Text('Dark'),
+                                ),
+                                ButtonSegment(
+                                  value: ThemeMode.system,
+                                  icon: Icon(Icons.brightness_auto_outlined),
+                                  label: Text('System'),
+                                ),
+                              ],
+                              selected: {ref.watch(adminThemeModeProvider)},
+                              onSelectionChanged: (s) => ref
+                                  .read(adminThemeModeProvider.notifier)
+                                  .setThemeMode(s.first),
+                            ),
+                            const SizedBox(height: StitchSpacing.lg),
+                            Text(
+                              'Language',
+                              style: Theme.of(context).textTheme.labelMedium,
+                            ),
+                            const SizedBox(height: StitchSpacing.xs),
+                            SegmentedButton<String>(
+                              segments: const [
+                                ButtonSegment(
+                                  value: 'en',
+                                  label: Text('English'),
+                                ),
+                                ButtonSegment(
+                                  value: 'ta',
+                                  label: Text('தமிழ்'),
+                                ),
+                                ButtonSegment(
+                                  value: 'te',
+                                  label: Text('తెలుగు'),
+                                ),
+                              ],
+                              selected: {
+                                ref.watch(adminLocaleProvider).languageCode,
+                              },
+                              onSelectionChanged: (s) => ref
+                                  .read(adminLocaleProvider.notifier)
+                                  .setLocale(Locale(s.first)),
                             ),
                           ],
                         ),

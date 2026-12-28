@@ -31,6 +31,7 @@ import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart
 import 'package:vlink_mobile/features/settings/presentation/change_password_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/delete_account_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/language_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/theme_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/notification_settings_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_info_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/legal_documents_screen.dart';
@@ -344,6 +345,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/language',
         builder: (_, _) => const LanguageScreen(),
+      ),
+      GoRoute(
+        path: '/settings/theme',
+        builder: (_, _) => const ThemeScreen(),
       ),
       GoRoute(
         path: '/settings/notifications',

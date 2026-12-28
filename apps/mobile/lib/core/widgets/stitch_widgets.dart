@@ -29,8 +29,9 @@ class StitchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = backgroundColor ?? StitchColors.card;
-    final border = borderColor ?? StitchColors.outlineVariant;
+    final scheme = Theme.of(context).colorScheme;
+    final bg = backgroundColor ?? scheme.surfaceContainerLowest;
+    final border = borderColor ?? scheme.outlineVariant;
     final content = Container(
       decoration: BoxDecoration(
         color: bg,
@@ -83,35 +84,36 @@ class StitchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final effectiveHeight = minHeight < StitchSizes.minButtonHeight
         ? StitchSizes.minButtonHeight
         : minHeight;
 
     final (bg, fg, border) = switch (variant) {
       StitchButtonVariant.primary => (
-        StitchColors.primary,
-        StitchColors.onPrimary,
-        StitchColors.onPrimary,
+        scheme.primary,
+        scheme.onPrimary,
+        scheme.primary,
       ),
       StitchButtonVariant.dark => (
-        StitchColors.onSurface,
-        StitchColors.card,
-        StitchColors.onSurface,
+        scheme.onSurface,
+        scheme.surface,
+        scheme.onSurface,
       ),
       StitchButtonVariant.secondary => (
-        StitchColors.card,
-        StitchColors.onCard,
-        StitchColors.outline,
+        scheme.surfaceContainerLowest,
+        scheme.onSurface,
+        scheme.outline,
       ),
       StitchButtonVariant.danger => (
-        StitchColors.danger,
-        StitchColors.onDanger,
-        StitchColors.danger,
+        scheme.error,
+        scheme.onError,
+        scheme.error,
       ),
       StitchButtonVariant.dangerOutline => (
-        StitchColors.card,
-        StitchColors.danger,
-        StitchColors.danger,
+        scheme.surfaceContainerLowest,
+        scheme.error,
+        scheme.error,
       ),
     };
 
@@ -211,7 +213,7 @@ class StitchIconButton extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(radius),
                 border: Border.all(
-                  color: StitchColors.outline,
+                  color: Theme.of(context).colorScheme.outline,
                   width: StitchSizes.borderWidth,
                 ),
                 boxShadow: const [
@@ -225,7 +227,11 @@ class StitchIconButton extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  Icon(icon, size: 22, color: StitchColors.onSurface),
+                  Icon(
+                    icon,
+                    size: 22,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
                   if (showBadgeDot)
                     Positioned(
                       top: 9,
@@ -396,13 +402,14 @@ class StitchFloatingNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(StitchSpacing.xs),
       decoration: BoxDecoration(
-        color: StitchColors.card,
+        color: scheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(StitchRadii.pill),
         border: Border.all(
-          color: StitchColors.outline,
+          color: scheme.outline,
           width: StitchSizes.borderWidth,
         ),
         boxShadow: const [
@@ -444,10 +451,11 @@ class _NavPillItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bg = selected ? StitchColors.primaryContainer : Colors.transparent;
+    final scheme = Theme.of(context).colorScheme;
+    final bg = selected ? scheme.primaryContainer : Colors.transparent;
     final fg = selected
-        ? StitchColors.onPrimaryContainer
-        : StitchColors.onSurfaceMuted;
+        ? scheme.onPrimaryContainer
+        : scheme.onSurfaceVariant;
 
     return Material(
       color: bg,
@@ -503,8 +511,9 @@ class StitchStickyHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
-      color: StitchColors.card,
+      color: scheme.surfaceContainerLowest,
       padding: const EdgeInsets.symmetric(
         horizontal: StitchSpacing.pageMargin,
         vertical: StitchSpacing.md,
@@ -568,8 +577,9 @@ class StitchScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: backgroundColor ?? StitchColors.surface,
+      backgroundColor: backgroundColor ?? scheme.surface,
       body: SafeArea(
         child: Column(
           children: [

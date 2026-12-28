@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
@@ -23,28 +24,80 @@ final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
 );
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {
+  static const _prefKey = 'vlink_theme_mode';
+
   @override
-  ThemeMode build() => ThemeMode.system;
-  void setDark(bool dark) => state = dark ? ThemeMode.dark : ThemeMode.light;
+  ThemeMode build() {
+    Future.microtask(_load);
+    return ThemeMode.system;
+  }
+
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_prefKey);
+      if (saved == 'light') state = ThemeMode.light;
+      if (saved == 'dark') state = ThemeMode.dark;
+      if (saved == 'system') state = ThemeMode.system;
+    } catch (_) {}
+  }
+
+  Future<void> setThemeMode(ThemeMode mode) async {
+    state = mode;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefKey, mode.name);
+    } catch (_) {}
+  }
+
+  void setDark(bool dark) =>
+      unawaited(setThemeMode(dark ? ThemeMode.dark : ThemeMode.light));
 }
 
 class LocaleNotifier extends Notifier<Locale> {
+  static const _prefKey = 'vlink_locale';
+
   @override
   Locale build() {
+    Future.microtask(_load);
     final code = ui.PlatformDispatcher.instance.locale.languageCode;
-    return code == 'ta' ? const Locale('ta') : const Locale('en');
+    return switch (code) {
+      'ta' => const Locale('ta'),
+      'te' => const Locale('te'),
+      _ => const Locale('en'),
+    };
   }
 
-  void setLocale(Locale locale) {
-    state = locale.languageCode == 'ta'
-        ? const Locale('ta')
-        : const Locale('en');
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_prefKey);
+      if (saved == 'en' || saved == 'ta' || saved == 'te') {
+        state = Locale(saved!);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> setLocale(Locale locale) async {
+    final code = switch (locale.languageCode) {
+      'ta' => 'ta',
+      'te' => 'te',
+      _ => 'en',
+    };
+    state = Locale(code);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_prefKey, code);
+    } catch (_) {}
   }
 
   void toggle() {
-    state = state.languageCode == 'en'
-        ? const Locale('ta')
-        : const Locale('en');
+    final next = switch (state.languageCode) {
+      'en' => const Locale('ta'),
+      'ta' => const Locale('te'),
+      _ => const Locale('en'),
+    };
+    unawaited(setLocale(next));
   }
 }
 
@@ -136,13 +189,15 @@ class _VLinkMobileAppState extends ConsumerState<VLinkMobileApp>
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(mobileRouterProvider);
 
     return MaterialApp.router(
       title: 'VLink',
       debugShowCheckedModeBanner: false,
       theme: VLinkStitchTheme.light(),
-      themeMode: ThemeMode.light,
+      darkTheme: VLinkStitchTheme.dark(),
+      themeMode: themeMode,
       locale: locale,
       supportedLocales: VLinkLocalizations.supportedLocales,
       localizationsDelegates: VLinkLocalizations.localizationsDelegates,

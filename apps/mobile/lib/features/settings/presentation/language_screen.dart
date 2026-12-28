@@ -5,7 +5,7 @@ import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
 import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/main.dart' show localeProvider;
 
-/// Language selection screen matching `Language.html`.
+/// Language selection screen matching `Language.html` (English, Tamil, Telugu).
 class LanguageScreen extends ConsumerStatefulWidget {
   const LanguageScreen({super.key});
 
@@ -35,10 +35,7 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
           label: 'Save language',
           minHeight: StitchSizes.primaryButtonHeight,
           onPressed: () {
-            final current = ref.read(localeProvider).languageCode;
-            if (current != _selectedCode) {
-              ref.read(localeProvider.notifier).toggle();
-            }
+            ref.read(localeProvider.notifier).setLocale(Locale(_selectedCode));
             context.pop();
           },
         ),
@@ -48,9 +45,7 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
         children: [
           Text(
             'Choose the language for menus, job alerts, and receipts.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: StitchColors.onSurfaceMuted,
-                ),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: StitchSpacing.lg),
           _LanguageOptionCard(
@@ -65,6 +60,13 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
             subtitle: 'தமிழ் · சென்னை & ஸ்ரீபெரும்புதூர்',
             selected: _selectedCode == 'ta',
             onTap: () => setState(() => _selectedCode = 'ta'),
+          ),
+          const SizedBox(height: StitchSpacing.md),
+          _LanguageOptionCard(
+            title: 'తెలుగు (Telugu)',
+            subtitle: 'తెలుగు · చెన్నై & శ్రీపెరుంబుదూర్',
+            selected: _selectedCode == 'te',
+            onTap: () => setState(() => _selectedCode = 'te'),
           ),
         ],
       ),
@@ -87,17 +89,19 @@ class _LanguageOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return InkWell(
       borderRadius: BorderRadius.circular(StitchRadii.md),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(StitchSpacing.lg),
         decoration: BoxDecoration(
-          color: selected ? StitchColors.primaryContainer : StitchColors.card,
+          color: selected
+              ? scheme.primaryContainer
+              : scheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(StitchRadii.md),
           border: Border.all(
-            color:
-                selected ? StitchColors.onSurface : StitchColors.outlineVariant,
+            color: selected ? scheme.onSurface : scheme.outlineVariant,
           ),
         ),
         child: Row(
@@ -108,12 +112,7 @@ class _LanguageOptionCard extends StatelessWidget {
                 children: [
                   Text(title, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: StitchSpacing.xs),
-                  Text(
-                    subtitle,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: StitchColors.onSurfaceMuted,
-                        ),
-                  ),
+                  Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
             ),
@@ -121,9 +120,7 @@ class _LanguageOptionCard extends StatelessWidget {
               selected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: selected
-                  ? StitchColors.onSurface
-                  : StitchColors.onSurfaceMuted,
+              color: selected ? scheme.onSurface : scheme.onSurfaceVariant,
             ),
           ],
         ),

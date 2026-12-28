@@ -58,6 +58,7 @@ dependencies:
   sentry_flutter: ^10.8.0
   video_player: ^2.10.0
   intl: ^0.20.3
+  shared_preferences: ^2.3.0
   flutter_localizations:
     sdk: flutter
 
