@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Job — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto relative flex flex-col justify-between overflow-hidden bg-surface-subtle">
+
+    <!-- In-App Route Map to Customer -->
+    <div class="absolute inset-0 z-0" aria-label="Route to customer on NH-48 Sriperumbudur">
+      <svg class="w-full h-full" viewBox="0 0 390 884" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="884" fill="#EDF4F4"/>
+        <rect x="24" y="140" width="130" height="110" rx="12" fill="#DCEEE4"/>
+        <rect x="245" y="340" width="120" height="95" rx="12" fill="#DCEEE4"/>
+        <path d="M0 280 L390 250" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M0 470 L390 495" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M180 0 L165 884" stroke="#FFFFFF" stroke-width="12"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#D5E0E0" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+
+        <!-- Route to Customer -->
+        <path d="M104 398 C165 382, 220 370, 286 355" stroke="#0F2A2E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M104 398 C165 382, 220 370, 286 355" stroke="#85CED1" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Customer Pin -->
+        <circle cx="286" cy="355" r="14" fill="#C0392B" fill-opacity="0.22"/>
+        <circle cx="286" cy="355" r="8" fill="#C0392B" stroke="#FFFFFF" stroke-width="2"/>
+
+        <!-- You (Mechanic) Pin -->
+        <circle cx="104" cy="398" r="9" fill="#0F2A2E" stroke="#FFFFFF" stroke-width="3"/>
+      </svg>
+
+      <!-- Customer Label -->
+      <div class="absolute left-[74%] top-[35%] -translate-x-1/2 -translate-y-1/2">
+        <span class="px-sm py-xs rounded-full bg-danger text-on-danger font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Customer</span>
+      </div>
+    </div>
+
+    <!-- Top Distance & ETA Banner -->
+    <header class="relative z-10 px-page-margin pt-lg">
+      <div class="bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">1.2 km · 8 min</span>
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">NH-48, near Rajiv Gandhi Memorial</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom Customer & Action Card -->
+    <footer class="relative z-10 mt-auto px-page-margin pb-xl">
+      <article class="w-full bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col">
+            <h1 class="font-title text-title-lg text-on-card" data-design-text-token="title-lg">Arjun Sundaram</h1>
+            <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Bike puncture · Honda Activa 6G</span>
+          </div>
+          <span class="font-headline text-headline-md text-success tabular-nums shrink-0" data-design-text-token="headline-md">₹399</span>
+        </div>
+
+        <!-- Big Call & Message Buttons -->
+        <div class="grid grid-cols-2 gap-md">
+          <a
+            href="tel:+919840144219"
+            class="inline-flex items-center justify-center gap-sm min-h-14 px-lg rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call</span>
+          </a>
+
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-sm min-h-14 px-lg rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Message</span>
+          </button>
+        </div>
+
+        <!-- Big "I have arrived" Button -->
+        <a
+          href="../partner-jobs/JobsHome.html"
+          class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">where_to_vote</span>
+          <span data-design-text-token="label-lg">I have arrived</span>
+        </a>
+      </article>
+    </footer>
+  </div>
+</body>
+</html>

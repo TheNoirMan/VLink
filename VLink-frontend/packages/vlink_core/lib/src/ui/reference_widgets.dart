@@ -49,6 +49,7 @@ class VCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.color,
+    this.foregroundColor,
     this.onTap,
     this.borderColor,
   });
@@ -56,6 +57,7 @@ class VCard extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
   final Color? color;
+  final Color? foregroundColor;
   final Color? borderColor;
   final VoidCallback? onTap;
 
@@ -88,6 +90,8 @@ class VActionTile extends StatelessWidget {
     required this.onTap,
     this.subtitle,
     this.emphasized = false,
+    this.color,
+    this.foregroundColor,
   });
 
   final String label;
@@ -95,17 +99,23 @@ class VActionTile extends StatelessWidget {
   final IconData icon;
   final VoidCallback? onTap;
   final bool emphasized;
+  final Color? color;
+  final Color? foregroundColor;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final foreground = emphasized ? cs.onSecondary : cs.onSurface;
+    final foreground = foregroundColor ?? (color != null
+        ? cs.onError
+        : emphasized
+        ? cs.onSecondary
+        : cs.onSurface);
     return Material(
-      color: emphasized ? cs.secondary : cs.surface,
+      color: color ?? (emphasized ? cs.secondary : cs.surface),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(VRadii.card),
         side: BorderSide(
-          color: emphasized ? Colors.transparent : cs.outlineVariant,
+          color: emphasized || color != null ? Colors.transparent : cs.outlineVariant,
         ),
       ),
       clipBehavior: Clip.antiAlias,

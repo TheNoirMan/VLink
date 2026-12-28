@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Success &amp; Review — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-xl pb-xl flex flex-col gap-xl mb-auto">
+
+      <!-- Payment Success Banner -->
+      <section class="bg-success-container text-on-success-container rounded-md border border-success p-lg flex items-center gap-md">
+        <span class="w-12 h-12 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-md" data-design-text-token="headline-md">Payment successful</h1>
+          <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">₹499 paid · Receipt #VLK-8824</span>
+        </div>
+      </section>
+
+      <!-- Star Rating, Review Text & Photo Upload -->
+      <section class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-lg">
+        <div class="flex items-center gap-md">
+          <img
+            src="../../images/mechanic_karthik.jpg"
+            alt="Karthik Raja"
+            class="w-12 h-12 rounded-full object-cover border border-outline shrink-0"
+          >
+          <div class="flex flex-col">
+            <h2 class="font-title text-title-lg text-on-card" data-design-text-token="title-lg">Rate Karthik Raja</h2>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sri Murugan Auto Works</span>
+          </div>
+        </div>
+
+        <!-- 5-Star Rating -->
+        <div class="flex items-center justify-between gap-xs" role="group" aria-label="Star rating">
+          <button type="button" onclick="setStars(1)" aria-label="1 star" class="star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-warning">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(2)" aria-label="2 stars" class="star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-warning">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(3)" aria-label="3 stars" class="star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-warning">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(4)" aria-label="4 stars" class="star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-warning">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          </button>
+          <button type="button" onclick="setStars(5)" aria-label="5 stars" class="star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-warning">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          </button>
+        </div>
+
+        <!-- Review Text -->
+        <div class="flex flex-col gap-xs">
+          <label for="review-text" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Write a review (optional)</label>
+          <textarea
+            id="review-text"
+            rows="3"
+            placeholder="How was the repair and arrival time?"
+            class="w-full rounded-md bg-surface border border-outline px-md py-sm font-body text-body-md text-on-surface"
+          ></textarea>
+        </div>
+
+        <!-- Photo Upload -->
+        <label class="min-h-14 rounded-md border border-dashed border-outline bg-surface px-lg py-md flex items-center justify-center gap-sm cursor-pointer hover:bg-surface-subtle">
+          <input type="file" accept="image/*" class="sr-only">
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">add_a_photo</span>
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Add photo of the repair</span>
+        </label>
+      </section>
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md flex flex-col gap-sm">
+      <a
+        href="../home/Home.html"
+        class="w-full inline-flex items-center justify-center min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Submit review</span>
+      </a>
+      <a
+        href="../home/Home.html"
+        class="w-full inline-flex items-center justify-center min-h-12 px-xl rounded-md text-on-surface-muted font-label text-label-md hover:bg-surface-subtle"
+      >
+        <span data-design-text-token="label-md">Skip for now</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setStars(count) {
+      var btns = document.querySelectorAll('.star-btn');
+      btns.forEach(function (btn, idx) {
+        var icon = btn.querySelector('span');
+        if (idx < count) {
+          btn.className = 'star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-warning';
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.className = 'star-btn w-12 h-12 rounded-md bg-surface-subtle flex items-center justify-center text-on-surface-muted';
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

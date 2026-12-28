@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin py-xl gap-lg">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../settings/CustomerSettings.html" aria-label="Back to Settings" class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Notifications</h1>
+      <div class="w-12" aria-hidden="true"></div>
+    </header>
+
+    <main class="w-full flex flex-col gap-xl pb-xl">
+      <!-- Service & Job Updates -->
+      <section class="flex flex-col gap-sm" aria-labelledby="job-updates-heading">
+        <h2 id="job-updates-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Service &amp; job updates</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Mechanic accepted &amp; arrival</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Live status when help is on the way</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Mechanic accepted and arrival" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Quotes &amp; payment receipts</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Inspection quotes, UPI &amp; cash receipts</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Quotes and payment receipts" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Support messages</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Replies from VLink support desk</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Support messages" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner Job Alerts -->
+      <section class="flex flex-col gap-sm" aria-labelledby="partner-alerts-heading">
+        <h2 id="partner-alerts-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Partner job alerts</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">New-request alert sound</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Loud chime for incoming requests</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="New-request alert sound" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Vibration</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Vibrate on new roadside requests</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Vibration" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Delivery Channels -->
+      <section class="flex flex-col gap-sm" aria-labelledby="channels-heading">
+        <h2 id="channels-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Channels</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Push notifications</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Instant alerts on this phone</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Push notifications" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">SMS fallback</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Send SMS when mobile data is weak</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="SMS fallback" onclick="toggleSwitch(this)" class="w-12 h-7 rounded-full bg-surface-subtle border border-outline p-xs flex items-center justify-start transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('from') === 'partner') {
+      document.querySelectorAll('a[href="../settings/CustomerSettings.html"]').forEach(function(link) {
+        link.setAttribute('href', '../partner-settings/PartnerSettings.html');
+      });
+    }
+
+    function toggleSwitch(btn) {
+      var on = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', on ? 'false' : 'true');
+      btn.className = on
+        ? 'w-12 h-7 rounded-full bg-surface-subtle border border-outline p-xs flex items-center justify-start transition-colors duration-state-change ease-state-change shrink-0'
+        : 'w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0';
+    }
+  </script>
+</body>
+</html>

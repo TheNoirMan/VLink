@@ -59,6 +59,64 @@ test('create-payment-order rejects unauthenticated and invalid payloads', async 
   assert.equal(badBodyRes.status, 400);
 });
 
+test('verify-payment rejects unauthenticated, missing fields, and unknown orders', async () => {
+  const unauthRes = await fetch(`${SUPABASE_URL}/functions/v1/verify-payment`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+    body: JSON.stringify({
+      razorpay_order_id: 'order_test_1',
+      razorpay_payment_id: 'pay_test_1',
+      razorpay_signature: 'deadbeef',
+    }),
+  });
+  assert.equal(unauthRes.status, 401);
+
+  const email = `vp_user.${Date.now()}@vlink.test`;
+  const password = 'TestPassword!123';
+  const { error: createErr } = await serviceClient.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+  });
+  assert.ifError(createErr);
+
+  const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: signInData, error: signInErr } = await userClient.auth.signInWithPassword({
+    email,
+    password,
+  });
+  assert.ifError(signInErr);
+  const jwt = signInData.session.access_token;
+
+  const missingRes = await fetch(`${SUPABASE_URL}/functions/v1/verify-payment`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${jwt}`,
+    },
+    body: JSON.stringify({ razorpay_order_id: 'order_test_1' }),
+  });
+  assert.equal(missingRes.status, 400);
+
+  const unknownOrderRes = await fetch(`${SUPABASE_URL}/functions/v1/verify-payment`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${jwt}`,
+    },
+    body: JSON.stringify({
+      razorpay_order_id: `order_missing_${Date.now()}`,
+      razorpay_payment_id: 'pay_test_1',
+      razorpay_signature: 'deadbeef',
+    }),
+  });
+  assert.equal(unknownOrderRes.status, 404);
+});
+
 test('razorpay-webhook verifies signature, enforces idempotency, and handles payment.failed', async (t) => {
   if (!RAZORPAY_WEBHOOK_SECRET) {
     t.skip('RAZORPAY_WEBHOOK_SECRET not set in test environment');

@@ -1,23 +1,9 @@
 import {
+  computeHmacSha256Hex,
   createServiceClient,
   jsonResponse,
   timingSafeEqual,
 } from '../_shared/utils.ts';
-
-async function computeHmacSha256Hex(secret: string, body: string): Promise<string> {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    enc.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(body));
-  return Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
 
 function sanitizePayload(payload: Record<string, unknown>): Record<string, unknown> {
   const paymentEntity = (payload?.payload as Record<string, Record<string, unknown>> | undefined)?.payment?.entity;

@@ -49,6 +49,48 @@ ThemeData vTheme(Brightness brightness) {
       centerTitle: false,
       titleTextStyle: textTheme.titleLarge,
     ),
+    cardTheme: CardThemeData(
+      margin: EdgeInsets.zero,
+      elevation: 0,
+      color: cs.surfaceContainerLowest,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(VRadii.card),
+        side: BorderSide(color: cs.outlineVariant),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: cs.surfaceContainerLowest,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(VRadii.field),
+        borderSide: BorderSide(color: cs.outline),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(VRadii.field),
+        borderSide: BorderSide(color: cs.outline),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(VRadii.field),
+        borderSide: BorderSide(color: cs.primary, width: 2),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(double.infinity, 56),
+        shape: const StadiumBorder(),
+        textStyle: textTheme.labelLarge,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(double.infinity, 56),
+        shape: const StadiumBorder(),
+        side: BorderSide(color: cs.outlineVariant, width: 1.4),
+        textStyle: textTheme.labelLarge,
+      ),
+    ),
     dividerTheme: DividerThemeData(color: cs.outlineVariant, thickness: 1, space: 1),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(

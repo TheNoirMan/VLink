@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accept Job — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../partner-jobs/JobsHome.html"
+        aria-label="Back to jobs"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-card text-on-card border border-outline shadow-sm hover:bg-surface-subtle"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Accept job</h1>
+    </header>
+
+    <main class="px-page-margin py-lg flex flex-col gap-xl mb-auto">
+      <!-- Job Summary -->
+      <section class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Bike · 1.2 km away</span>
+          <h2 class="font-title text-title-lg text-on-card" data-design-text-token="title-lg">Bike puncture</h2>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Honda Activa 6G · NH-48 Memorial</span>
+        </div>
+        <img src="../../images/flat_tyre_bike.jpg" alt="Flat tyre" class="w-16 h-16 rounded-md object-cover border border-outline-variant shrink-0">
+      </section>
+
+      <!-- Choose or Enter Amount -->
+      <section class="flex flex-col gap-md" aria-labelledby="amount-heading">
+        <h2 id="amount-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Set job amount (₹)</h2>
+
+        <!-- Quick Preset Chips -->
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" onclick="setPrice('399', this)" class="price-preset min-h-14 rounded-md bg-primary text-on-primary border border-on-primary font-headline text-headline-md tabular-nums shadow-sm">
+            <span data-design-text-token="headline-md">₹399</span>
+          </button>
+          <button type="button" onclick="setPrice('499', this)" class="price-preset min-h-14 rounded-md bg-card text-on-card border border-outline font-headline text-headline-md tabular-nums shadow-sm">
+            <span data-design-text-token="headline-md">₹499</span>
+          </button>
+          <button type="button" onclick="setPrice('599', this)" class="price-preset min-h-14 rounded-md bg-card text-on-card border border-outline font-headline text-headline-md tabular-nums shadow-sm">
+            <span data-design-text-token="headline-md">₹599</span>
+          </button>
+        </div>
+
+        <!-- Custom Amount Input -->
+        <label class="flex flex-col gap-xs pt-sm">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Or enter custom amount</span>
+          <div class="relative flex items-center">
+            <span class="font-headline text-headline-md text-on-surface absolute left-lg pointer-events-none" data-design-text-token="headline-md">₹</span>
+            <input
+              id="job-amount-input"
+              type="number"
+              inputmode="numeric"
+              value="399"
+              class="w-full min-h-14 pl-2xl pr-lg py-md rounded-md bg-card text-on-card border border-outline font-headline text-headline-md tabular-nums focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+          </div>
+        </label>
+      </section>
+    </main>
+
+    <!-- Confirm CTA -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <a
+        href="../partner-active-job/ActiveJob.html"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Confirm &amp; start job</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setPrice(val, btn) {
+      document.getElementById('job-amount-input').value = val;
+      document.querySelectorAll('.price-preset').forEach(function (b) {
+        b.className = 'price-preset min-h-14 rounded-md bg-card text-on-card border border-outline font-headline text-headline-md tabular-nums shadow-sm';
+      });
+      btn.className = 'price-preset min-h-14 rounded-md bg-primary text-on-primary border border-on-primary font-headline text-headline-md tabular-nums shadow-sm';
+    }
+  </script>
+</body>
+</html>

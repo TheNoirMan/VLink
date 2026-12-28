@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job History — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-lg pb-md flex flex-col gap-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Job history</h1>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Filter jobs">
+        <button type="button" onclick="filterJobs('all', this)" class="filter-chip min-h-12 px-lg rounded-full bg-primary-container text-on-primary-container border border-on-primary font-label text-label-md shrink-0" data-design-text-token="label-md">All</button>
+        <button type="button" onclick="filterJobs('completed', this)" class="filter-chip min-h-12 px-lg rounded-full bg-card text-on-card border border-outline font-label text-label-md shrink-0 hover:bg-surface-subtle" data-design-text-token="label-md">Completed</button>
+        <button type="button" onclick="filterJobs('cancelled', this)" class="filter-chip min-h-12 px-lg rounded-full bg-card text-on-card border border-outline font-label text-label-md shrink-0 hover:bg-surface-subtle" data-design-text-token="label-md">Cancelled</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="history-list" class="px-page-margin pb-xl flex flex-col gap-md mb-auto">
+
+      <!-- Job 1 -->
+      <article data-status="completed" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+          <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹499</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-card" data-design-text-token="title-md">Bike puncture · Honda Activa 6G</h2>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Arjun Sundaram · NH-48 Memorial</p>
+        <div class="flex items-center justify-between pt-xs border-t border-outline-variant font-label text-label-sm text-on-surface-muted">
+          <span data-design-text-token="label-sm">Today, 11:20 AM</span>
+          <span data-design-text-token="label-sm">Cash</span>
+        </div>
+      </article>
+
+      <!-- Job 2 -->
+      <article data-status="completed" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+          <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹650</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-card" data-design-text-token="title-md">Car battery jumpstart · Maruti Swift</h2>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Priya Raman · SIPCOT Gate 2</p>
+        <div class="flex items-center justify-between pt-xs border-t border-outline-variant font-label text-label-sm text-on-surface-muted">
+          <span data-design-text-token="label-sm">Today, 9:05 AM</span>
+          <span data-design-text-token="label-sm">Online (UPI)</span>
+        </div>
+      </article>
+
+      <!-- Job 3 -->
+      <article data-status="cancelled" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <span class="px-md py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Cancelled</span>
+          <span class="font-headline text-headline-md text-on-surface-muted tabular-nums" data-design-text-token="headline-md">₹0</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-card" data-design-text-token="title-md">Engine stall · Bajaj Pulsar 150</h2>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Suresh Babu · Sunguvarchatram</p>
+        <div class="flex items-center justify-between pt-xs border-t border-outline-variant font-label text-label-sm text-on-surface-muted">
+          <span data-design-text-token="label-sm">Yesterday, 6:40 PM</span>
+          <span data-design-text-token="label-sm">Cancelled by customer</span>
+        </div>
+      </article>
+
+      <!-- Job 4 -->
+      <article data-status="completed" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+          <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹499</span>
+        </div>
+        <h2 class="font-title text-title-md text-on-card" data-design-text-token="title-md">Brake cable repair · TVS Jupiter</h2>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Vikram Raj · Sriperumbudur Bus Stand</p>
+        <div class="flex items-center justify-between pt-xs border-t border-outline-variant font-label text-label-sm text-on-surface-muted">
+          <span data-design-text-token="label-sm">Yesterday, 2:15 PM</span>
+          <span data-design-text-token="label-sm">Online (UPI)</span>
+        </div>
+      </article>
+    </main>
+
+    <!-- Partner 4-Tab Floating Pill Navigation -->
+    <div class="sticky bottom-0 z-20 px-page-margin pb-lg">
+      <nav aria-label="Partner navigation" class="bg-card border border-outline rounded-full shadow-md p-xs grid grid-cols-4 gap-xs">
+        <a href="../partner-jobs/JobsHome.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Jobs</span>
+        </a>
+        <a href="../partner-history/PartnerHistory.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full bg-primary-container text-on-primary-container py-xs">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+        </a>
+        <a href="../partner-earnings/Earnings.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Earnings</span>
+        </a>
+        <a href="../partner-profile/PartnerProfile.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    function filterJobs(status, activeBtn) {
+      document.querySelectorAll('.filter-chip').forEach(function (btn) {
+        btn.className = 'filter-chip min-h-12 px-lg rounded-full bg-card text-on-card border border-outline font-label text-label-md shrink-0 hover:bg-surface-subtle';
+      });
+      activeBtn.className = 'filter-chip min-h-12 px-lg rounded-full bg-primary-container text-on-primary-container border border-on-primary font-label text-label-md shrink-0';
+
+      document.querySelectorAll('#history-list article').forEach(function (card) {
+        if (status === 'all' || card.getAttribute('data-status') === status) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

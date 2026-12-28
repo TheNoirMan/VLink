@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home – active request — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto relative flex flex-col justify-between overflow-hidden bg-surface-subtle">
+
+    <!-- Full-Screen Sriperumbudur Map Canvas -->
+    <div class="absolute inset-0 z-0" aria-label="Map of Sriperumbudur">
+      <svg class="w-full h-full" viewBox="0 0 390 884" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="884" fill="#EDF4F4"/>
+        <rect x="24" y="140" width="130" height="110" rx="12" fill="#DCEEE4"/>
+        <rect x="245" y="340" width="120" height="95" rx="12" fill="#DCEEE4"/>
+        <rect x="30" y="510" width="105" height="90" rx="12" fill="#E2EFEF"/>
+
+        <path d="M0 280 L390 250" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M0 470 L390 495" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M180 0 L165 884" stroke="#FFFFFF" stroke-width="12"/>
+        <path d="M310 0 L295 884" stroke="#FFFFFF" stroke-width="8"/>
+        <path d="M0 640 L390 610" stroke="#FFFFFF" stroke-width="8"/>
+
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#D5E0E0" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#85CED1" stroke-width="2" stroke-dasharray="10 8"/>
+
+        <rect x="198" y="350" width="96" height="22" rx="6" fill="#FFFFFF" stroke="#BEC8C8"/>
+        <text x="246" y="365" text-anchor="middle" fill="#0F2A2E" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">NH-48 Highway</text>
+
+        <text x="88" y="200" text-anchor="middle" fill="#314B4F" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="600">SIPCOT Park</text>
+        <text x="235" y="256" text-anchor="middle" fill="#314B4F" font-family="Instrument Sans, sans-serif" font-size="11" font-weight="500">Sri Ram Nagar</text>
+      </svg>
+
+      <!-- Current Location Marker -->
+      <div class="absolute left-[46%] top-[41%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" aria-label="Your current location">
+        <div class="w-11 h-11 rounded-full bg-primary/40 flex items-center justify-center">
+          <div class="w-5 h-5 rounded-full bg-on-surface border-2 border-card shadow-sm"></div>
+        </div>
+        <span class="mt-xs px-sm py-xs rounded-full bg-on-surface text-card font-label text-label-sm shadow-sm" data-design-text-token="label-sm">You</span>
+      </div>
+
+      <!-- Pin 1: Verified Mechanic (Sri Murugan Auto Works) -->
+      <button
+        type="button"
+        data-pin-type="mechanic"
+        onclick="filterPins('mechanic', document.querySelectorAll('.filter-chip')[1])"
+        class="map-pin absolute left-[24%] top-[32%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs"
+      >
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary border border-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Murugan Auto</span>
+        </span>
+      </button>
+
+      <!-- Pin 2: Verified Mechanic (Kanchi Bike & Car Care) -->
+      <button
+        type="button"
+        data-pin-type="mechanic"
+        class="map-pin absolute left-[72%] top-[49%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs"
+      >
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary border border-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Kanchi Care</span>
+        </span>
+      </button>
+
+      <!-- Pin 3: Petrol Bunk (Shell Sriperumbudur) -->
+      <button
+        type="button"
+        data-pin-type="petrol"
+        class="map-pin absolute left-[64%] top-[27%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs"
+      >
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-warning text-on-warning border border-on-surface shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Shell</span>
+        </span>
+      </button>
+
+      <!-- Pin 4: EV Charging (Khivraj Relux DC Fast) -->
+      <button
+        type="button"
+        data-pin-type="ev"
+        class="map-pin absolute left-[76%] top-[37%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs"
+      >
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success text-on-success border border-on-surface shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">ev_station</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">EV 120kW</span>
+        </span>
+      </button>
+
+      <!-- Pin 5: Landmark (Rajiv Gandhi Memorial) -->
+      <button
+        type="button"
+        data-pin-type="landmark"
+        class="map-pin absolute left-[28%] top-[51%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs"
+      >
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-card text-on-card border border-on-surface shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_city</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Memorial</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Top Overlay: Greeting + Notification Button + Filter Chips -->
+    <header class="relative z-10 px-page-margin pt-lg flex flex-col gap-md pointer-events-none">
+      <div class="pointer-events-auto bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-title text-title-lg text-on-card truncate" data-design-text-token="title-lg">Good afternoon, Arjun</h1>
+          <div class="flex items-center gap-xs text-on-surface-muted">
+            <span class="material-symbols-outlined text-label-lg shrink-0" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">NH-48, Sriperumbudur</span>
+          </div>
+        </div>
+        <a
+          href="../notifications/Notifications.html"
+          aria-label="Notifications, unread"
+          class="relative w-11 h-11 rounded-full bg-surface text-on-surface border border-outline flex items-center justify-center shrink-0 hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-danger border-2 border-card" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- Filter Chips Row -->
+      <div class="pointer-events-auto flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Filter map pins">
+        <button
+          data-component-id="chip-filter-selected"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="true"
+          type="button"
+          onclick="filterPins('all', this)"
+          class="filter-chip shrink-0 inline-flex items-center gap-xs min-h-10 px-lg py-sm rounded-full bg-primary text-on-primary border border-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-md">All</span>
+        </button>
+
+        <button
+          data-component-id="chip-filter"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          onclick="filterPins('mechanic', this)"
+          class="filter-chip shrink-0 inline-flex items-center gap-xs min-h-10 px-lg py-sm rounded-full bg-card text-on-card border border-outline font-label text-label-md shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+          <span data-design-text-token="label-md">Mechanics</span>
+        </button>
+
+        <button
+          data-component-id="chip-filter"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          onclick="filterPins('petrol', this)"
+          class="filter-chip shrink-0 inline-flex items-center gap-xs min-h-10 px-lg py-sm rounded-full bg-card text-on-card border border-outline font-label text-label-md shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+          <span data-design-text-token="label-md">Petrol</span>
+        </button>
+
+        <button
+          data-component-id="chip-filter"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          onclick="filterPins('ev', this)"
+          class="filter-chip shrink-0 inline-flex items-center gap-xs min-h-10 px-lg py-sm rounded-full bg-card text-on-card border border-outline font-label text-label-md shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">ev_station</span>
+          <span data-design-text-token="label-md">EV</span>
+        </button>
+
+        <button
+          data-component-id="chip-filter"
+          data-component-type="chip"
+          data-component-variant="filter"
+          aria-pressed="false"
+          type="button"
+          onclick="filterPins('landmark', this)"
+          class="filter-chip shrink-0 inline-flex items-center gap-xs min-h-10 px-lg py-sm rounded-full bg-card text-on-card border border-outline font-label text-label-md shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_city</span>
+          <span data-design-text-token="label-md">Landmarks</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bottom Overlay: Recenter + 2 Action Buttons + Last Vehicle Service Card + Floating Pill Nav -->
+    <div class="relative z-10 mt-auto px-page-margin pb-lg flex flex-col gap-sm">
+
+      <!-- Recenter Button Row -->
+      <div class="flex justify-end">
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Center on current location"
+          class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-card text-on-card border border-outline shadow-sm hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+
+      <!-- 1. Two Side-by-Side Action Buttons -->
+      <div class="grid grid-cols-2 gap-sm">
+        <a
+          href="../live-tracking/LiveTracking.html"
+          class="inline-flex items-center justify-center gap-xs min-h-12 px-md py-sm rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-md shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">handyman</span>
+          <span class="text-center leading-tight" data-design-text-token="label-md">Track Active Assistance</span>
+        </a>
+
+        <a
+          href="../mechanic-shop/MechanicShop.html"
+          class="inline-flex items-center justify-center gap-xs min-h-12 px-md py-sm rounded-md bg-on-surface text-card border border-on-surface font-label text-label-md shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-md">Nearby Centers</span>
+        </a>
+      </div>
+
+      <!-- 2. Last Vehicle Service Card -->
+      <article class="relative overflow-hidden w-full bg-surface text-on-surface rounded-md border border-outline shadow-sm px-lg py-sm flex flex-col gap-sm">
+        <!-- Faint Line Art Background: Indian Landmarks, Roads, Tow Trucks, Autos, Bikes & Cars -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" viewBox="0 0 360 156" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Temple Gopuram & India Gate & Flyover -->
+          <path d="M138 36V20H144V12H154V20H160V36M145 36V27H153V36" stroke="#314B4F" stroke-width="1.2"/>
+          <path d="M182 36V18C182 11 196 11 196 18V36M176 36H202M186 36V24C186 20 192 20 192 24V36" stroke="#314B4F" stroke-width="1.2"/>
+          <path d="M254 38V14H284V38M263 38V24C263 19 275 19 275 24V38" stroke="#314B4F" stroke-width="1.2"/>
+          <path d="M300 22C322 14 342 18 358 14M312 20V38M336 17V38" stroke="#314B4F" stroke-width="1.2"/>
+          <!-- Winding Road -->
+          <path d="M170 46C205 56 140 72 185 88C215 98 165 112 195 124" stroke="#314B4F" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <!-- Tow Truck (left) -->
+          <path d="M18 92H58V80H72L78 88V92H84M28 92A5 5 0 1 0 38 92M66 92A5 5 0 1 0 76 92M34 80L52 60L62 72" stroke="#314B4F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Auto Rickshaw (center-left) -->
+          <path d="M126 78H146V64H132L126 78ZM130 78A4 4 0 1 0 138 78M140 78A4 4 0 1 0 148 78" stroke="#314B4F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Bike (center-right) -->
+          <path d="M204 82A6 6 0 1 0 216 82A6 6 0 1 0 204 82M226 82A6 6 0 1 0 238 82A6 6 0 1 0 226 82M210 82L220 72H230L232 82" stroke="#314B4F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Tow Truck (right) -->
+          <path d="M262 90H304V76H320L326 85V90H332M272 90A5 5 0 1 0 282 90M312 90A5 5 0 1 0 322 90M276 76L296 58L306 70" stroke="#314B4F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Car (bottom left) & Car (bottom right) -->
+          <path d="M26 142H78L72 130H42L34 136H26V142ZM38 142A4 4 0 1 0 46 142M62 142A4 4 0 1 0 70 142" stroke="#314B4F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M270 144H324L318 131H286L278 137H270V144ZM282 144A4 4 0 1 0 290 144M308 144A4 4 0 1 0 316 144" stroke="#314B4F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Top Row: Calendar Circle + Title & Empty/Status Copy -->
+        <div class="relative z-10 flex items-center gap-md">
+          <span class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Last Vehicle Service</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">No completed services yet.</p>
+          </div>
+        </div>
+
+        <!-- Centered VLink Green Logo + Full Tagline (no grey band) -->
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="inline-flex items-center gap-xs" aria-label="VLink">
+            <svg class="w-6 h-5" viewBox="0 0 40 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 5L14.5 29L20.5 16L15 5H4Z" fill="#22C55E"/>
+              <path d="M14.5 29L20.5 16L25 26L19.5 31C17.6 32.5 15.2 31.4 14.5 29Z" fill="#1E7F4F"/>
+              <path d="M25 26L36 5H25L18.5 19.5L25 26Z" fill="#0F4D2E"/>
+            </svg>
+            <span class="font-title text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Link</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted text-center" data-design-text-token="label-sm">Powered by Indian Innovation</span>
+        </div>
+      </article>
+
+      <!-- 3. Floating Rounded Pill Navigation Bar -->
+      <nav aria-label="Main navigation" class="bg-card border border-outline rounded-full shadow-md p-xs grid grid-cols-3 gap-xs">
+        <a href="../home/Home.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full bg-primary-container text-on-primary-container py-xs">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../history/History.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+        </a>
+        <a href="../profile/Profile.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    function filterPins(category, btn) {
+      if (!btn) return;
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-primary', 'text-on-primary', 'border-on-primary');
+        chip.classList.add('bg-card', 'text-on-card', 'border-outline');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-card', 'text-on-card', 'border-outline');
+      btn.classList.add('bg-primary', 'text-on-primary', 'border-on-primary');
+
+      document.querySelectorAll('.map-pin').forEach(function (pin) {
+        if (category === 'all' || pin.getAttribute('data-pin-type') === category) {
+          pin.removeAttribute('hidden');
+        } else {
+          pin.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

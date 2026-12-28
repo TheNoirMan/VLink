@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Profile</h1>
+      <div class="flex items-center gap-sm">
+        <a
+          href="../partner-notifications/Notifications.html"
+          aria-label="Notifications"
+          class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </a>
+        <a
+          href="../partner-settings/PartnerSettings.html"
+          aria-label="Settings"
+          class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-xl flex flex-col gap-xl mb-auto">
+
+      <!-- Shop & Mechanic Identity Card -->
+      <section class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center gap-md">
+        <img
+          src="../../images/mechanic_karthik.jpg"
+          alt="Karthik Raja"
+          class="w-16 h-16 rounded-full object-cover border border-outline shrink-0"
+        >
+        <div class="flex flex-col gap-xs min-w-0">
+          <h2 class="font-title text-title-lg text-on-card" data-design-text-token="title-lg">Karthik Raja</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Sri Murugan Auto Works · Sriperumbudur</p>
+          <div class="flex items-center gap-xs flex-wrap">
+            <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+            <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm" data-design-text-token="label-sm">Bike &amp; Car</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rating Summary -->
+      <section class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg grid grid-cols-3 gap-md text-center">
+        <div class="flex flex-col items-center gap-xs">
+          <div class="flex items-center gap-xs">
+            <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">4.8</span>
+            <span class="material-symbols-outlined text-title-lg text-warning" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Rating</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs border-x border-outline-variant">
+          <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">142</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Reviews</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs">
+          <span class="font-headline text-headline-md text-success tabular-nums" data-design-text-token="headline-md">98%</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">On-time</span>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Customer reviews</h2>
+
+        <article class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Arjun Sundaram</span>
+            <span class="inline-flex items-center gap-xs font-label text-label-md text-on-card tabular-nums" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md text-warning" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              5.0
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Reached NH-48 in 8 minutes and fixed my Activa rear tyre cleanly.</p>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Today · Bike puncture</span>
+        </article>
+
+        <article class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Priya Raman</span>
+            <span class="inline-flex items-center gap-xs font-label text-label-md text-on-card tabular-nums" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md text-warning" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              5.0
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Quick jumpstart near SIPCOT Gate 2. Fair price and polite.</p>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Today · Car battery</span>
+        </article>
+
+        <article class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Vikram Raj</span>
+            <span class="inline-flex items-center gap-xs font-label text-label-md text-on-card tabular-nums" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md text-warning" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              4.5
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Replaced my Jupiter brake cable on the spot.</p>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Yesterday · Brake repair</span>
+        </article>
+      </section>
+
+      <!-- Settings Link -->
+      <a
+        href="../partner-settings/PartnerSettings.html"
+        class="w-full min-h-14 px-lg rounded-md bg-card text-on-card border border-outline shadow-sm flex items-center justify-between gap-md hover:bg-surface-subtle"
+      >
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          <span class="font-title text-title-md" data-design-text-token="title-md">Settings &amp; policies</span>
+        </div>
+        <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">chevron_right</span>
+      </a>
+    </main>
+
+    <!-- Partner 4-Tab Floating Pill Navigation -->
+    <div class="sticky bottom-0 z-20 px-page-margin pb-lg">
+      <nav aria-label="Partner navigation" class="bg-card border border-outline rounded-full shadow-md p-xs grid grid-cols-4 gap-xs">
+        <a href="../partner-jobs/JobsHome.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Jobs</span>
+        </a>
+        <a href="../partner-history/PartnerHistory.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+        </a>
+        <a href="../partner-earnings/Earnings.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Earnings</span>
+        </a>
+        <a href="../partner-profile/PartnerProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full bg-primary-container text-on-primary-container py-xs">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

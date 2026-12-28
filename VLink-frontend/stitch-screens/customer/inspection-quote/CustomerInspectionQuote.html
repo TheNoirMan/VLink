@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Quote — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../live-tracking/LiveTracking.html"
+        aria-label="Back to live tracking"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card shadow-sm hover:bg-surface-subtle shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Inspection quote</h1>
+        <span class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Sri Murugan Auto Works · Karthik Raja</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin py-lg flex flex-col gap-lg mb-auto">
+
+      <!-- Mechanic & Vehicle Banner -->
+      <section class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs min-w-0">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Vehicle &amp; issue</span>
+          <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Honda Activa 6G · Rear puncture</span>
+        </div>
+        <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Bike</span>
+      </section>
+
+      <!-- Quote Line Items -->
+      <section class="flex flex-col gap-md" aria-labelledby="quote-items-heading">
+        <div class="flex items-center justify-between">
+          <h2 id="quote-items-heading" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Work &amp; parts</h2>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">3 items</span>
+        </div>
+
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Tubeless puncture repair</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Mushroom plug + air check</span>
+            </div>
+            <span class="font-title text-title-lg text-on-card tabular-nums shrink-0" data-design-text-token="title-lg">₹250</span>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Tyre valve stem</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">New brass valve pin</span>
+            </div>
+            <span class="font-title text-title-lg text-on-card tabular-nums shrink-0" data-design-text-token="title-lg">₹100</span>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Roadside visit fee</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">NH-48 Sriperumbudur (1.2 km)</span>
+            </div>
+            <span class="font-title text-title-lg text-on-card tabular-nums shrink-0" data-design-text-token="title-lg">₹149</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Total Card -->
+      <section class="bg-primary-container text-on-primary-container rounded-md border border-outline p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Total estimate</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Pay only after repair is done</span>
+        </div>
+        <span class="font-headline text-headline-lg tabular-nums shrink-0" data-design-text-token="headline-lg">₹499</span>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky Actions -->
+    <div class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md flex flex-col gap-sm">
+      <a
+        href="../payment/Payment.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary border border-outline font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Approve quote · ₹499</span>
+      </a>
+      <a
+        href="../cancel-fee/CancelWithFee.html"
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Decline quote</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

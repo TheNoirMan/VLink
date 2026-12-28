@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Searching — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto relative flex flex-col justify-between overflow-hidden bg-surface-subtle">
+
+    <!-- Sriperumbudur Map with Search Radius -->
+    <div class="absolute inset-0 z-0" aria-label="Searching nearby mechanics around Sriperumbudur">
+      <svg class="w-full h-full" viewBox="0 0 390 884" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="884" fill="#EDF4F4"/>
+        <rect x="24" y="140" width="130" height="110" rx="12" fill="#DCEEE4"/>
+        <rect x="245" y="340" width="120" height="95" rx="12" fill="#DCEEE4"/>
+        <path d="M0 280 L390 250" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M0 470 L390 495" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M180 0 L165 884" stroke="#FFFFFF" stroke-width="12"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#D5E0E0" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+
+        <!-- Concentric Search Radius Rings -->
+        <circle cx="195" cy="390" r="165" fill="#85CED1" fill-opacity="0.14" stroke="#85CED1" stroke-width="2" stroke-dasharray="8 6"/>
+        <circle cx="195" cy="390" r="110" fill="#85CED1" fill-opacity="0.22" stroke="#0F2A2E" stroke-opacity="0.3" stroke-width="1.5"/>
+        <circle cx="195" cy="390" r="56" fill="#85CED1" fill-opacity="0.34" stroke="#0F2A2E" stroke-width="2"/>
+        <circle cx="195" cy="390" r="10" fill="#0F2A2E" stroke="#FFFFFF" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <!-- Top Status Pill -->
+    <header class="relative z-10 px-page-margin pt-lg">
+      <div class="bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">radar</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">3 km search radius</span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">NH-48, Sriperumbudur</span>
+          </div>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 online</span>
+      </div>
+    </header>
+
+    <!-- Bottom Action Sheet -->
+    <footer class="relative z-10 mt-auto px-page-margin pb-xl">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="w-full bg-card text-on-card rounded-md border border-outline shadow-sm p-xl flex flex-col gap-lg"
+      >
+        <header class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-md text-on-card" data-design-text-token="headline-md">Asking nearby mechanics</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Bike puncture · Fixed ₹399 · Sharing your pickup pin near Rajiv Gandhi Memorial.
+          </p>
+        </header>
+
+        <div class="bg-surface rounded-md border border-outline-variant p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Checking 4 verified shops</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">~30s</span>
+        </div>
+
+        <footer class="flex flex-col gap-sm">
+          <!-- COMPONENT: button-destructive -->
+          <a
+            data-component-id="button-destructive"
+            data-component-type="button"
+            data-component-variant="destructive"
+            href="../home/Home.html"
+            class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-card text-danger border border-danger font-label text-label-lg shadow-sm hover:bg-danger-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            <span data-design-text-token="label-lg">Cancel request</span>
+          </a>
+        </footer>
+      </article>
+    </footer>
+  </div>
+</body>
+</html>

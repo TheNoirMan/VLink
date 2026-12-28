@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-xl pb-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Profile</h1>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="px-page-margin pb-xl flex flex-col gap-xl mb-auto">
+      <!-- User Identity Card with Edit -->
+      <section class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md min-w-0">
+          <div class="w-14 h-14 rounded-full bg-primary text-on-primary border border-outline flex items-center justify-center shrink-0">
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">AS</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h2 class="font-title text-title-lg text-on-card truncate" data-design-text-token="title-lg">Arjun Sundaram</h2>
+            <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">+91 98401 44219</span>
+          </div>
+        </div>
+        <a href="../edit-profile/EditProfile.html" class="inline-flex items-center justify-center min-h-12 px-lg rounded-md bg-surface text-on-surface border border-outline font-label text-label-md hover:bg-surface-subtle shrink-0">
+          <span data-design-text-token="label-md">Edit</span>
+        </a>
+      </section>
+
+      <!-- Saved Vehicles -->
+      <section class="flex flex-col gap-sm" aria-labelledby="vehicles-heading">
+        <h2 id="vehicles-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vehicles</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">two_wheeler</span>
+              <div class="flex flex-col">
+                <span class="font-body text-body-lg text-on-card" data-design-text-token="body-lg">Honda Activa 6G</span>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">TN 11 AV 4821</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">directions_car</span>
+              <div class="flex flex-col">
+                <span class="font-body text-body-lg text-on-card" data-design-text-token="body-lg">Hyundai i20 Sportz</span>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">TN 09 CK 7710</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account & Legal Menu -->
+      <section class="flex flex-col gap-sm" aria-labelledby="account-heading">
+        <h2 id="account-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Account &amp; legal</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <a href="../settings/CustomerSettings.html" class="w-full min-h-12 px-lg py-md flex items-center justify-between text-left hover:bg-surface-subtle">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">settings</span>
+              <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Settings</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <button type="button" class="w-full min-h-12 px-lg py-md flex items-center justify-between text-left hover:bg-surface-subtle">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">shield</span>
+              <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Privacy</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button type="button" class="w-full min-h-12 px-lg py-md flex items-center justify-between text-left hover:bg-surface-subtle">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">description</span>
+              <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Policies</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Destructive & Sign Out Actions -->
+      <section class="flex flex-col gap-md">
+        <a
+          href="../sign-in/SignIn.html"
+          class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-xl py-md rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign out</span>
+        </a>
+
+        <button
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-xl py-md rounded-md bg-danger-container text-on-danger-container border border-danger font-label text-label-lg hover:opacity-90"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_forever</span>
+          <span data-design-text-token="label-lg">Delete account</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Floating Rounded Pill Navigation Bar -->
+    <div class="sticky bottom-0 z-20 px-page-margin pb-lg">
+      <nav aria-label="Main navigation" class="bg-card border border-outline rounded-full shadow-md p-xs grid grid-cols-3 gap-xs">
+        <a href="../home-no-active/HomeNoActive.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../history/History.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+        </a>
+        <a href="../profile/Profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full bg-primary-container text-on-primary-container py-xs">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

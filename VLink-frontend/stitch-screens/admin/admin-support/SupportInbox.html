@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Inbox — VLink Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-card border-r border-outline-variant flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-md px-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary border border-on-primary flex items-center justify-center font-headline text-title-md shrink-0">V</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">VLink Admin</span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Chennai Ops</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../admin-dashboard/Dashboard.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin-mechanics/Mechanics.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg">Mechanics</span>
+          </a>
+          <a href="../admin-requests/Requests.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">Requests</span>
+          </a>
+          <a href="../admin-payments/PaymentsPayouts.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Payments</span>
+          </a>
+          <a href="../admin-payments/PaymentsPayouts.html#payouts" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">Payouts</span>
+          </a>
+          <a href="../admin-customers/Customers.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../admin-reviews/Reviews.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">Reviews</span>
+          </a>
+          <a href="../admin-support/SupportInbox.html" aria-current="page" class="min-h-12 px-md rounded-md bg-primary-container text-on-primary-container flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-lg">Support inbox</span>
+          </a>
+          <a href="../admin-settings/Settings.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-card truncate" data-design-text-token="label-md">Meenakshi S.</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ops Lead</span>
+        </div>
+        <a href="../admin-sign-in/AdminSignIn.html" aria-label="Sign out" class="w-12 h-12 rounded-md border border-outline-variant flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl flex flex-col gap-lg">
+      <header class="flex items-center justify-between gap-md flex-wrap">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Support inbox</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Customer and mechanic support threads linked to roadside assistance jobs</p>
+        </div>
+
+        <div class="flex items-center gap-xs" role="group" aria-label="Filter conversations">
+          <button type="button" class="min-h-10 px-md rounded-full bg-primary text-on-primary border border-on-primary font-label text-label-md" data-design-text-token="label-md">All (4)</button>
+          <button type="button" class="min-h-10 px-md rounded-full bg-card text-on-card border border-outline font-label text-label-md hover:bg-surface-subtle" data-design-text-token="label-md">Open</button>
+          <button type="button" class="min-h-10 px-md rounded-full bg-card text-on-card border border-outline font-label text-label-md hover:bg-surface-subtle" data-design-text-token="label-md">Replied</button>
+          <button type="button" class="min-h-10 px-md rounded-full bg-card text-on-card border border-outline font-label text-label-md hover:bg-surface-subtle" data-design-text-token="label-md">Resolved</button>
+        </div>
+      </header>
+
+      <!-- 3-Column Support Workspace -->
+      <div class="grid grid-cols-12 gap-lg flex-1 items-start">
+
+        <!-- 1. Conversation List (4 cols) -->
+        <section class="col-span-4 bg-card text-on-card rounded-md border border-outline shadow-sm divide-y divide-outline-variant overflow-hidden" aria-label="Conversations">
+          <!-- Thread 1: Open (Selected) -->
+          <button type="button" class="w-full text-left p-md bg-primary-container text-on-primary-container flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md truncate" data-design-text-token="title-md">Arjun Sundaram</span>
+              <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Open</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Customer · Payment · #VLK-8824</span>
+            <p class="font-body text-body-md text-on-surface-muted truncate" data-design-text-token="body-md">My UPI payment showed twice on Razorpay...</p>
+          </button>
+
+          <!-- Thread 2: Replied -->
+          <button type="button" class="w-full text-left p-md hover:bg-surface-subtle flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-card truncate" data-design-text-token="title-md">Karthik Raja</span>
+              <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Replied</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Mechanic · Payment · #VLK-8824</span>
+            <p class="font-body text-body-md text-on-surface-muted truncate" data-design-text-token="body-md">Customer paid ₹399 in cash, payout pending...</p>
+          </button>
+
+          <!-- Thread 3: Open -->
+          <button type="button" class="w-full text-left p-md hover:bg-surface-subtle flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-card truncate" data-design-text-token="title-md">Priya Raman</span>
+              <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Open</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Customer · App problem · #VLK-8819</span>
+            <p class="font-body text-body-md text-on-surface-muted truncate" data-design-text-token="body-md">Map pin drifted near SIPCOT Gate 2...</p>
+          </button>
+
+          <!-- Thread 4: Resolved -->
+          <button type="button" class="w-full text-left p-md hover:bg-surface-subtle flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-card truncate" data-design-text-token="title-md">Suresh Babu</span>
+              <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Resolved</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Customer · Other · #VLK-8790</span>
+            <p class="font-body text-body-md text-on-surface-muted truncate" data-design-text-token="body-md">Thanks, cancellation fee waived within 60s.</p>
+          </button>
+        </section>
+
+        <!-- 2. Chat Panel (5 cols) -->
+        <section class="col-span-5 bg-card text-on-card rounded-md border border-outline shadow-sm flex flex-col" aria-label="Conversation thread">
+          <!-- Thread Header -->
+          <div class="p-md border-b border-outline-variant flex items-center justify-between gap-md">
+            <div class="flex flex-col min-w-0">
+              <h2 class="font-title text-title-md text-on-card truncate" data-design-text-token="title-md">Arjun Sundaram</h2>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Topic: Payment · Job #VLK-8824</span>
+            </div>
+            <select aria-label="Conversation status" class="min-h-10 px-md rounded-md bg-surface border border-outline font-label text-label-md text-on-surface">
+              <option selected>Open</option>
+              <option>Replied</option>
+              <option>Resolved</option>
+            </select>
+          </div>
+
+          <!-- Messages -->
+          <div class="p-md flex flex-col gap-md min-h-[340px]">
+            <div class="max-w-[85%] self-start bg-surface text-on-surface rounded-md border border-outline-variant p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Arjun Sundaram · 11:43 AM</span>
+              <p class="font-body text-body-md" data-design-text-token="body-md">My UPI payment showed twice on Razorpay, can you check?</p>
+            </div>
+
+            <div class="max-w-[85%] self-end bg-primary-container text-on-primary-container rounded-md border border-outline p-md flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Meenakshi S. · 11:44 AM</span>
+              <p class="font-body text-body-md" data-design-text-token="body-md">Checking ref VLK-PAY-8421 now. Any duplicate debit is auto-refunded within 24 hours.</p>
+            </div>
+          </div>
+
+          <!-- Reply Box -->
+          <form onsubmit="event.preventDefault()" class="p-md border-t border-outline-variant flex items-center gap-sm">
+            <input
+              type="text"
+              placeholder="Reply to Arjun..."
+              aria-label="Reply to Arjun"
+              class="flex-1 min-h-12 px-md rounded-md bg-surface border border-outline font-body text-body-md text-on-surface"
+            >
+            <button
+              type="submit"
+              class="min-h-12 px-lg rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-md inline-flex items-center gap-xs shadow-sm hover:bg-primary-container shrink-0"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-md">Send</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 3. Job Details Sidebar (3 cols) -->
+        <aside class="col-span-3 bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-md" aria-label="Linked job details">
+          <div class="flex items-center justify-between gap-sm">
+            <h2 class="font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">Job #VLK-8824</h2>
+            <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+          </div>
+
+          <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Service &amp; vehicle</span>
+              <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Bike puncture · Honda Activa 6G</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Location</span>
+              <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">NH-48 Memorial, Sriperumbudur</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Customer</span>
+              <span class="font-body text-body-md text-on-card tabular-nums" data-design-text-token="body-md">Arjun Sundaram · +91 98401 44219</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Mechanic</span>
+              <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Karthik Raja · Sri Murugan Auto Works</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Payment</span>
+              <span class="font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">₹399 · UPI</span>
+            </div>
+          </div>
+
+          <a
+            href="../admin-requests/Requests.html"
+            class="w-full min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-label text-label-md inline-flex items-center justify-center gap-xs hover:bg-surface-subtle"
+          >
+            <span data-design-text-token="label-md">View in Requests</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

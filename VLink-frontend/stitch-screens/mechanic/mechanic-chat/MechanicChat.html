@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat with Mechanic — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Sticky Header with Call Button -->
+    <header class="sticky top-0 z-20 bg-card border-b border-outline-variant px-page-margin py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <a
+          href="../live-tracking/LiveTracking.html"
+          aria-label="Back to live tracking"
+          class="w-12 h-12 rounded-md bg-surface border border-outline flex items-center justify-center text-on-surface hover:bg-surface-subtle shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <img
+          src="../../images/mechanic_karthik.jpg"
+          alt="Karthik Raja"
+          class="w-10 h-10 rounded-full object-cover border border-outline shrink-0"
+        >
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-title text-title-md text-on-card truncate" data-design-text-token="title-md">Karthik Raja</h1>
+          <span class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Sri Murugan Auto · 4 min away</span>
+        </div>
+      </div>
+
+      <a
+        href="tel:+919840144219"
+        aria-label="Call mechanic"
+        class="min-h-12 px-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-md inline-flex items-center gap-xs shadow-sm hover:bg-primary-container shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+        <span data-design-text-token="label-md">Call</span>
+      </a>
+    </header>
+
+    <!-- Chat Messages -->
+    <main id="chat-log" class="flex-1 px-page-margin py-lg flex flex-col gap-md">
+      <span class="mx-auto px-md py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Today · Job #VLK-8824</span>
+
+      <!-- Mechanic Message 1 -->
+      <div class="max-w-[82%] self-start bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-md flex flex-col gap-xs">
+        <p class="font-body text-body-md" data-design-text-token="body-md">Hi Arjun, I'm passing Rajiv Gandhi Memorial on NH-48 now.</p>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">11:14 AM</span>
+      </div>
+
+      <!-- Customer Message -->
+      <div class="max-w-[82%] self-end bg-primary-container text-on-primary-container rounded-md border border-outline p-md flex flex-col gap-xs">
+        <p class="font-body text-body-md" data-design-text-token="body-md">Great, I'm parked near the bus stop. Silver Honda Activa 6G.</p>
+        <span class="font-label text-label-sm text-on-surface-muted self-end" data-design-text-token="label-sm">11:15 AM</span>
+      </div>
+
+      <!-- Mechanic Message 2 -->
+      <div class="max-w-[82%] self-start bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-md flex flex-col gap-xs">
+        <p class="font-body text-body-md" data-design-text-token="body-md">Got it. Carrying tubeless puncture kit and air pump.</p>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">11:15 AM</span>
+      </div>
+    </main>
+
+    <!-- Quick Replies + Message Composer -->
+    <footer class="sticky bottom-0 z-20 bg-card border-t border-outline-variant px-page-margin py-md flex flex-col gap-sm">
+      <div class="flex items-center gap-xs overflow-x-auto pb-xs">
+        <button type="button" onclick="sendQuick('I am near the petrol bunk')" class="min-h-12 px-md rounded-full bg-surface-subtle text-on-surface-subtle border border-outline-variant font-label text-label-sm shrink-0 hover:bg-primary-container" data-design-text-token="label-sm">Near petrol bunk</button>
+        <button type="button" onclick="sendQuick('Please call when you reach')" class="min-h-12 px-md rounded-full bg-surface-subtle text-on-surface-subtle border border-outline-variant font-label text-label-sm shrink-0 hover:bg-primary-container" data-design-text-token="label-sm">Call on arrival</button>
+      </div>
+
+      <form onsubmit="sendMsg(event)" class="flex items-center gap-sm">
+        <input
+          id="msg-input"
+          type="text"
+          placeholder="Message Karthik..."
+          aria-label="Message Karthik"
+          class="flex-1 min-h-12 px-md rounded-md bg-surface border border-outline font-body text-body-md text-on-surface"
+        >
+        <button
+          type="submit"
+          aria-label="Send message"
+          class="w-12 h-12 rounded-md bg-primary text-on-primary border border-on-primary flex items-center justify-center shadow-sm hover:bg-primary-container shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <script>
+    function appendBubble(text) {
+      var log = document.getElementById('chat-log');
+      var div = document.createElement('div');
+      div.className = 'max-w-[82%] self-end bg-primary-container text-on-primary-container rounded-md border border-outline p-md flex flex-col gap-xs';
+      div.innerHTML =
+        '<p class="font-body text-body-md" data-design-text-token="body-md"></p>' +
+        '<span class="font-label text-label-sm text-on-surface-muted self-end" data-design-text-token="label-sm">Just now</span>';
+      div.querySelector('p').textContent = text;
+      log.appendChild(div);
+    }
+
+    function sendQuick(text) {
+      appendBubble(text);
+    }
+
+    function sendMsg(e) {
+      e.preventDefault();
+      var input = document.getElementById('msg-input');
+      var val = input.value.trim();
+      if (!val) return;
+      appendBubble(val);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

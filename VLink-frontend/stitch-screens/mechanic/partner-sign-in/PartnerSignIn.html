@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLink Partner — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-xl overflow-y-auto gap-lg">
+    <!-- Brand Header -->
+    <header class="pt-md flex flex-col items-start gap-md">
+      <div class="flex items-center gap-md">
+        <div class="w-12 h-12 rounded-md bg-primary border border-outline flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 7.5L12.6 21.5C13.2 22.7 14.8 22.7 15.4 21.5L22.5 7.5" stroke="#0F2A2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="8.5" r="2.5" fill="#0F2A2E"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">VLink Partner</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Chennai &amp; Sriperumbudur</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Get nearby bike and car jobs</h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+          Simple job alerts, clear ₹ pay, and direct calls from riders near your shop.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Sign-In Card -->
+    <main class="w-full">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="w-full bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-lg"
+      >
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-title text-title-lg text-on-card" data-design-text-token="title-lg">Sign in to start</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Sign in to manage your workshop and receive roadside requests.
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <a
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          href="../partner-jobs/JobsHome.html"
+          class="w-full inline-flex items-center justify-center gap-md min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#0F2A2E" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </a>
+
+        <!-- "or" Divider -->
+        <div class="flex items-center gap-md" role="separator" aria-label="or">
+          <div class="h-px flex-1 bg-outline-variant"></div>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">or</span>
+          <div class="h-px flex-1 bg-outline-variant"></div>
+        </div>
+
+        <!-- Email & Password Form -->
+        <form onsubmit="event.preventDefault()" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="partner-signin-email" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Email</label>
+            <input
+              id="partner-signin-email"
+              type="email"
+              autocomplete="email"
+              placeholder="karthik@srimuruganauto.in"
+              class="w-full min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="partner-signin-password" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Password</label>
+              <a href="../partner-forgot-password/PartnerForgotPassword.html" class="font-label text-label-md text-on-surface underline underline-offset-4 hover:text-on-surface-muted" data-design-text-token="label-md">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input
+                id="partner-signin-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                class="w-full min-h-12 pl-md pr-12 rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+              >
+              <button
+                type="button"
+                aria-label="Show password"
+                onclick="togglePassword('partner-signin-password', this)"
+                class="absolute right-1 w-10 h-10 rounded-md flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <a
+            href="../partner-jobs/JobsHome.html"
+            class="w-full inline-flex items-center justify-center min-h-14 px-xl py-md rounded-md bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg">Sign in</span>
+          </a>
+        </form>
+
+        <p class="text-center font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          New partner?
+          <a href="../partner-sign-up/PartnerSignUp.html" class="font-label text-label-md text-on-card underline underline-offset-4 hover:text-on-surface-muted" data-design-text-token="label-md">Sign up</a>
+        </p>
+      </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pb-sm flex flex-col items-center gap-xs text-center">
+      <div class="flex items-center justify-center gap-lg">
+        <a href="../partner-terms/PartnerTermsOfService.html" class="inline-flex items-center min-h-12 px-sm font-label text-label-md text-on-surface underline underline-offset-4">
+          <span data-design-text-token="label-md">Terms</span>
+        </a>
+        <span class="text-on-surface-muted" aria-hidden="true">·</span>
+        <a href="../partner-privacy/PartnerPrivacyPolicy.html" class="inline-flex items-center min-h-12 px-sm font-label text-label-md text-on-surface underline underline-offset-4">
+          <span data-design-text-token="label-md">Privacy</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+  </script>
+</body>
+</html>

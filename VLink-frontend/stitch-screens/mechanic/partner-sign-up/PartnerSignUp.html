@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Sign Up — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col px-page-margin py-xl overflow-y-auto gap-lg">
+    <header class="flex items-center justify-between gap-md">
+      <a href="../partner-sign-in/PartnerSignIn.html" aria-label="Back to Partner Sign In" class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">VLink Partner</span>
+      <div class="w-12" aria-hidden="true"></div>
+    </header>
+
+    <main class="w-full flex-1 flex flex-col gap-lg pb-xl">
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Register as a partner</h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+          Create your account, verify your email, then set up your workshop and documents.
+        </p>
+      </div>
+
+      <article class="w-full bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-lg">
+        <form onsubmit="event.preventDefault()" class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="partner-owner" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Owner name</label>
+            <input
+              id="partner-owner"
+              type="text"
+              autocomplete="name"
+              placeholder="Karthik Raja"
+              class="w-full min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="partner-email" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Email</label>
+            <input
+              id="partner-email"
+              type="email"
+              autocomplete="email"
+              placeholder="karthik@srimuruganauto.in"
+              class="w-full min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="partner-phone" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Phone</label>
+            <input
+              id="partner-phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="+91 98400 12345"
+              class="w-full min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md tabular-nums focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="partner-password" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Password</label>
+            <div class="relative flex items-center">
+              <input
+                id="partner-password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="At least 8 characters"
+                class="w-full min-h-12 pl-md pr-12 rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+              >
+              <button
+                type="button"
+                aria-label="Show password"
+                onclick="togglePassword('partner-password', this)"
+                class="absolute right-1 w-10 h-10 rounded-md flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="partner-confirm" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Confirm password</label>
+            <div class="relative flex items-center">
+              <input
+                id="partner-confirm"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Re-enter your password"
+                class="w-full min-h-12 pl-md pr-12 rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+              >
+              <button
+                type="button"
+                aria-label="Show password"
+                onclick="togglePassword('partner-confirm', this)"
+                class="absolute right-1 w-10 h-10 rounded-md flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-sm pt-xs cursor-pointer">
+            <input type="checkbox" class="mt-1 h-5 w-5 rounded border-outline text-primary focus:ring-on-surface">
+            <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              I agree to VLink's <a href="../partner-terms/PartnerTermsOfService.html" class="text-on-card underline underline-offset-4">Terms</a> and <a href="../partner-privacy/PartnerPrivacyPolicy.html" class="text-on-card underline underline-offset-4">Privacy</a>
+            </span>
+          </label>
+
+          <a
+            href="../partner-verify-email/PartnerVerifyEmail.html"
+            class="w-full inline-flex items-center justify-center min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg">Create account</span>
+          </a>
+        </form>
+
+        <p class="text-center font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          Already registered?
+          <a href="../partner-sign-in/PartnerSignIn.html" class="font-label text-label-md text-on-card underline underline-offset-4" data-design-text-token="label-md">Sign in</a>
+        </p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+  </script>
+</body>
+</html>

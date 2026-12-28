@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-xl overflow-y-auto gap-lg">
+    <header class="flex items-center justify-between gap-md">
+      <a href="../sign-up/SignUp.html" aria-label="Back to Sign Up" class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Verify email</span>
+      <div class="w-12" aria-hidden="true"></div>
+    </header>
+
+    <main class="my-auto w-full">
+      <article class="w-full bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-xl flex flex-col items-center text-center gap-xl">
+        <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container border border-outline flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">mark_email_read</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-lg text-on-card" data-design-text-token="headline-lg">Check your inbox</h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            We sent a verification link to <span class="font-label text-label-md text-on-card">arjun@example.com</span>. Tap the link to activate your VLink account.
+          </p>
+        </div>
+
+        <div class="w-full flex flex-col gap-md">
+          <a
+            href="../home-no-active/HomeNoActive.html"
+            class="w-full inline-flex items-center justify-center min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-outline font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg">Continue to VLink</span>
+          </a>
+
+          <button
+            id="resend-btn"
+            type="button"
+            disabled
+            onclick="startCountdown()"
+            class="w-full min-h-12 px-lg rounded-md bg-surface text-on-surface-muted border border-outline font-label text-label-md tabular-nums disabled:opacity-75 hover:bg-surface-subtle"
+          >
+            <span id="resend-label" data-design-text-token="label-md">Resend email (0:45)</span>
+          </button>
+
+          <a
+            href="../sign-up/SignUp.html"
+            class="w-full inline-flex items-center justify-center min-h-12 px-lg rounded-md text-on-card font-label text-label-md underline underline-offset-4 hover:text-on-surface-muted"
+          >
+            <span data-design-text-token="label-md">Change email</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <div class="h-4" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    var secondsLeft = 45;
+    var timerId = null;
+    var btn = document.getElementById('resend-btn');
+    var label = document.getElementById('resend-label');
+
+    function renderCountdown() {
+      if (secondsLeft > 0) {
+        var s = secondsLeft < 10 ? '0' + secondsLeft : '' + secondsLeft;
+        label.textContent = 'Resend email (0:' + s + ')';
+        btn.disabled = true;
+        btn.classList.add('text-on-surface-muted');
+        btn.classList.remove('text-on-card');
+      } else {
+        label.textContent = 'Resend email';
+        btn.disabled = false;
+        btn.classList.remove('text-on-surface-muted');
+        btn.classList.add('text-on-card');
+      }
+    }
+
+    function startCountdown() {
+      if (timerId) clearInterval(timerId);
+      secondsLeft = 45;
+      renderCountdown();
+      timerId = setInterval(function () {
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          renderCountdown();
+        } else {
+          clearInterval(timerId);
+        }
+      }, 1000);
+    }
+
+    startCountdown();
+  </script>
+</body>
+</html>

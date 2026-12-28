@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../partner-profile/PartnerProfile.html"
+        aria-label="Back to profile"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card shadow-sm hover:bg-surface-subtle shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Settings</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin py-lg flex flex-col gap-xl mb-auto">
+
+      <!-- Account -->
+      <section class="flex flex-col gap-sm" aria-labelledby="partner-account-heading">
+        <h2 id="partner-account-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Account</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant overflow-hidden">
+          <a href="../partner-shop-setup/ShopSetup.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">storefront</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Shop details</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Sri Murugan Auto Works</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../partner-shop-setup/ShopSetup.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">call</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Phone number</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">+91 98400 12345</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../change-password/ChangePassword.html?from=partner" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">lock</span>
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Change password</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../partner-verification/Verification.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">badge</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Documents</span>
+                <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">ID &amp; shop verified</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../partner-earnings/Earnings.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">account_balance</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Payout account</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">UPI · karthik@okicici</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Preferences -->
+      <section class="flex flex-col gap-sm" aria-labelledby="partner-prefs-heading">
+        <h2 id="partner-prefs-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Preferences</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant overflow-hidden">
+          <a href="../language/Language.html?from=partner" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">translate</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Language</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">English / தமிழ்</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../notification-settings/NotificationSettings.html?from=partner" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">notifications</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Notifications</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Job &amp; payout updates</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">volume_up</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">New-request alert sound</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Loud chime for incoming jobs</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="New-request alert sound"
+              onclick="toggleSwitch(this)"
+              class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0"
+            >
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">vibration</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Vibration</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Vibrate on new job requests</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="Vibration"
+              onclick="toggleSwitch(this)"
+              class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0"
+            >
+              <span class="w-5 h-5 rounded-full bg-card shadow-sm"></span>
+            </button>
+          </div>
+
+          <a href="../empty-location/TurnOnLocation.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">my_location</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Location permission</span>
+                <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Always allow while online</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section class="flex flex-col gap-sm" aria-labelledby="partner-support-heading">
+        <h2 id="partner-support-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Support</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm overflow-hidden">
+          <a href="../partner-support-chat/PartnerSupportChat.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">help</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Help &amp; support</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">VLink Partner Desk · Chennai</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Legal -->
+      <section class="flex flex-col gap-sm" aria-labelledby="partner-legal-heading">
+        <h2 id="partner-legal-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Legal</h2>
+        <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant overflow-hidden">
+          <a href="../partner-terms/PartnerTermsOfService.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">description</span>
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Terms of Service</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../partner-privacy/PartnerPrivacyPolicy.html" class="min-h-14 px-lg py-md flex items-center justify-between gap-md hover:bg-surface-subtle">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">shield</span>
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Privacy Policy</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Sign Out & Delete Account -->
+      <section class="flex flex-col gap-md pb-md">
+        <a
+          href="../partner-sign-in/PartnerSignIn.html"
+          class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-card text-on-surface border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign out</span>
+        </a>
+
+        <a
+          href="../delete-account/DeleteAccount.html?from=partner"
+          class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-card text-danger border border-danger font-label text-label-lg hover:bg-danger-container transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete_forever</span>
+          <span data-design-text-token="label-lg">Delete account</span>
+        </a>
+
+        <p class="text-center font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">VLink Partner v2.4.0 · Sriperumbudur</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      var on = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', on ? 'false' : 'true');
+      btn.className = on
+        ? 'w-12 h-7 rounded-full bg-surface-subtle border border-outline p-xs flex items-center justify-start transition-colors duration-state-change ease-state-change shrink-0'
+        : 'w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0';
+    }
+  </script>
+</body>
+</html>

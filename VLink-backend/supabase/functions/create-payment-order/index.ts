@@ -102,6 +102,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
       if (!Number.isFinite(amountInr) || amountInr <= 0) {
         return jsonResponse({ error: 'nothing_to_bill' }, 400);
       }
+      if (Math.round(amountInr * 100) < 100) {
+        return jsonResponse({ error: 'amount_below_minimum' }, 400);
+      }
 
       const { data: pendingPay, error: pendErr } = await admin
         .from('payments')
@@ -117,9 +120,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
         return jsonResponse({ error: 'database_error' }, 500);
       }
       if (pendingPay?.razorpay_order_id && Number(pendingPay.amount) === amountInr) {
+        const pendingPaise = Math.round(amountInr * 100);
         return jsonResponse({
           order_id: pendingPay.razorpay_order_id,
-          amount_paise: Math.round(amountInr * 100),
+          amount: pendingPaise,
+          amount_paise: pendingPaise,
+          currency: 'INR',
           key_id: razorpayKeyId,
           job_id: jobId,
         });
@@ -151,6 +157,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
       if (!Number.isFinite(amountInr) || amountInr <= 0) {
         return jsonResponse({ error: 'invalid_fee_amount' }, 400);
       }
+      if (Math.round(amountInr * 100) < 100) {
+        return jsonResponse({ error: 'amount_below_minimum' }, 400);
+      }
 
       const { data: pendingPay, error: pendErr } = await admin
         .from('payments')
@@ -166,9 +175,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
         return jsonResponse({ error: 'database_error' }, 500);
       }
       if (pendingPay?.razorpay_order_id && Number(pendingPay.amount) === amountInr) {
+        const pendingPaise = Math.round(amountInr * 100);
         return jsonResponse({
           order_id: pendingPay.razorpay_order_id,
-          amount_paise: Math.round(amountInr * 100),
+          amount: pendingPaise,
+          amount_paise: pendingPaise,
+          currency: 'INR',
           key_id: razorpayKeyId,
           job_id: jobId,
         });
@@ -176,6 +188,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const amountPaise = Math.round(amountInr * 100);
+    if (amountPaise < 100) {
+      return jsonResponse({ error: 'amount_below_minimum' }, 400);
+    }
     const shortId = targetId.replace(/-/g, '').slice(0, 28);
     const receipt = `vl_${kind === 'job' ? 'j' : 'f'}_${shortId}`;
 
@@ -199,13 +214,16 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     if (!razorpayRes.ok) {
       console.error('Razorpay order creation failed with status', razorpayRes.status);
-      return jsonResponse({ error: 'razorpay_order_failed' }, 502);
+      if (razorpayRes.status === 401 || razorpayRes.status === 403) {
+        return jsonResponse({ error: 'razorpay_auth_failed' }, 401);
+      }
+      return jsonResponse({ error: 'razorpay_order_failed' }, 500);
     }
 
     const order = await razorpayRes.json();
     const orderId = order?.id;
     if (typeof orderId !== 'string' || !orderId) {
-      return jsonResponse({ error: 'razorpay_invalid_response' }, 502);
+      return jsonResponse({ error: 'razorpay_invalid_response' }, 500);
     }
 
     const { error: insertErr } = await admin.from('payments').insert({
@@ -226,7 +244,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     return jsonResponse({
       order_id: orderId,
+      amount: amountPaise,
       amount_paise: amountPaise,
+      currency: typeof order.currency === 'string' && order.currency ? order.currency : 'INR',
       key_id: razorpayKeyId,
       job_id: jobId,
     });

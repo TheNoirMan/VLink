@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex flex-col items-center justify-center p-xl">
+
+    <main class="w-full max-w-md bg-card text-on-card rounded-md border border-outline shadow-sm p-2xl flex flex-col gap-lg">
+      <!-- Brand -->
+      <div class="flex flex-col items-center text-center gap-md">
+        <div class="w-16 h-16 rounded-md bg-primary text-on-primary border border-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm w-fit mx-auto" data-design-text-token="label-sm">VLink Admin</span>
+          <h1 class="font-headline text-headline-lg text-on-card" data-design-text-token="headline-lg">Operations console</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Manage Chennai mechanics, roadside requests, payouts, and reviews.</p>
+        </div>
+      </div>
+
+      <!-- Email & Password Form -->
+      <form onsubmit="event.preventDefault()" class="flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="admin-email" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Email</label>
+          <input
+            id="admin-email"
+            type="email"
+            autocomplete="email"
+            placeholder="meenakshi@vlink.in"
+            class="w-full min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <label for="admin-password" class="font-label text-label-md text-on-card" data-design-text-token="label-md">Password</label>
+            <a href="../admin-forgot-password/AdminForgotPassword.html" class="font-label text-label-md text-on-surface underline underline-offset-4 hover:text-on-surface-muted" data-design-text-token="label-md">Forgot password?</a>
+          </div>
+          <div class="relative flex items-center">
+            <input
+              id="admin-password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              class="w-full min-h-12 pl-md pr-12 rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+            <button
+              type="button"
+              aria-label="Show password"
+              onclick="togglePassword('admin-password', this)"
+              class="absolute right-1 w-10 h-10 rounded-md flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <a
+          href="../admin-dashboard/Dashboard.html"
+          class="w-full inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg">Sign in</span>
+        </a>
+      </form>
+
+      <!-- "or" Divider -->
+      <div class="flex items-center gap-md" role="separator" aria-label="or">
+        <div class="h-px flex-1 bg-outline-variant"></div>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">or</span>
+        <div class="h-px flex-1 bg-outline-variant"></div>
+      </div>
+
+      <!-- Google Sign In -->
+      <div class="flex flex-col gap-md">
+        <a
+          href="../admin-dashboard/Dashboard.html"
+          class="w-full inline-flex items-center justify-center gap-md min-h-12 px-xl py-md rounded-md bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+        >
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#0F2A2E" d="M21.35 11.1h-9.17v2.98h5.27c-.45 2.38-2.55 3.86-5.27 3.86-3.22 0-5.84-2.62-5.84-5.84s2.62-5.84 5.84-5.84c1.49 0 2.84.56 3.88 1.48l2.24-2.24C16.82 4.1 14.63 3.2 12.18 3.2 7.2 3.2 3.16 7.24 3.16 12.22s4.04 9.02 9.02 9.02c5.2 0 8.65-3.66 8.65-8.8 0-.59-.07-1.05-.16-1.34z"/>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </a>
+
+        <p class="text-center font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Access by invitation only</p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      var input = document.getElementById(inputId);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+  </script>
+</body>
+</html>

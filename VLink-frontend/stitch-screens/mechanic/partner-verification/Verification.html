@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Verification — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../partner-shop-setup/ShopSetup.html"
+        aria-label="Back"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-card text-on-card border border-outline shadow-sm hover:bg-surface-subtle"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Document check</h1>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Step 2 of 2 · Verify your shop</span>
+      </div>
+    </header>
+
+    <main class="px-page-margin py-lg flex flex-col gap-xl mb-auto">
+      <!-- Status Switcher (Pending / Approved / Rejected) -->
+      <section class="flex flex-col gap-sm" aria-label="Verification status preview">
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" onclick="setStatus('pending', this)" class="status-tab min-h-12 px-sm rounded-md bg-warning-container text-on-warning-container border border-warning font-label text-label-md">
+            <span data-design-text-token="label-md">Pending</span>
+          </button>
+          <button type="button" onclick="setStatus('approved', this)" class="status-tab min-h-12 px-sm rounded-md bg-card text-on-card border border-outline font-label text-label-md">
+            <span data-design-text-token="label-md">Approved</span>
+          </button>
+          <button type="button" onclick="setStatus('rejected', this)" class="status-tab min-h-12 px-sm rounded-md bg-card text-on-card border border-outline font-label text-label-md">
+            <span data-design-text-token="label-md">Rejected</span>
+          </button>
+        </div>
+
+        <!-- Status Banner Card -->
+        <div id="status-banner" class="bg-warning-container text-on-warning-container rounded-md border border-warning p-lg flex items-start gap-md">
+          <span id="status-icon" class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">hourglass_top</span>
+          <div class="flex flex-col gap-xs">
+            <h2 id="status-title" class="font-title text-title-md" data-design-text-token="title-md">Checking your documents</h2>
+            <p id="status-desc" class="font-body text-body-md" data-design-text-token="body-md">
+              Usually takes 2 to 4 hours. We will notify you once approved.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upload ID Proof -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. ID proof</h2>
+        <label class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md cursor-pointer hover:bg-surface-subtle">
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Aadhaar or Licence</span>
+              <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Uploaded · aadhaar_karthik.jpg</span>
+            </div>
+          </div>
+          <span class="px-md py-sm rounded-md bg-surface border border-outline font-label text-label-md text-on-surface shrink-0" data-design-text-token="label-md">Change</span>
+          <input type="file" accept="image/*" class="sr-only">
+        </label>
+      </section>
+
+      <!-- Upload Shop Proof -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. Shop proof</h2>
+        <label class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md cursor-pointer hover:bg-surface-subtle">
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Shop licence or board</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Clear photo with shop name</span>
+            </div>
+          </div>
+          <span class="px-md py-sm rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Upload</span>
+          <input type="file" accept="image/*" class="sr-only">
+        </label>
+      </section>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <a
+        href="../partner-jobs/JobsHome.html"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Go to Jobs home</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function setStatus(state, btn) {
+      var banner = document.getElementById('status-banner');
+      var icon = document.getElementById('status-icon');
+      var title = document.getElementById('status-title');
+      var desc = document.getElementById('status-desc');
+
+      document.querySelectorAll('.status-tab').forEach(function (t) {
+        t.className = 'status-tab min-h-12 px-sm rounded-md bg-card text-on-card border border-outline font-label text-label-md';
+      });
+
+      if (state === 'pending') {
+        btn.className = 'status-tab min-h-12 px-sm rounded-md bg-warning-container text-on-warning-container border border-warning font-label text-label-md';
+        banner.className = 'bg-warning-container text-on-warning-container rounded-md border border-warning p-lg flex items-start gap-md';
+        icon.textContent = 'hourglass_top';
+        title.textContent = 'Checking your documents';
+        desc.textContent = 'Usually takes 2 to 4 hours. We will notify you once approved.';
+      } else if (state === 'approved') {
+        btn.className = 'status-tab min-h-12 px-sm rounded-md bg-success-container text-on-success-container border border-success font-label text-label-md';
+        banner.className = 'bg-success-container text-on-success-container rounded-md border border-success p-lg flex items-start gap-md';
+        icon.textContent = 'verified';
+        title.textContent = 'Approved — ready for jobs';
+        desc.textContent = 'Your ID and shop proof are verified. Go online to accept requests.';
+      } else {
+        btn.className = 'status-tab min-h-12 px-sm rounded-md bg-danger-container text-on-danger-container border border-danger font-label text-label-md';
+        banner.className = 'bg-danger-container text-on-danger-container rounded-md border border-danger p-lg flex items-start gap-md';
+        icon.textContent = 'error';
+        title.textContent = 'Rejected — action needed';
+        desc.textContent = 'Reason: Shop board photo was blurry. Upload a clear daytime photo.';
+      }
+    }
+  </script>
+</body>
+</html>

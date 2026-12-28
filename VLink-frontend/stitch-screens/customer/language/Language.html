@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-xl gap-lg">
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../settings/CustomerSettings.html" aria-label="Back to Settings" class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Language</h1>
+      <div class="w-12" aria-hidden="true"></div>
+    </header>
+
+    <main class="w-full flex-1 flex flex-col gap-md">
+      <p class="px-xs font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+        Choose the language for menus, job alerts, and receipts.
+      </p>
+
+      <div class="flex flex-col gap-md" role="radiogroup" aria-label="App language">
+        <button
+          type="button"
+          role="radio"
+          aria-checked="true"
+          onclick="selectLang(this)"
+          class="lang-option w-full min-h-14 p-lg rounded-md bg-primary-container text-on-primary-container border border-on-surface shadow-sm flex items-center justify-between gap-md text-left"
+        >
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">English</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Default · Chennai &amp; Sriperumbudur</span>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-on-surface check-icon" aria-hidden="true">radio_button_checked</span>
+        </button>
+
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          onclick="selectLang(this)"
+          class="lang-option w-full min-h-14 p-lg rounded-md bg-card text-on-card border border-outline-variant shadow-sm flex items-center justify-between gap-md text-left hover:bg-surface-subtle"
+        >
+          <div class="flex flex-col gap-xs">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">தமிழ் (Tamil)</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">தமிழ் · சென்னை &amp; ஸ்ரீபெரும்புதூர்</span>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted check-icon" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="w-full pb-sm">
+      <!-- COMPONENT: button-primary -->
+      <a
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        href="../settings/CustomerSettings.html"
+        class="w-full inline-flex items-center justify-center min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-outline font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Save language</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('from') === 'partner') {
+      document.querySelectorAll('a[href="../settings/CustomerSettings.html"]').forEach(function(link) {
+        link.setAttribute('href', '../partner-settings/PartnerSettings.html');
+      });
+    }
+
+    function selectLang(selected) {
+      var options = document.querySelectorAll('.lang-option');
+      options.forEach(function(opt) {
+        var isTarget = opt === selected;
+        opt.setAttribute('aria-checked', isTarget ? 'true' : 'false');
+        var icon = opt.querySelector('.check-icon');
+        if (isTarget) {
+          opt.className = 'lang-option w-full min-h-14 p-lg rounded-md bg-primary-container text-on-primary-container border border-on-surface shadow-sm flex items-center justify-between gap-md text-left';
+          icon.textContent = 'radio_button_checked';
+          icon.className = 'material-symbols-outlined text-title-lg text-on-surface check-icon';
+        } else {
+          opt.className = 'lang-option w-full min-h-14 p-lg rounded-md bg-card text-on-card border border-outline-variant shadow-sm flex items-center justify-between gap-md text-left hover:bg-surface-subtle';
+          icon.textContent = 'radio_button_unchecked';
+          icon.className = 'material-symbols-outlined text-title-lg text-on-surface-muted check-icon';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

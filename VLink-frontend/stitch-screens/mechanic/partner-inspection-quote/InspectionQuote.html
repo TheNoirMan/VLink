@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Quote — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../partner-active-job/ActiveJob.html"
+        aria-label="Back to active job"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Inspection quote</h1>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Arjun Sundaram · Honda Activa 6G</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin py-lg flex flex-col gap-lg mb-auto">
+
+      <!-- Job Info Banner -->
+      <section class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Reported issue</span>
+          <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Rear tyre puncture</span>
+        </div>
+        <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Bike</span>
+      </section>
+
+      <!-- Line Items -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Work &amp; parts</h2>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">3 items</span>
+        </div>
+
+        <div id="line-items" class="flex flex-col gap-md">
+          <!-- Item 1 -->
+          <div class="quote-item bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md" data-amount="250">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Tubeless puncture repair</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Mushroom plug + air check</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹250</span>
+              <button
+                type="button"
+                aria-label="Remove Tubeless puncture repair"
+                onclick="removeItem(this)"
+                class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface-subtle border border-outline-variant flex items-center justify-center hover:bg-danger-container hover:text-on-danger-container"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="quote-item bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md" data-amount="100">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Tyre valve stem</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">New brass valve pin</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹100</span>
+              <button
+                type="button"
+                aria-label="Remove Tyre valve stem"
+                onclick="removeItem(this)"
+                class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface-subtle border border-outline-variant flex items-center justify-center hover:bg-danger-container hover:text-on-danger-container"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="quote-item bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md" data-amount="149">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Roadside visit fee</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">NH-48 Sriperumbudur (1.2 km)</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹149</span>
+              <button
+                type="button"
+                aria-label="Remove Roadside visit fee"
+                onclick="removeItem(this)"
+                class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface-subtle border border-outline-variant flex items-center justify-center hover:bg-danger-container hover:text-on-danger-container"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Extra Item -->
+        <button
+          type="button"
+          onclick="addExtraItem()"
+          class="w-full min-h-14 px-lg rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm flex items-center justify-center gap-sm hover:bg-surface-subtle"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add another item (₹150)</span>
+        </button>
+      </section>
+
+      <!-- Total Card -->
+      <section class="bg-primary-container text-on-primary-container rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md" data-design-text-token="title-md">Total quote</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Customer approves before work</span>
+        </div>
+        <span id="total-amount" class="font-headline text-headline-lg tabular-nums" data-design-text-token="headline-lg">₹499</span>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <a
+        href="../partner-complete-service/CompleteService.html"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+        <span data-design-text-token="label-lg">Send to customer</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function updateTotal() {
+      var items = document.querySelectorAll('#line-items .quote-item');
+      var sum = 0;
+      items.forEach(function (el) {
+        sum += parseInt(el.getAttribute('data-amount') || '0', 10);
+      });
+      document.getElementById('total-amount').textContent = '₹' + sum;
+    }
+
+    function removeItem(btn) {
+      var card = btn.closest('.quote-item');
+      if (card) {
+        card.remove();
+        updateTotal();
+      }
+    }
+
+    function addExtraItem() {
+      var list = document.getElementById('line-items');
+      var div = document.createElement('div');
+      div.className = 'quote-item bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center justify-between gap-md';
+      div.setAttribute('data-amount', '150');
+      div.innerHTML =
+        '<div class="flex flex-col gap-xs min-w-0">' +
+        '  <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Extra part / labour</span>' +
+        '  <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Added on inspection</span>' +
+        '</div>' +
+        '<div class="flex items-center gap-sm shrink-0">' +
+        '  <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹150</span>' +
+        '  <button type="button" aria-label="Remove Extra part" onclick="removeItem(this)" class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface-subtle border border-outline-variant flex items-center justify-center hover:bg-danger-container hover:text-on-danger-container">' +
+        '    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>' +
+        '  </button>' +
+        '</div>';
+      list.appendChild(div);
+      updateTotal();
+    }
+  </script>
+</body>
+</html>

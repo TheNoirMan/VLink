@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Profile Setup — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../partner-sign-in/PartnerSignIn.html"
+        aria-label="Back"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-card text-on-card border border-outline shadow-sm hover:bg-surface-subtle"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shop setup</h1>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Step 1 of 2 · Shop details</span>
+      </div>
+    </header>
+
+    <!-- Setup Form -->
+    <main class="px-page-margin py-lg flex flex-col gap-xl mb-auto">
+      <!-- Owner & Shop Name + Phone -->
+      <section class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Owner name</span>
+          <input
+            type="text"
+            value="Karthik Raja"
+            class="w-full min-h-12 px-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Shop name</span>
+          <input
+            type="text"
+            value="Sri Murugan Auto Works"
+            class="w-full min-h-12 px-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone number</span>
+          <input
+            type="tel"
+            inputmode="numeric"
+            value="+91 98401 22334"
+            class="w-full min-h-12 px-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md tabular-nums focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </label>
+      </section>
+
+      <!-- Bike / Car -->
+      <section class="flex flex-col gap-sm" aria-labelledby="veh-heading">
+        <h2 id="veh-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vehicles you repair</h2>
+        <div class="grid grid-cols-2 gap-md">
+          <button
+            type="button"
+            aria-pressed="true"
+            onclick="toggleBtn(this)"
+            class="min-h-14 px-lg py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg flex items-center justify-center gap-sm shadow-sm"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">two_wheeler</span>
+            <span data-design-text-token="label-lg">Bike</span>
+          </button>
+
+          <button
+            type="button"
+            aria-pressed="true"
+            onclick="toggleBtn(this)"
+            class="min-h-14 px-lg py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg flex items-center justify-center gap-sm shadow-sm"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="label-lg">Car</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="flex flex-col gap-sm" aria-labelledby="srv-heading">
+        <h2 id="srv-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Services</h2>
+        <div class="flex flex-wrap gap-sm">
+          <button type="button" aria-pressed="true" onclick="toggleChip(this)" class="min-h-12 px-lg py-sm rounded-full bg-primary text-on-primary border border-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Puncture</span>
+          </button>
+          <button type="button" aria-pressed="true" onclick="toggleChip(this)" class="min-h-12 px-lg py-sm rounded-full bg-primary text-on-primary border border-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Battery</span>
+          </button>
+          <button type="button" aria-pressed="true" onclick="toggleChip(this)" class="min-h-12 px-lg py-sm rounded-full bg-primary text-on-primary border border-on-primary font-label text-label-md">
+            <span data-design-text-token="label-md">Brake</span>
+          </button>
+          <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="min-h-12 px-lg py-sm rounded-full bg-card text-on-card border border-outline font-label text-label-md">
+            <span data-design-text-token="label-md">Engine</span>
+          </button>
+          <button type="button" aria-pressed="false" onclick="toggleChip(this)" class="min-h-12 px-lg py-sm rounded-full bg-card text-on-card border border-outline font-label text-label-md">
+            <span data-design-text-token="label-md">Towing</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Shop Location Pin -->
+      <section class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Shop location pin</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-title-lg text-danger absolute left-lg pointer-events-none" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">location_on</span>
+          <input
+            type="text"
+            value="NH-48 Service Rd, Sriperumbudur"
+            class="w-full min-h-12 pl-2xl pr-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </div>
+      </section>
+
+      <!-- Shop Photos -->
+      <section class="flex flex-col gap-sm" aria-labelledby="photos-heading">
+        <h2 id="photos-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Shop photos</h2>
+        <div class="grid grid-cols-3 gap-sm">
+          <img src="../../images/workshop_bay.jpg" alt="Workshop bay" class="w-full h-24 rounded-md object-cover border border-outline-variant">
+          <img src="../../images/workshop_service.jpg" alt="Service area" class="w-full h-24 rounded-md object-cover border border-outline-variant">
+          <label class="w-full h-24 rounded-md bg-card border border-dashed border-outline flex flex-col items-center justify-center gap-xs cursor-pointer hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Add photo</span>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Save Button -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <a
+        href="../partner-verification/Verification.html"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Save &amp; continue</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function toggleBtn(btn) {
+      var active = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', active ? 'false' : 'true');
+      if (active) {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'border-on-primary');
+        btn.classList.add('bg-card', 'text-on-card', 'border-outline');
+      } else {
+        btn.classList.remove('bg-card', 'text-on-card', 'border-outline');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-on-primary');
+      }
+    }
+    function toggleChip(chip) { toggleBtn(chip); }
+  </script>
+</body>
+</html>

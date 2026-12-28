@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../profile/Profile.html"
+        aria-label="Back to profile"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card shadow-sm hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edit profile</h1>
+    </header>
+
+    <!-- Main Form -->
+    <main class="px-page-margin py-lg flex flex-col gap-xl mb-auto">
+
+      <!-- Photo Section -->
+      <section class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-center justify-between gap-md" aria-label="Profile photo">
+        <div class="flex items-center gap-md min-w-0">
+          <div class="w-16 h-16 rounded-full bg-primary text-on-primary border border-outline flex items-center justify-center shrink-0">
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">AS</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Profile photo</span>
+            <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Shown to your mechanic</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center gap-xs min-h-12 px-md rounded-md bg-surface text-on-surface border border-outline font-label text-label-md hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-md">Change</span>
+        </button>
+      </section>
+
+      <!-- Personal Details -->
+      <section class="flex flex-col gap-lg" aria-label="Personal details">
+        <!-- Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full name</span>
+          <input
+            type="text"
+            value="Arjun Sundaram"
+            placeholder="Enter your name"
+            class="w-full min-h-[48px] px-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md placeholder:text-on-surface-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </label>
+
+        <!-- Phone -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone number</span>
+          <input
+            type="tel"
+            value="+91 98401 44219"
+            placeholder="+91 98401 00000"
+            class="w-full min-h-[48px] px-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md tabular-nums placeholder:text-on-surface-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          >
+        </label>
+      </section>
+
+      <!-- Vehicles Section -->
+      <section class="flex flex-col gap-sm" aria-labelledby="vehicles-heading">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="vehicles-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vehicles</h2>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">2 saved</span>
+        </div>
+
+        <div id="vehicle-list" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm divide-y divide-outline-variant">
+          <!-- Vehicle 1 -->
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface shrink-0" aria-hidden="true">two_wheeler</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-body-lg text-on-card truncate" data-design-text-token="body-lg">Honda Activa 6G</span>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">TN 11 AV 4821</span>
+              </div>
+            </div>
+            <button type="button" onclick="this.closest('div').remove()" aria-label="Remove Honda Activa 6G" class="w-12 h-12 rounded-md flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Vehicle 2 -->
+          <div class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-on-surface shrink-0" aria-hidden="true">directions_car</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-body-lg text-on-card truncate" data-design-text-token="body-lg">Hyundai i20 Sportz</span>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">TN 09 CK 7710</span>
+              </div>
+            </div>
+            <button type="button" onclick="this.closest('div').remove()" aria-label="Remove Hyundai i20 Sportz" class="w-12 h-12 rounded-md flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add vehicle</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky Save CTA -->
+    <div class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <a
+        href="../profile/Profile.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary border border-outline font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-lg">Save changes</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

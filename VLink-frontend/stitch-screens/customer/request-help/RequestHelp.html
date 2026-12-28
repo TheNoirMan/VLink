@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Help — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <!-- COMPONENT: button-icon -->
+      <a
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        href="../home/Home.html"
+        aria-label="Back to map"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-card text-on-card border border-outline shadow-sm hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Request help</h1>
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sriperumbudur · Avg arrival 14 min</span>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="px-page-margin py-lg flex flex-col gap-xl">
+
+      <!-- 1. Vehicle Type: Bike or Car -->
+      <section class="flex flex-col gap-sm" aria-labelledby="vehicle-heading">
+        <h2 id="vehicle-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. Choose your vehicle</h2>
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <!-- COMPONENT: card-interactive-2 -->
+          <button
+            type="button"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-vehicle="bike"
+            aria-pressed="true"
+            onclick="selectVehicle('bike', this)"
+            class="vehicle-card h-full min-h-14 text-left bg-primary text-on-primary rounded-md border border-on-primary shadow-sm p-lg flex items-center gap-md transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">two_wheeler</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md" data-design-text-token="title-md">Bike</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Scooter / Moto</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            data-vehicle="car"
+            aria-pressed="false"
+            onclick="selectVehicle('car', this)"
+            class="vehicle-card h-full min-h-14 text-left bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-center gap-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">directions_car</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md" data-design-text-token="title-md">Car</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Hatch / Sedan / SUV</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Problem Type -->
+      <section class="flex flex-col gap-sm" aria-labelledby="problem-heading">
+        <h2 id="problem-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. What is the problem?</h2>
+        <div class="flex flex-col gap-sm">
+          <!-- Puncture with Fixed Price -->
+          <button
+            type="button"
+            aria-pressed="true"
+            onclick="selectProblem(this)"
+            class="problem-option w-full min-h-14 text-left bg-primary-container text-on-primary-container rounded-md border border-on-primary shadow-sm px-lg py-md flex items-center justify-between gap-md transition-colors duration-state-change ease-state-change"
+          >
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tire_repair</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md" data-design-text-token="title-md">Puncture</span>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">On-spot tube or tubeless repair</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0 px-sm py-xs rounded-sm bg-success-container text-on-success-container">
+              <span id="puncture-price" class="font-title text-title-md tabular-nums" data-design-text-token="title-md">₹399</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Fixed price</span>
+            </div>
+          </button>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <button
+              type="button"
+              aria-pressed="false"
+              onclick="selectProblem(this)"
+              class="problem-option min-h-12 text-left bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center gap-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">battery_alert</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Battery</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed="false"
+              onclick="selectProblem(this)"
+              class="problem-option min-h-12 text-left bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center gap-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Engine</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed="false"
+              onclick="selectProblem(this)"
+              class="problem-option min-h-12 text-left bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center gap-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Brake</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed="false"
+              onclick="selectProblem(this)"
+              class="problem-option min-h-12 text-left bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center gap-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Other</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Note & Photo Upload -->
+      <section class="flex flex-col gap-md" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3. Details &amp; photo</h2>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Note for mechanic (optional)</span>
+          <textarea
+            rows="2"
+            placeholder="Rear tyre flat near Rajiv Gandhi Memorial service lane"
+            class="w-full px-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md placeholder:text-on-surface-muted focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+          ></textarea>
+        </label>
+
+        <!-- Photo Upload -->
+        <label class="w-full min-h-14 rounded-md bg-card border border-dashed border-outline px-lg py-md flex items-center justify-between gap-md cursor-pointer hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-md bg-surface-subtle text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span>
+            </span>
+            <div class="flex flex-col">
+              <span id="photo-label" class="font-label text-label-lg text-on-card" data-design-text-token="label-lg">Add a photo</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Helps the mechanic bring the right tyre or part</span>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-on-surface underline underline-offset-4 shrink-0" data-design-text-token="label-md">Upload</span>
+          <input type="file" accept="image/*" class="sr-only" onchange="updatePhotoName(this)">
+        </label>
+      </section>
+
+      <!-- 4. Pickup Pin -->
+      <section class="flex flex-col gap-sm" aria-labelledby="pickup-heading">
+        <h2 id="pickup-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">4. Pickup pin</h2>
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-xs">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-lg text-danger absolute left-lg pointer-events-none" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">location_on</span>
+            <input
+              type="text"
+              value="NH-48, near Rajiv Gandhi Memorial, Sriperumbudur"
+              class="w-full min-h-12 pl-2xl pr-lg py-md rounded-md bg-card text-on-card border border-outline font-body text-body-md focus:border-on-surface focus:ring-1 focus:ring-on-surface"
+            >
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pinned via GPS · Tap to edit nearby landmark</span>
+        </label>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Send Request Bar -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <!-- COMPONENT: button-primary -->
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface active:opacity-90 transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+        <span data-design-text-token="label-lg">Send request</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    function selectVehicle(type, btn) {
+      document.querySelectorAll('.vehicle-card').forEach(function (card) {
+        card.setAttribute('aria-pressed', 'false');
+        card.classList.remove('bg-primary', 'text-on-primary', 'border-on-primary');
+        card.classList.add('bg-card', 'text-on-card', 'border-outline');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-card', 'text-on-card', 'border-outline');
+      btn.classList.add('bg-primary', 'text-on-primary', 'border-on-primary');
+
+      var priceEl = document.getElementById('puncture-price');
+      if (priceEl) {
+        priceEl.textContent = type === 'car' ? '₹599' : '₹399';
+      }
+    }
+
+    function selectProblem(btn) {
+      document.querySelectorAll('.problem-option').forEach(function (opt) {
+        opt.setAttribute('aria-pressed', 'false');
+        opt.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-on-primary');
+        opt.classList.add('bg-card', 'text-on-card', 'border-outline');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-card', 'text-on-card', 'border-outline');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-on-primary');
+    }
+
+    function updatePhotoName(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('photo-label').textContent = input.files[0].name;
+      }
+    }
+  </script>
+</body>
+</html>

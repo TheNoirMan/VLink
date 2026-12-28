@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Tracking — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto relative flex flex-col justify-between overflow-hidden bg-surface-subtle">
+
+    <!-- Live Route Map -->
+    <div class="absolute inset-0 z-0" aria-label="Live route map along NH-48 Sriperumbudur">
+      <svg class="w-full h-full" viewBox="0 0 390 884" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="884" fill="#EDF4F4"/>
+        <rect x="24" y="140" width="130" height="110" rx="12" fill="#DCEEE4"/>
+        <rect x="245" y="340" width="120" height="95" rx="12" fill="#DCEEE4"/>
+        <path d="M0 280 L390 250" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M0 470 L390 495" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M180 0 L165 884" stroke="#FFFFFF" stroke-width="12"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#D5E0E0" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-20 410 C110 385, 250 365, 410 330" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+
+        <!-- Active Route Line from Mechanic to Customer -->
+        <path d="M96 290 L175 376 C205 372, 232 367, 258 362" stroke="#0F2A2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M96 290 L175 376 C205 372, 232 367, 258 362" stroke="#85CED1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Customer Pickup Pin -->
+        <circle cx="258" cy="362" r="14" fill="#85CED1" fill-opacity="0.45"/>
+        <circle cx="258" cy="362" r="7" fill="#0F2A2E" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+
+      <!-- Mechanic Marker on Map -->
+      <div class="absolute left-[24%] top-[31%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs">
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container border border-on-primary shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">two_wheeler</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Karthik</span>
+        </span>
+      </div>
+
+      <!-- You Marker -->
+      <div class="absolute left-[66%] top-[44%] -translate-x-1/2 -translate-y-1/2">
+        <span class="px-sm py-xs rounded-full bg-on-surface text-card font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Pickup</span>
+      </div>
+    </div>
+
+    <!-- Top ETA & Distance Card -->
+    <header class="relative z-10 px-page-margin pt-lg">
+      <div class="bg-card text-on-card rounded-md border border-outline shadow-sm px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">9 min away</span>
+            <span class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">1.1 km · NH-48 Sriperumbudur</span>
+          </div>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+      </div>
+    </header>
+
+    <!-- Bottom Mechanic Action Card -->
+    <footer class="relative z-10 mt-auto px-page-margin pb-xl">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="w-full bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-md"
+      >
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md min-w-0">
+            <img
+              src="../../images/mechanic_karthik.jpg"
+              alt="Karthik Raja"
+              class="w-12 h-12 rounded-md object-cover border border-outline-variant shrink-0"
+            >
+            <div class="flex flex-col min-w-0">
+              <h1 class="font-title text-title-md text-on-card truncate" data-design-text-token="title-md">Karthik Raja</h1>
+              <span class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">Sri Murugan Auto Works · TN 21 Q 4412</span>
+            </div>
+          </div>
+          <span class="font-title text-title-md text-on-card tabular-nums shrink-0" data-design-text-token="title-md">₹399</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <a
+            href="tel:+919840122334"
+            class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-lg">Call</span>
+          </a>
+
+          <a
+            href="../mechanic-chat/MechanicChat.html"
+            class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-card text-on-card border border-outline font-label text-label-lg shadow-sm hover:bg-surface-subtle transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Message</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <div class="w-full h-1 rounded-full bg-danger-container overflow-hidden" aria-hidden="true">
+            <span id="cancel-free-bar" class="block h-full bg-danger w-full"></span>
+          </div>
+          <a
+            id="cancel-free-btn"
+            href="../home/Home.html"
+            class="w-full inline-flex items-center justify-center gap-sm min-h-12 px-lg py-sm rounded-md bg-surface text-danger border border-outline-variant font-label text-label-md hover:bg-danger-container transition-colors duration-state-change ease-state-change"
+          >
+            <span id="cancel-free-text" class="tabular-nums" data-design-text-token="label-md">Cancel free (0:60)</span>
+          </a>
+          <p class="font-label text-label-sm text-on-surface-muted text-center" data-design-text-token="label-sm">Free cancellation for 1 minute</p>
+        </div>
+      </article>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var total = 60;
+      var seconds = 60;
+      var label = document.getElementById('cancel-free-text');
+      var bar = document.getElementById('cancel-free-bar');
+      var btn = document.getElementById('cancel-free-btn');
+      var timer = setInterval(function () {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          label.textContent = 'Cancel request';
+          bar.style.width = '0%';
+          btn.setAttribute('href', '../cancel-fee/CancelWithFee.html');
+        } else {
+          var ss = seconds < 10 ? '0' + seconds : String(seconds);
+          label.textContent = 'Cancel free (0:' + ss + ')';
+          bar.style.width = Math.round((seconds / total) * 100) + '%';
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

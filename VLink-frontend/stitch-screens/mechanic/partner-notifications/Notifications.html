@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../partner-jobs/JobsHome.html"
+        aria-label="Back to jobs"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notifications</h1>
+    </header>
+
+    <!-- Notifications List -->
+    <main class="px-page-margin py-lg flex flex-col gap-md">
+
+      <!-- Notification 1: Payout Failed -->
+      <a href="../partner-earnings/Earnings.html" class="bg-card text-on-card rounded-md border border-danger shadow-sm p-lg flex items-start gap-md hover:bg-surface-subtle">
+        <span class="w-12 h-12 rounded-md bg-danger-container text-on-danger-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">error</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Payout failed — ₹1,920</span>
+            <span class="font-label text-label-sm text-on-surface-muted shrink-0" data-design-text-token="label-sm">10m ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Bank IFSC mismatch on Indian Bank ••4821. Tap to check details.</p>
+        </div>
+      </a>
+
+      <!-- Notification 2: New 5-star review -->
+      <a href="../partner-profile/PartnerProfile.html" class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-start gap-md hover:bg-surface-subtle">
+        <span class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">5-star review from Arjun</span>
+            <span class="font-label text-label-sm text-on-surface-muted shrink-0" data-design-text-token="label-sm">2h ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">"Reached NH-48 in 8 minutes and fixed my Activa tyre fast."</p>
+        </div>
+      </a>
+
+      <!-- Notification 3: Payout Credited -->
+      <a href="../partner-earnings/Earnings.html" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-start gap-md hover:bg-surface-subtle">
+        <span class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Payout sent — ₹2,422</span>
+            <span class="font-label text-label-sm text-on-surface-muted shrink-0" data-design-text-token="label-sm">1d ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Transferred to Indian Bank ••4821. Ref: VLK-2012-3104.</p>
+        </div>
+      </a>
+
+      <!-- Notification 4: Document Verification -->
+      <div class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-start gap-md">
+        <span class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Shop documents approved</span>
+            <span class="font-label text-label-sm text-on-surface-muted shrink-0" data-design-text-token="label-sm">4d ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Sri Murugan Auto Works is verified for bike and car jobs.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

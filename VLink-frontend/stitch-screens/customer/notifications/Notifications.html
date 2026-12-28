@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../home-no-active/HomeNoActive.html"
+        aria-label="Back to home"
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card shadow-sm hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notifications</h1>
+    </header>
+
+    <!-- Notifications List -->
+    <main class="px-page-margin py-lg flex flex-col gap-md">
+
+      <!-- 1. Mechanic Accepted -->
+      <a href="../live-tracking/LiveTracking.html" class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex items-start gap-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+        <span class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">two_wheeler</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Mechanic accepted</span>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">2m ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Karthik Raja (Sri Murugan Auto Works) is on the way to NH-48, Sriperumbudur · ETA 8 mins.</p>
+        </div>
+      </a>
+
+      <!-- 2. Mechanic Arrived -->
+      <a href="../live-tracking/LiveTracking.html" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-start gap-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+        <span class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">where_to_vote</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Mechanic arrived</span>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">18m ago</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Karthik Raja is at your pickup point near Rajiv Gandhi Memorial.</p>
+        </div>
+      </a>
+
+      <!-- 3. Payment Receipt -->
+      <a href="../payment-success/PaymentSuccess.html" class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex items-start gap-md hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+        <span class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        </span>
+        <div class="flex flex-col gap-xs min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">Payment receipt — ₹399</span>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">Yesterday</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">Paid via UPI (Razorpay) for Bike puncture repair · Ref: VLK-PAY-8421.</p>
+        </div>
+      </a>
+
+    </main>
+  </div>
+</body>
+</html>

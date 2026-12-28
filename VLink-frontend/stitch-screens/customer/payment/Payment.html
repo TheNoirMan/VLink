@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — VLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-md flex items-center gap-md">
+      <a
+        href="../live-tracking/LiveTracking.html"
+        aria-label="Back to live tracking"
+        class="w-12 h-12 rounded-md bg-card border border-outline flex items-center justify-center text-on-card hover:bg-surface-subtle shrink-0"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Payment</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin py-lg flex flex-col gap-xl mb-auto">
+
+      <!-- Service Summary & Final Amount -->
+      <section class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">Sri Murugan Auto Works</span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Bike puncture · Honda Activa 6G</span>
+          </div>
+          <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Done</span>
+        </div>
+
+        <div class="border-t border-outline-variant pt-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-muted">
+            <span data-design-text-token="body-md">Tubeless puncture repair</span>
+            <span class="tabular-nums" data-design-text-token="body-md">₹250</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-muted">
+            <span data-design-text-token="body-md">Tyre valve stem</span>
+            <span class="tabular-nums" data-design-text-token="body-md">₹100</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-muted">
+            <span data-design-text-token="body-md">Roadside visit fee</span>
+            <span class="tabular-nums" data-design-text-token="body-md">₹149</span>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-md flex items-center justify-between">
+          <span class="font-title text-title-lg text-on-card" data-design-text-token="title-lg">Final amount</span>
+          <span class="font-headline text-headline-lg text-on-card tabular-nums" data-design-text-token="headline-lg">₹499</span>
+        </div>
+      </section>
+
+      <!-- Payment Method -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Choose payment method</h2>
+
+        <!-- UPI (Razorpay) -->
+        <button
+          id="pay-upi"
+          type="button"
+          onclick="setMethod('upi')"
+          aria-pressed="false"
+          class="w-full min-h-14 p-lg rounded-md bg-card text-on-card border border-outline shadow-sm flex items-center justify-between gap-md text-left hover:bg-surface-subtle"
+        >
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-md bg-surface-subtle text-on-surface-subtle border border-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md" data-design-text-token="title-md">UPI (Razorpay)</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">GPay, PhonePe, Paytm, or UPI ID</span>
+            </div>
+          </div>
+          <span id="icon-upi" class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <!-- Cash to Mechanic -->
+        <button
+          id="pay-cash"
+          type="button"
+          onclick="setMethod('cash')"
+          aria-pressed="true"
+          class="w-full min-h-14 p-lg rounded-md bg-primary-container text-on-primary-container border border-on-primary shadow-sm flex items-center justify-between gap-md text-left"
+        >
+          <div class="flex items-center gap-md">
+            <span class="w-12 h-12 rounded-md bg-card text-on-card border border-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md" data-design-text-token="title-md">Cash to mechanic</span>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Pay Karthik Raja directly</span>
+            </div>
+          </div>
+          <span id="icon-cash" class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Amount You Paid (shown for Cash) -->
+        <div id="cash-paid-box" class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-sm">
+          <label for="amount-paid" class="font-title text-title-md text-on-card" data-design-text-token="title-md">Amount you paid</label>
+          <div class="flex items-center gap-sm bg-surface border border-outline rounded-md px-md py-sm">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">₹</span>
+            <input
+              id="amount-paid"
+              type="number"
+              inputmode="numeric"
+              value=""
+              placeholder="Enter amount"
+              oninput="syncConfirmState()"
+              class="w-full bg-transparent border-0 p-0 font-headline text-headline-md text-on-surface tabular-nums focus:ring-0"
+            >
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Enter the exact cash amount handed to the mechanic.</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-md">
+      <a
+        id="confirm-pay-btn"
+        href="../payment-success/PaymentSuccess.html"
+        aria-disabled="true"
+        tabindex="-1"
+        class="w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-surface-subtle text-on-surface-muted border border-outline font-label text-label-lg pointer-events-none opacity-60 transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Confirm payment (₹499)</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    var currentMode = 'cash';
+
+    function syncConfirmState() {
+      var btn = document.getElementById('confirm-pay-btn');
+      var amount = document.getElementById('amount-paid').value.trim();
+      var ready = currentMode === 'upi' || (amount !== '' && parseFloat(amount) > 0);
+      if (ready) {
+        btn.setAttribute('aria-disabled', 'false');
+        btn.removeAttribute('tabindex');
+        btn.className = 'w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-primary text-on-primary border border-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change ease-state-change';
+      } else {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.setAttribute('tabindex', '-1');
+        btn.className = 'w-full inline-flex items-center justify-center gap-sm min-h-14 px-xl py-md rounded-md bg-surface-subtle text-on-surface-muted border border-outline font-label text-label-lg pointer-events-none opacity-60 transition-colors duration-state-change ease-state-change';
+      }
+    }
+
+    function setMethod(mode) {
+      currentMode = mode;
+      var upiBtn = document.getElementById('pay-upi');
+      var cashBtn = document.getElementById('pay-cash');
+      var iconUpi = document.getElementById('icon-upi');
+      var iconCash = document.getElementById('icon-cash');
+      var cashBox = document.getElementById('cash-paid-box');
+
+      if (mode === 'upi') {
+        upiBtn.className = 'w-full min-h-14 p-lg rounded-md bg-primary-container text-on-primary-container border border-on-primary shadow-sm flex items-center justify-between gap-md text-left';
+        upiBtn.setAttribute('aria-pressed', 'true');
+        iconUpi.textContent = 'check_circle';
+        iconUpi.style.fontVariationSettings = "'FILL' 1";
+        iconUpi.className = 'material-symbols-outlined text-title-lg';
+
+        cashBtn.className = 'w-full min-h-14 p-lg rounded-md bg-card text-on-card border border-outline shadow-sm flex items-center justify-between gap-md text-left hover:bg-surface-subtle';
+        cashBtn.setAttribute('aria-pressed', 'false');
+        iconCash.textContent = 'radio_button_unchecked';
+        iconCash.style.fontVariationSettings = "'FILL' 0";
+        iconCash.className = 'material-symbols-outlined text-title-lg text-on-surface-muted';
+
+        cashBox.setAttribute('hidden', '');
+      } else {
+        cashBtn.className = 'w-full min-h-14 p-lg rounded-md bg-primary-container text-on-primary-container border border-on-primary shadow-sm flex items-center justify-between gap-md text-left';
+        cashBtn.setAttribute('aria-pressed', 'true');
+        iconCash.textContent = 'check_circle';
+        iconCash.style.fontVariationSettings = "'FILL' 1";
+        iconCash.className = 'material-symbols-outlined text-title-lg';
+
+        upiBtn.className = 'w-full min-h-14 p-lg rounded-md bg-card text-on-card border border-outline shadow-sm flex items-center justify-between gap-md text-left hover:bg-surface-subtle';
+        upiBtn.setAttribute('aria-pressed', 'false');
+        iconUpi.textContent = 'radio_button_unchecked';
+        iconUpi.style.fontVariationSettings = "'FILL' 0";
+        iconUpi.className = 'material-symbols-outlined text-title-lg text-on-surface-muted';
+
+        cashBox.removeAttribute('hidden');
+      }
+      syncConfirmState();
+    }
+  </script>
+</body>
+</html>

@@ -45,8 +45,9 @@ GeoPoint? parseGeographyPoint(Object? raw) {
     if (trimmed.startsWith('{')) {
       try {
         final decoded = jsonDecode(trimmed);
-        if (decoded is Map<String, dynamic>)
+        if (decoded is Map<String, dynamic>) {
           return parseGeographyPoint(decoded);
+        }
       } catch (_) {
         return null;
       }

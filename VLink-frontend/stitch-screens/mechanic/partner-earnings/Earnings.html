@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnings — VLink Partner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Earnings</h1>
+      <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">This week</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pb-xl flex flex-col gap-xl mb-auto">
+
+      <!-- Summary Card: Gross, Commission, Net Payable -->
+      <section class="bg-card text-on-card rounded-md border border-outline shadow-sm p-lg flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Net payable to bank</span>
+          <span class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">₹7,182</span>
+        </div>
+
+        <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Gross job total (18 jobs)</span>
+            <span class="font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">₹8,450</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">VLink commission (15%)</span>
+            <span class="font-title text-title-md text-danger tabular-nums" data-design-text-token="title-md">- ₹1,268</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payout List -->
+      <section class="flex flex-col gap-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Payouts</h2>
+
+        <!-- Payout 1: Pending -->
+        <article class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹2,840</span>
+            <span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-muted">
+            <span data-design-text-token="body-md">27 Dec · Indian Bank ••4821</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Ref: VLK-2612-8841</span>
+        </article>
+
+        <!-- Payout 2: Failed with Reason -->
+        <article class="bg-card text-on-card rounded-md border border-danger shadow-sm p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹1,920</span>
+            <span class="px-md py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Failed</span>
+          </div>
+          <div class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">24 Dec · Indian Bank ••4821</div>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Ref: VLK-2412-5519</span>
+          <div class="rounded-md bg-danger-container text-on-danger-container p-md flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">error</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Bank IFSC code mismatch. Update bank details in Settings to retry.</span>
+          </div>
+        </article>
+
+        <!-- Payout 3: Paid -->
+        <article class="bg-card text-on-card rounded-md border border-outline-variant shadow-sm p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-headline text-headline-md text-on-card tabular-nums" data-design-text-token="headline-md">₹2,422</span>
+            <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+          </div>
+          <div class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">20 Dec · Indian Bank ••4821</div>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Ref: VLK-2012-3104</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- Partner 4-Tab Floating Pill Navigation -->
+    <div class="sticky bottom-0 z-20 px-page-margin pb-lg">
+      <nav aria-label="Partner navigation" class="bg-card border border-outline rounded-full shadow-md p-xs grid grid-cols-4 gap-xs">
+        <a href="../partner-jobs/JobsHome.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Jobs</span>
+        </a>
+        <a href="../partner-history/PartnerHistory.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+        </a>
+        <a href="../partner-earnings/Earnings.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full bg-primary-container text-on-primary-container py-xs">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">payments</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Earnings</span>
+        </a>
+        <a href="../partner-profile/PartnerProfile.html" class="flex flex-col items-center justify-center gap-xs min-h-12 rounded-full text-on-surface-muted hover:bg-surface-subtle py-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

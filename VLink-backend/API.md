@@ -301,13 +301,47 @@ Creates (or reuses an existing pending) Razorpay Order for a completed job or an
 ```json
 {
   "order_id": "order_Pxyz1234567890",
+  "amount": 25000,
   "amount_paise": 25000,
+  "currency": "INR",
   "key_id": "rzp_test_xxxxxxxxxxxxxx",
   "job_id": "8a9e6d2c-1111-4444-8888-1234567890ab"
 }
 ```
 
-Pass `order_id`, `amount_paise`, and `key_id` into Razorpay Checkout. Do **not** trust client-side payment completion alone—subscribe to `jobs` / `customer_fees_due` changes or poll until `razorpay-webhook` updates status to `'paid'`.
+Pass `order_id`, `amount_paise` (or `amount`), `currency`, and `key_id` into Razorpay Standard Checkout, then verify the returned payment signature via `verify-payment` (and subscribe to `jobs` / `customer_fees_due` changes for webhook-backed reconciliation).
+
+---
+
+## 4.1 Edge Function: `verify-payment`
+
+Verifies a Razorpay Standard Checkout payment signature (`HMAC-SHA256(order_id + "|" + payment_id, RAZORPAY_KEY_SECRET)`) and records the payment idempotently via `record_online_payment`.
+
+**Endpoint:** `POST <SUPABASE_URL>/functions/v1/verify-payment`  
+**Headers:**
+- `Authorization: Bearer <USER_JWT>`
+- `apikey: <SUPABASE_ANON_KEY>`
+- `Content-Type: application/json`
+
+**Request:**
+```json
+{
+  "razorpay_order_id": "order_Pxyz1234567890",
+  "razorpay_payment_id": "pay_Abcd1234567890",
+  "razorpay_signature": "9f86d081884c7d659a2feaa0c55ad015..."
+}
+```
+
+**Response (`200 OK`):**
+```json
+{
+  "verified": true,
+  "status": "paid",
+  "order_id": "order_Pxyz1234567890",
+  "payment_id": "pay_Abcd1234567890",
+  "result": "ok"
+}
+```
 
 ---
 

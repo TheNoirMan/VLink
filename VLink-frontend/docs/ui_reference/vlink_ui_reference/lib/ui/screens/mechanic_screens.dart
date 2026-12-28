@@ -204,10 +204,10 @@ class _RequestCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _Fact(icon: Icons.two_wheeler, text: 'Bike'),
-              _Fact(icon: Icons.route, text: '2.4 km away'),
+              const _Fact(icon: Icons.two_wheeler, text: 'Bike'),
+              const _Fact(icon: Icons.route, text: '2.4 km away'),
               _Fact(icon: Icons.payments_outlined, text: vMoney(250)),
-              _Fact(icon: Icons.timer_outlined, text: 'Expires in 2:41'),
+              const _Fact(icon: Icons.timer_outlined, text: 'Expires in 2:41'),
             ],
           ),
           const SizedBox(height: 16),

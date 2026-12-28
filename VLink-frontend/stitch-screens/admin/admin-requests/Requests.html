@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requests — VLink Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full flex">
+
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-card border-r border-outline-variant flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-md px-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary border border-on-primary flex items-center justify-center font-headline text-title-md shrink-0">V</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">VLink Admin</span>
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Chennai Ops</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+          <a href="../admin-dashboard/Dashboard.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin-mechanics/Mechanics.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg">Mechanics</span>
+          </a>
+          <a href="../admin-requests/Requests.html" aria-current="page" class="min-h-12 px-md rounded-md bg-primary-container text-on-primary-container flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">Requests</span>
+          </a>
+          <a href="../admin-payments/PaymentsPayouts.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Payments</span>
+          </a>
+          <a href="../admin-payments/PaymentsPayouts.html#payouts" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-lg">Payouts</span>
+          </a>
+          <a href="../admin-customers/Customers.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../admin-reviews/Reviews.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-lg">Reviews</span>
+          </a>
+          <a href="../admin-support/SupportInbox.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-lg">Support inbox</span>
+          </a>
+          <a href="../admin-settings/Settings.html" class="min-h-12 px-md rounded-md text-on-surface-muted hover:bg-surface-subtle flex items-center gap-md font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-md text-on-card truncate" data-design-text-token="label-md">Meenakshi S.</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ops Lead</span>
+        </div>
+        <a href="../admin-sign-in/AdminSignIn.html" aria-label="Sign out" class="w-12 h-12 rounded-md border border-outline-variant flex items-center justify-center text-on-surface-muted hover:bg-surface-subtle shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-xl flex flex-col gap-lg">
+      <header class="flex items-center justify-between gap-md flex-wrap">
+        <div class="flex flex-col gap-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Requests</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Live and completed roadside assistance jobs with status timeline and cancellation fees</p>
+        </div>
+
+        <select aria-label="Filter requests by status" class="min-h-12 px-md rounded-md bg-card border border-outline font-body text-body-md text-on-card">
+          <option>All requests</option>
+          <option>In progress</option>
+          <option>Completed</option>
+          <option>Cancelled</option>
+        </select>
+      </header>
+
+      <!-- Requests Table -->
+      <div class="bg-card text-on-card rounded-md border border-outline shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-subtle">
+              <th class="px-lg py-md font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Request</th>
+              <th class="px-lg py-md font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Customer &amp; Mechanic</th>
+              <th class="px-lg py-md font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Status timeline</th>
+              <th class="px-lg py-md font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Cancellation fee</th>
+              <th class="px-lg py-md font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Total</th>
+              <th class="px-lg py-md font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Support</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">VLK-8824 · Bike puncture</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">NH-48 Memorial · 11:12 AM</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Arjun Sundaram</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sri Murugan Auto Works</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Requested</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">→</span>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Accepted</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">→</span>
+                  <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">On the way</span>
+                </div>
+              </td>
+              <td class="px-lg py-md font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">₹0</td>
+              <td class="px-lg py-md font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">₹499</td>
+              <td class="px-lg py-md">
+                <a href="../admin-support/SupportInbox.html" class="min-h-10 px-md rounded-md bg-primary-container text-on-primary-container border border-outline font-label text-label-md inline-flex items-center gap-xs hover:bg-primary hover:text-on-primary whitespace-nowrap">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+                  <span data-design-text-token="label-md">Open ticket</span>
+                </a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">VLK-8821 · Car battery</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">SIPCOT Gate 2 · 09:05 AM</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Priya Raman</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sri Murugan Auto Works</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Requested</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">→</span>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Arrived</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">→</span>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                </div>
+              </td>
+              <td class="px-lg py-md font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">₹0</td>
+              <td class="px-lg py-md font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">₹650</td>
+              <td class="px-lg py-md font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">No ticket</td>
+            </tr>
+
+            <tr>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">VLK-8818 · Engine stall</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sunguvarchatram · Yesterday</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Suresh Babu</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Balaji Bike Point</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Accepted</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">→</span>
+                  <span class="px-sm py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Cancelled (after 60s)</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">₹50</span>
+              </td>
+              <td class="px-lg py-md font-title text-title-md text-on-surface-muted tabular-nums" data-design-text-token="title-md">₹50</td>
+              <td class="px-lg py-md font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">No ticket</td>
+            </tr>
+
+            <tr>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-md text-on-card" data-design-text-token="title-md">VLK-8815 · Brake cable</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sriperumbudur Bus Stand</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-on-card" data-design-text-token="body-md">Vikram Raj</span>
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sri Murugan Auto Works</span>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Requested</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">→</span>
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                </div>
+              </td>
+              <td class="px-lg py-md font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">₹0</td>
+              <td class="px-lg py-md font-title text-title-md text-on-card tabular-nums" data-design-text-token="title-md">₹499</td>
+              <td class="px-lg py-md font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">No ticket</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
