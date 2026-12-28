@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:vlink_core/stitch_theme.dart';
 import 'package:vlink_core/vlink_core.dart';
 
@@ -49,7 +50,12 @@ class _AdminFinanceState extends State<AdminFinance> {
             .order('created_at', ascending: false),
         c
             .from('payment_flags')
-            .select()
+            .select(
+              'id,job_id,flag_type,details,resolved,created_at,'
+              'job:jobs(id,final_amount,customer_declared_amount,mechanic_reported_cash,'
+              'customer:profiles!jobs_customer_id_fkey(full_name,phone),'
+              'mechanic:profiles!jobs_mechanic_id_fkey(full_name,phone))',
+            )
             .eq('resolved', false)
             .order('created_at', ascending: false),
         c
@@ -120,42 +126,100 @@ class _AdminFinanceState extends State<AdminFinance> {
     }
     return [
       for (final f in flags) ...[
-        AdminCard(
-          borderColor: StitchColors.warning,
-          child: Row(
-            children: [
-              const Icon(
-                Icons.warning_amber_rounded,
-                color: StitchColors.warning,
+        Builder(
+          builder: (context) {
+            final job = f['job'] is Map
+                ? Map<String, dynamic>.from(f['job'] as Map)
+                : const <String, dynamic>{};
+            final customer = job['customer'] is Map
+                ? Map<String, dynamic>.from(job['customer'] as Map)
+                : const <String, dynamic>{};
+            final mechanic = job['mechanic'] is Map
+                ? Map<String, dynamic>.from(job['mechanic'] as Map)
+                : const <String, dynamic>{};
+
+            return AdminCard(
+              borderColor: StitchColors.warning,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.warning_amber_rounded,
+                        color: StitchColors.warning,
+                      ),
+                      const SizedBox(width: StitchSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              f['flag_type']?.toString() ?? 'Cash mismatch',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            Text(
+                              'Job: ${f['job_id'] ?? '—'}',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 40),
+                        ),
+                        onPressed: () => rpc('admin_resolve_flag', {
+                          'p_flag_id': f['id'],
+                          'p_note': 'Reviewed by admin',
+                        }),
+                        child: const Text('Mark resolved'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: StitchSpacing.md),
+                  Wrap(
+                    spacing: StitchSpacing.lg,
+                    runSpacing: StitchSpacing.xs,
+                    children: [
+                      Text(
+                        'Customer declared: ${_formatRupees(job['customer_declared_amount'])}',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      Text(
+                        'Mechanic reported cash: ${_formatRupees(job['mechanic_reported_cash'])}',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      if (job['final_amount'] != null)
+                        Text(
+                          'Job total: ${_formatRupees(job['final_amount'])}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: StitchSpacing.sm),
+                  Wrap(
+                    spacing: StitchSpacing.sm,
+                    runSpacing: StitchSpacing.xs,
+                    children: [
+                      _phoneChip(
+                        context,
+                        role: 'Customer',
+                        name: customer['full_name']?.toString(),
+                        phone: customer['phone']?.toString(),
+                      ),
+                      _phoneChip(
+                        context,
+                        role: 'Mechanic',
+                        name: mechanic['full_name']?.toString(),
+                        phone: mechanic['phone']?.toString(),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(width: StitchSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      f['flag_type']?.toString() ?? 'Cash mismatch',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    Text(
-                      'Job: ${f['job_id'] ?? '—'}',
-                      style: Theme.of(context).textTheme.labelSmall,
-                    ),
-                  ],
-                ),
-              ),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 40),
-                ),
-                onPressed: () => rpc('admin_resolve_flag', {
-                  'p_flag_id': f['id'],
-                  'p_note': 'Reviewed by admin',
-                }),
-                child: const Text('Mark resolved'),
-              ),
-            ],
-          ),
+            );
+          },
         ),
         const SizedBox(height: StitchSpacing.sm),
       ],
@@ -265,5 +329,44 @@ class _AdminFinanceState extends State<AdminFinance> {
           ),
         ),
     ];
+  }
+
+  String _formatRupees(dynamic raw) {
+    if (raw == null) return 'Not reported';
+    final num? parsed = raw is num ? raw : num.tryParse(raw.toString());
+    if (parsed == null) return 'Not reported';
+    return VLinkFormatters.inr(parsed.toDouble());
+  }
+
+  Widget _phoneChip(
+    BuildContext context, {
+    required String role,
+    String? name,
+    String? phone,
+  }) {
+    final cleanName = (name ?? '').trim();
+    final cleanPhone = (phone ?? '').trim();
+    final displayName = cleanName.isNotEmpty ? cleanName : role;
+    if (cleanPhone.isEmpty) {
+      return Chip(
+        avatar: const Icon(Icons.person_outline, size: 16),
+        label: Text('$role: $displayName · No phone'),
+      );
+    }
+    return ActionChip(
+      avatar: const Icon(Icons.phone_outlined, size: 16),
+      label: Text('$role: $displayName · $cleanPhone'),
+      onPressed: () => _callPhone(cleanPhone),
+    );
+  }
+
+  Future<void> _callPhone(String phone) async {
+    final uri = Uri(scheme: 'tel', path: phone);
+    if (!await launchUrl(uri)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not open dialer for $phone')),
+      );
+    }
   }
 }

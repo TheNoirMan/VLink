@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:vlink_core/stitch_theme.dart';
 import 'package:vlink_core/vlink_core.dart';
 
@@ -28,6 +29,8 @@ class _AdminRecordsState extends State<AdminRecords> {
   List<Map<String, dynamic>> customers = const [];
   List<Map<String, dynamic>> reviews = const [];
   Map<String, dynamic>? _selectedMechanic;
+  List<Map<String, dynamic>> _selectedDocs = const [];
+  bool _loadingDocs = false;
   final TextEditingController _rejectReasonCtrl = TextEditingController();
   final TextEditingController _customerSearchCtrl = TextEditingController();
   String _mechStatusFilter = 'all';
@@ -94,6 +97,11 @@ class _AdminRecordsState extends State<AdminRecords> {
             loadedMechs.isNotEmpty ? loadedMechs.first : null;
         loading = false;
       });
+      if (loadedMechs.isNotEmpty) {
+        await _loadMechanicDocs(
+          loadedMechs.first['user_id']?.toString() ?? '',
+        );
+      }
     } catch (_) {
       if (mounted) setState(() => loading = false);
     }
@@ -247,8 +255,11 @@ class _AdminRecordsState extends State<AdminRecords> {
                         trailing: AdminStatusBadge.forStatus(
                           filtered[i]['status']?.toString() ?? 'pending',
                         ),
-                        onTap: () =>
-                            setState(() => _selectedMechanic = filtered[i]),
+                        onTap: () {
+                          final mech = filtered[i];
+                          setState(() => _selectedMechanic = mech);
+                          _loadMechanicDocs(mech['user_id']?.toString() ?? '');
+                        },
                       ),
                       if (i < filtered.length - 1) const Divider(height: 1),
                     ],
@@ -263,9 +274,12 @@ class _AdminRecordsState extends State<AdminRecords> {
             children: [
               Expanded(child: listPane),
               if (_selectedMechanic != null)
-                Padding(
+                Container(
+                  constraints: const BoxConstraints(maxHeight: 360),
                   padding: const EdgeInsets.all(StitchSpacing.md),
-                  child: _buildMechanicDrawer(_selectedMechanic!),
+                  child: SingleChildScrollView(
+                    child: _buildMechanicDrawer(_selectedMechanic!),
+                  ),
                 ),
             ],
           );
@@ -313,6 +327,69 @@ class _AdminRecordsState extends State<AdminRecords> {
           m['shop_address'] ?? 'No shop address provided',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
+        const SizedBox(height: StitchSpacing.lg),
+        Text(
+          'Submitted documents',
+          style: Theme.of(context).textTheme.labelMedium,
+        ),
+        const SizedBox(height: StitchSpacing.xs),
+        if (_loadingDocs)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: StitchSpacing.sm),
+            child: LinearProgressIndicator(),
+          )
+        else if (_selectedDocs.isEmpty)
+          Text(
+            'No documents uploaded.',
+            style: Theme.of(context).textTheme.bodySmall,
+          )
+        else
+          Column(
+            children: [
+              for (final doc in _selectedDocs)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: StitchSpacing.xs),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: StitchSpacing.sm,
+                      vertical: StitchSpacing.xs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: StitchColors.surface,
+                      borderRadius: BorderRadius.circular(StitchRadii.md),
+                      border: Border.all(color: StitchColors.outlineVariant),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.description_outlined, size: 18),
+                        const SizedBox(width: StitchSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                _docLabel(doc['doc_type']?.toString() ?? ''),
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                              Text(
+                                doc['verified'] == true
+                                    ? 'Verified'
+                                    : 'Pending verification',
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => _openDocument(doc),
+                          child: const Text('View'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
         const SizedBox(height: StitchSpacing.lg),
         Text(
           'Reason (required if rejecting)',
@@ -577,5 +654,118 @@ class _AdminRecordsState extends State<AdminRecords> {
           ],
       ],
     );
+  }
+
+  Future<void> _loadMechanicDocs(String uid) async {
+    if (uid.isEmpty) {
+      if (mounted) {
+        setState(() {
+          _selectedDocs = const [];
+          _loadingDocs = false;
+        });
+      }
+      return;
+    }
+    setState(() => _loadingDocs = true);
+    try {
+      final rows = await Supabase.instance.client
+          .from('mechanic_documents')
+          .select('id,doc_type,storage_path,verified,created_at')
+          .eq('mechanic_id', uid)
+          .order('created_at', ascending: false);
+      if (!mounted || _selectedMechanic?['user_id']?.toString() != uid) return;
+      setState(() {
+        _selectedDocs = rows.map((e) => Map<String, dynamic>.from(e)).toList();
+        _loadingDocs = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _loadingDocs = false);
+    }
+  }
+
+  String _docLabel(String docType) {
+    switch (docType) {
+      case 'id_proof':
+        return 'ID Proof';
+      case 'license':
+        return 'License';
+      case 'shop_proof':
+        return 'Shop Proof';
+      default:
+        return 'Other Document';
+    }
+  }
+
+  Future<void> _openDocument(Map<String, dynamic> doc) async {
+    final path = doc['storage_path']?.toString() ?? '';
+    if (path.isEmpty) return;
+    try {
+      final signedUrl = await Supabase.instance.client.storage
+          .from('mechanic-documents')
+          .createSignedUrl(path, 60);
+      if (!mounted) return;
+      final lower = path.toLowerCase();
+      final isImage = lower.endsWith('.jpg') ||
+          lower.endsWith('.jpeg') ||
+          lower.endsWith('.png') ||
+          lower.endsWith('.webp');
+      if (isImage) {
+        await showDialog<void>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(_docLabel(doc['doc_type']?.toString() ?? '')),
+            content: SizedBox(
+              width: 520,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(StitchRadii.md),
+                      child: Image.network(
+                        signedUrl,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const Padding(
+                          padding: EdgeInsets.all(StitchSpacing.lg),
+                          child: Text('Could not preview image.'),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: StitchSpacing.sm),
+                  Text(
+                    'Short-lived signed link (expires in 60s)',
+                    style: Theme.of(ctx).textTheme.labelSmall,
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(signedUrl),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: const Text('Open in browser'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Close'),
+              ),
+            ],
+          ),
+        );
+      } else {
+        await launchUrl(
+          Uri.parse(signedUrl),
+          mode: LaunchMode.externalApplication,
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Unable to load document: $e')),
+      );
+    }
   }
 }
