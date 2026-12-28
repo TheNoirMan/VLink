@@ -28,6 +28,10 @@ import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_pro
 import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_mechanic_screen.dart';
 import 'package:vlink_mobile/features/ui_gallery/presentation/ui_gallery_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/change_password_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/delete_account_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/language_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/notification_settings_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_info_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/legal_documents_screen.dart';
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_detail_screen.dart';
@@ -244,6 +248,22 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
             JobDetailScreen(jobId: state.pathParameters['jobId']!),
       ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: '/settings/change-password',
+        builder: (_, _) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: '/settings/delete-account',
+        builder: (_, _) => const DeleteAccountScreen(),
+      ),
+      GoRoute(
+        path: '/settings/language',
+        builder: (_, _) => const LanguageScreen(),
+      ),
+      GoRoute(
+        path: '/settings/notifications',
+        builder: (_, _) => const NotificationSettingsScreen(),
+      ),
       GoRoute(
         path: '/settings/privacy',
         builder: (_, _) => const LegalDocumentsScreen(document: LegalDocument.privacy),

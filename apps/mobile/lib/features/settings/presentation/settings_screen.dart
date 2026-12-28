@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
@@ -17,8 +18,38 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  bool notifications = true;
   bool alertSound = true;
+  bool vibration = true;
+  LocationPermission? _locationPerm;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(_loadLocationPermission);
+  }
+
+  Future<void> _loadLocationPermission() async {
+    try {
+      final perm = await Geolocator.checkPermission();
+      if (mounted) setState(() => _locationPerm = perm);
+    } catch (_) {}
+  }
+
+  String _locationSubtitle(bool isPartner) {
+    switch (_locationPerm) {
+      case LocationPermission.always:
+        return isPartner
+            ? 'Always allowed while online'
+            : 'Allowed all the time';
+      case LocationPermission.whileInUse:
+        return 'Allowed while using app';
+      case LocationPermission.denied:
+      case LocationPermission.deniedForever:
+        return 'Location permission off';
+      default:
+        return 'Manage location access';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +57,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final locale = ref.watch(localeProvider);
     final session = ref.watch(sessionControllerProvider);
     final isPartner = session.mechanic != null;
+    final phone = session.profile?.phone?.trim();
 
     return StitchScaffold(
       header: StitchStickyHeader(
@@ -51,17 +83,54 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   const Divider(height: 1),
                   _SettingsRow(
+                    icon: Icons.call_outlined,
+                    title: 'Phone number',
+                    subtitle:
+                        phone != null && phone.isNotEmpty ? phone : 'Add phone',
+                    onTap: () => context.push('/mechanic/profile/shop'),
+                  ),
+                  const Divider(height: 1),
+                  _SettingsRow(
+                    icon: Icons.lock_outline,
+                    title: 'Change password',
+                    onTap: () => context.push('/settings/change-password'),
+                  ),
+                  const Divider(height: 1),
+                  _SettingsRow(
                     icon: Icons.badge_outlined,
                     title: 'Documents',
                     subtitle: session.mechanic?.status.wireValue ?? 'Status',
                     onTap: () => context.push('/mechanic/profile/documents'),
                   ),
+                  const Divider(height: 1),
+                  _SettingsRow(
+                    icon: Icons.account_balance_outlined,
+                    title: 'Payout account',
+                    subtitle: session.mechanic?.payoutUpiId?.isNotEmpty == true
+                        ? 'UPI · ${session.mechanic!.payoutUpiId}'
+                        : 'Configure UPI in earnings',
+                    onTap: () => context.push('/mechanic/earnings'),
+                  ),
                 ] else ...[
                   _SettingsRow(
                     icon: Icons.person_outline,
                     title: 'Edit profile',
-                    subtitle: session.profile?.fullName ?? 'Name & phone',
+                    subtitle: session.profile?.fullName ?? 'Name & details',
                     onTap: () => context.push('/customer/profile/edit'),
+                  ),
+                  const Divider(height: 1),
+                  _SettingsRow(
+                    icon: Icons.call_outlined,
+                    title: 'Phone number',
+                    subtitle:
+                        phone != null && phone.isNotEmpty ? phone : 'Add phone',
+                    onTap: () => context.push('/customer/profile/edit'),
+                  ),
+                  const Divider(height: 1),
+                  _SettingsRow(
+                    icon: Icons.lock_outline,
+                    title: 'Change password',
+                    onTap: () => context.push('/settings/change-password'),
                   ),
                   const Divider(height: 1),
                   _SettingsRow(
@@ -87,18 +156,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   subtitle: locale.languageCode == 'ta'
                       ? 'தமிழ் (Tamil)'
                       : 'English',
-                  onTap: () => ref.read(localeProvider.notifier).toggle(),
+                  onTap: () => context.push('/settings/language'),
                 ),
                 const Divider(height: 1),
-                SwitchListTile(
-                  secondary: const Icon(
-                    Icons.notifications_outlined,
-                    color: StitchColors.onSurface,
-                  ),
-                  title: const Text('Notifications'),
-                  subtitle: const Text('Job & payment alerts'),
-                  value: notifications,
-                  onChanged: (v) => setState(() => notifications = v),
+                _SettingsRow(
+                  icon: Icons.notifications_outlined,
+                  title: 'Notifications',
+                  subtitle: isPartner
+                      ? 'Job & payout updates'
+                      : 'Arrival & receipt alerts',
+                  onTap: () => context.push('/settings/notifications'),
                 ),
                 if (isPartner) ...[
                   const Divider(height: 1),
@@ -108,10 +175,32 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       color: StitchColors.onSurface,
                     ),
                     title: const Text('New-request alert sound'),
+                    subtitle: const Text('Loud chime for incoming jobs'),
                     value: alertSound,
                     onChanged: (v) => setState(() => alertSound = v),
                   ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(
+                      Icons.vibration_outlined,
+                      color: StitchColors.onSurface,
+                    ),
+                    title: const Text('Vibration'),
+                    subtitle: const Text('Vibrate on new job requests'),
+                    value: vibration,
+                    onChanged: (v) => setState(() => vibration = v),
+                  ),
                 ],
+                const Divider(height: 1),
+                _SettingsRow(
+                  icon: Icons.my_location_outlined,
+                  title: 'Location permission',
+                  subtitle: _locationSubtitle(isPartner),
+                  onTap: () async {
+                    await Geolocator.openAppSettings();
+                    await _loadLocationPermission();
+                  },
+                ),
               ],
             ),
           ),
@@ -155,9 +244,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           StitchButton(
             label: l10n.signOut,
             icon: Icons.logout,
-            variant: StitchButtonVariant.dangerOutline,
+            variant: StitchButtonVariant.secondary,
             onPressed: () =>
                 ref.read(sessionControllerProvider.notifier).signOut(),
+          ),
+          const SizedBox(height: StitchSpacing.sm),
+          StitchButton(
+            label: 'Delete account',
+            icon: Icons.delete_forever_outlined,
+            variant: StitchButtonVariant.dangerOutline,
+            onPressed: () => context.push('/settings/delete-account'),
           ),
           const SizedBox(height: StitchSpacing.md),
           Center(

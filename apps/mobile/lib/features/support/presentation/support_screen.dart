@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
 import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
+import 'package:vlink_mobile/features/support/data/support_repository.dart';
 
 class SupportScreen extends StatelessWidget {
   const SupportScreen({super.key});
@@ -67,20 +69,48 @@ class SupportScreen extends StatelessWidget {
   }
 }
 
-class FeedbackScreen extends StatefulWidget {
+class FeedbackScreen extends ConsumerStatefulWidget {
   const FeedbackScreen({super.key});
 
   @override
-  State<FeedbackScreen> createState() => _FeedbackScreenState();
+  ConsumerState<FeedbackScreen> createState() => _FeedbackScreenState();
 }
 
-class _FeedbackScreenState extends State<FeedbackScreen> {
+class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   final controller = TextEditingController();
+  bool submitting = false;
 
   @override
   void dispose() {
     controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final text = controller.text.trim();
+    if (text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter your feedback.')),
+      );
+      return;
+    }
+    final repo = ref.read(supportRepositoryProvider);
+    if (repo == null) return;
+    setState(() => submitting = true);
+    try {
+      await repo.createTicket(topic: 'feedback', body: text);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Thank you for your feedback!')),
+      );
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => submitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not submit feedback: $e')),
+      );
+    }
   }
 
   @override
@@ -93,10 +123,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       bottomBar: Padding(
         padding: const EdgeInsets.all(StitchSpacing.pageMargin),
         child: StitchButton(
-          label: 'Submit feedback',
+          label: submitting ? 'Submitting...' : 'Submit feedback',
           icon: Icons.send_outlined,
           minHeight: StitchSizes.primaryButtonHeight,
-          onPressed: () => Navigator.pop(context),
+          onPressed: submitting ? null : _submit,
         ),
       ),
       body: Padding(

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/maps/mapbox_rest_service.dart';
 import 'package:vlink_mobile/core/router/app_router.dart';
@@ -367,12 +369,27 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           ],
                         ),
                         const SizedBox(height: StitchSpacing.md),
-                        StitchButton(
-                          label: 'Message mechanic',
-                          icon: Icons.chat_bubble_outline,
-                          variant: StitchButtonVariant.secondary,
-                          onPressed: () =>
-                              context.push('/job/${widget.jobId}/chat'),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: StitchButton(
+                                label: 'Message',
+                                icon: Icons.chat_bubble_outline,
+                                variant: StitchButtonVariant.secondary,
+                                onPressed: () =>
+                                    context.push('/job/${widget.jobId}/chat'),
+                              ),
+                            ),
+                            const SizedBox(width: StitchSpacing.sm),
+                            Expanded(
+                              child: StitchButton(
+                                label: 'Call',
+                                icon: Icons.phone_outlined,
+                                variant: StitchButtonVariant.secondary,
+                                onPressed: _callMechanic,
+                              ),
+                            ),
+                          ],
                         ),
                         if (job.status == JobStatus.quoted) ...[
                           const SizedBox(height: StitchSpacing.sm),
@@ -550,12 +567,27 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     ],
                   ),
                   const SizedBox(height: StitchSpacing.md),
-                  StitchButton(
-                    label: 'Message mechanic',
-                    icon: Icons.chat_bubble_outline,
-                    variant: StitchButtonVariant.secondary,
-                    onPressed: () =>
-                        context.push('/job/${widget.jobId}/chat'),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: StitchButton(
+                          label: 'Message',
+                          icon: Icons.chat_bubble_outline,
+                          variant: StitchButtonVariant.secondary,
+                          onPressed: () =>
+                              context.push('/job/${widget.jobId}/chat'),
+                        ),
+                      ),
+                      const SizedBox(width: StitchSpacing.sm),
+                      Expanded(
+                        child: StitchButton(
+                          label: 'Call',
+                          icon: Icons.phone_outlined,
+                          variant: StitchButtonVariant.secondary,
+                          onPressed: _callMechanic,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -564,5 +596,38 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _callMechanic() async {
+    try {
+      final res = await Supabase.instance.client.rpc<List<dynamic>>(
+        'get_active_job_contact_phone',
+        params: {'p_job_id': widget.jobId},
+      );
+      final first = res.isNotEmpty && res.first is Map
+          ? Map<String, dynamic>.from(res.first as Map)
+          : null;
+      final phone = first?['phone']?.toString().trim() ?? '';
+      if (phone.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Phone number is unavailable for this job.'),
+          ),
+        );
+        return;
+      }
+      final launched = await launchUrl(Uri(scheme: 'tel', path: phone));
+      if (!launched && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not open dialer for $phone')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Unable to fetch contact number: $e')),
+      );
+    }
   }
 }

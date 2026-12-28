@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
 import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
@@ -169,11 +171,23 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
         title: 'Active job',
         subtitle:
             '${current.vehicleType.wireValue} · ${current.status.wireValue}',
-        trailing: StitchIconButton(
-          icon: Icons.chat_bubble_outline,
-          tooltip: 'Open chat',
-          size: StitchSizes.headerIconButton,
-          onPressed: () => context.push('/job/${widget.jobId}/chat'),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            StitchIconButton(
+              icon: Icons.phone_outlined,
+              tooltip: 'Call customer',
+              size: StitchSizes.headerIconButton,
+              onPressed: _callCustomer,
+            ),
+            const SizedBox(width: StitchSpacing.xs),
+            StitchIconButton(
+              icon: Icons.chat_bubble_outline,
+              tooltip: 'Open chat',
+              size: StitchSizes.headerIconButton,
+              onPressed: () => context.push('/job/${widget.jobId}/chat'),
+            ),
+          ],
         ),
       ),
       body: ListView(
@@ -387,5 +401,38 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
         ],
       ),
     );
+  }
+
+  Future<void> _callCustomer() async {
+    try {
+      final res = await Supabase.instance.client.rpc<List<dynamic>>(
+        'get_active_job_contact_phone',
+        params: {'p_job_id': widget.jobId},
+      );
+      final first = res.isNotEmpty && res.first is Map
+          ? Map<String, dynamic>.from(res.first as Map)
+          : null;
+      final phone = first?['phone']?.toString().trim() ?? '';
+      if (phone.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Customer phone is unavailable for this job.'),
+          ),
+        );
+        return;
+      }
+      final launched = await launchUrl(Uri(scheme: 'tel', path: phone));
+      if (!launched && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not open dialer for $phone')),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Unable to fetch customer phone: $e')),
+      );
+    }
   }
 }

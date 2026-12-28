@@ -160,7 +160,7 @@ class _AdminSupportState extends State<AdminSupport> {
                     ),
                     const SizedBox(height: StitchSpacing.xs),
                     Text(
-                      '${t['topic']} · ${req?['phone'] ?? ''}',
+                      '${_topicLabel(t['topic']?.toString())} · ${req?['phone'] ?? ''}',
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
                   ],
@@ -289,5 +289,22 @@ class _AdminSupportState extends State<AdminSupport> {
         ),
       ],
     );
+  }
+
+  String _topicLabel(String? topic) {
+    switch (topic) {
+      case 'feedback':
+        return 'Feedback';
+      case 'safety':
+        return 'Safety concern';
+      case 'app_problem':
+        return 'App problem';
+      case 'payment':
+        return 'Payment';
+      case 'mechanic_customer':
+        return 'Service / Mechanic';
+      default:
+        return 'Other';
+    }
   }
 }

@@ -1,25 +1,75 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
 import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
+import 'package:vlink_mobile/features/support/data/support_repository.dart';
 
-class ReportProblemScreen extends StatefulWidget {
+class ReportProblemScreen extends ConsumerStatefulWidget {
   const ReportProblemScreen({super.key, required this.jobId});
 
   final String jobId;
 
   @override
-  State<ReportProblemScreen> createState() => _ReportProblemScreenState();
+  ConsumerState<ReportProblemScreen> createState() =>
+      _ReportProblemScreenState();
 }
 
-class _ReportProblemScreenState extends State<ReportProblemScreen> {
+class _ReportProblemScreenState extends ConsumerState<ReportProblemScreen> {
   String category = 'Service issue';
   final details = TextEditingController();
+  bool submitting = false;
 
   @override
   void dispose() {
     details.dispose();
     super.dispose();
+  }
+
+  String _mapCategoryToTopic(String value) {
+    switch (value) {
+      case 'Payment issue':
+        return 'payment';
+      case 'Safety concern':
+        return 'safety';
+      case 'Service issue':
+        return 'mechanic_customer';
+      default:
+        return 'other';
+    }
+  }
+
+  Future<void> _submit() async {
+    final text = details.text.trim();
+    if (text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please describe what happened.')),
+      );
+      return;
+    }
+    final repo = ref.read(supportRepositoryProvider);
+    if (repo == null) return;
+    setState(() => submitting = true);
+    try {
+      await repo.createTicket(
+        topic: _mapCategoryToTopic(category),
+        jobId: widget.jobId,
+        body: '[$category] $text',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Report submitted. Our support team will reply soon.'),
+        ),
+      );
+      context.pop();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => submitting = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not submit report: $e')),
+      );
+    }
   }
 
   @override
@@ -33,10 +83,10 @@ class _ReportProblemScreenState extends State<ReportProblemScreen> {
       bottomBar: Padding(
         padding: const EdgeInsets.all(StitchSpacing.pageMargin),
         child: StitchButton(
-          label: 'Submit report',
+          label: submitting ? 'Submitting...' : 'Submit report',
           icon: Icons.send_outlined,
           minHeight: StitchSizes.primaryButtonHeight,
-          onPressed: () => Navigator.pop(context),
+          onPressed: submitting ? null : _submit,
         ),
       ),
       body: ListView(
