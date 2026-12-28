@@ -2,13 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 
+/// Job chat screen matching `MechanicChat.html`.
 class ChatScreen extends ConsumerStatefulWidget {
   const ChatScreen({required this.jobId, super.key});
+
   final String jobId;
+
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
@@ -18,6 +24,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   final messages = <ChatMessage>[];
   RealtimeChannel? channel;
   bool sending = false;
+
   @override
   void initState() {
     super.initState();
@@ -67,8 +74,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     super.dispose();
   }
 
-  Future<void> send() async {
-    final text = input.text.trim();
+  Future<void> send([String? quickText]) async {
+    final text = (quickText ?? input.text).trim();
     final client = ref.read(supabaseClientProvider);
     final user = client?.auth.currentUser;
     if (text.isEmpty || client == null || user == null || sending) return;
@@ -79,7 +86,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         'sender_id': user.id,
         'body': text,
       });
-      input.clear();
+      if (quickText == null) input.clear();
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -93,94 +100,111 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     final currentUser = ref.read(supabaseClientProvider)?.auth.currentUser?.id;
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Chat'),
-        actions: [
-          IconButton(
-            tooltip: 'Call mechanic',
-            onPressed: () {},
-            icon: const Icon(Icons.call_outlined),
-          ),
-        ],
+
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Job chat',
+        subtitle: 'Job #${widget.jobId.substring(0, 8)}',
+        onBack: () => context.pop(),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: messages.isEmpty
-                ? const Center(
-                    child: VEmptyState(
-                      icon: Icons.chat_bubble_outline,
-                      title: 'Start the conversation',
-                      message: 'Send a message to coordinate your roadside assistance.',
-                    ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
-                    itemCount: messages.length,
-                    itemBuilder: (_, i) {
-                      final mine = messages[i].senderId == currentUser;
-                      return Align(
-                        alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-                        child: Container(
-                          constraints: const BoxConstraints(maxWidth: 310),
-                          margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: mine
-                                ? Theme.of(context).colorScheme.secondaryContainer
-                                : Theme.of(context).colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.only(
-                              topLeft: const Radius.circular(18),
-                              topRight: const Radius.circular(18),
-                              bottomLeft: Radius.circular(mine ? 18 : 4),
-                              bottomRight: Radius.circular(mine ? 4 : 18),
-                            ),
-                          ),
-                          child: Text(messages[i].body),
-                        ),
-                      );
-                    },
+      bottomBar: Container(
+        decoration: const BoxDecoration(
+          color: StitchColors.surface,
+          border: Border(top: BorderSide(color: StitchColors.outlineVariant)),
+        ),
+        padding: const EdgeInsets.all(StitchSpacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  ActionChip(
+                    label: const Text('Call on arrival'),
+                    onPressed: () => send('Call on arrival'),
                   ),
-          ),
-        Material(
-          elevation: 8,
-          color: Theme.of(context).colorScheme.surface,
-          child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: input,
-                  textInputAction: TextInputAction.send,
-                  onSubmitted: (_) => send(),
-                  decoration: InputDecoration(
-                    hintText: 'Message',
-                    prefixIcon: const Icon(Icons.chat_outlined),
-                    filled: true,
-                    fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(28),
-                      borderSide: BorderSide.none,
+                  const SizedBox(width: StitchSpacing.sm),
+                  ActionChip(
+                    label: const Text('Sharing landmark'),
+                    onPressed: () => send('Near main road landmark'),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: StitchSpacing.sm),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: input,
+                    textInputAction: TextInputAction.send,
+                    onSubmitted: (_) => send(),
+                    decoration: const InputDecoration(
+                      hintText: 'Write a message...',
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              IconButton.filled(
-                tooltip: 'Send message',
-                onPressed: sending ? null : send,
-                icon: sending
-                    ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.send),
-              ),
-            ],
-          ),
-          ),
+                const SizedBox(width: StitchSpacing.sm),
+                StitchIconButton(
+                  icon: Icons.send,
+                  tooltip: 'Send message',
+                  backgroundColor: StitchColors.primary,
+                  onPressed: sending ? () {} : () => send(),
+                ),
+              ],
+            ),
+          ],
         ),
-      ],
       ),
+      body: messages.isEmpty
+          ? const Center(
+              child: Padding(
+                padding: EdgeInsets.all(StitchSpacing.pageMargin),
+                child: StitchCard(
+                  child: Text(
+                    'Send a message to coordinate your roadside assistance.',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+            )
+          : ListView.builder(
+              padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+              itemCount: messages.length,
+              itemBuilder: (_, i) {
+                final mine = messages[i].senderId == currentUser;
+                return Align(
+                  alignment:
+                      mine ? Alignment.centerRight : Alignment.centerLeft,
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 300),
+                    margin: const EdgeInsets.only(bottom: StitchSpacing.sm),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: StitchSpacing.md,
+                      vertical: StitchSpacing.sm,
+                    ),
+                    decoration: BoxDecoration(
+                      color: mine
+                          ? StitchColors.primaryContainer
+                          : StitchColors.card,
+                      borderRadius: BorderRadius.circular(StitchRadii.md),
+                      border: Border.all(
+                        color: mine
+                            ? StitchColors.onPrimary
+                            : StitchColors.outlineVariant,
+                      ),
+                    ),
+                    child: Text(
+                      messages[i].body,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: StitchColors.onSurface,
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
     );
   }
 }

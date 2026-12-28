@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 import 'package:vlink_mobile/features/mechanic_onboarding/data/mechanic_repository.dart';
 
-/// M13 Rate card editor: fixed-price band-validated inputs + quote toggles.
+/// Rate card editor styled with Stitch tokens.
 class RateCardScreen extends ConsumerStatefulWidget {
   const RateCardScreen({super.key});
 
@@ -122,22 +125,25 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
-    final colors = context.vlinkColors;
     final servicesAsync = ref.watch(catalogServicesProvider);
     final bands = ref.watch(priceBandsProvider).value ?? const [];
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.rateCardTitle)),
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: l10n.rateCardTitle,
+        subtitle: 'Set your price for fixed-price services',
+        onBack: () => context.pop(),
+      ),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const VOverline('Vehicle pricing', icon: Icons.tune_outlined),
-                const SizedBox(height: 10),
-                SegmentedButton<VehicleType>(
+            padding: const EdgeInsets.fromLTRB(
+              StitchSpacing.pageMargin,
+              StitchSpacing.md,
+              StitchSpacing.pageMargin,
+              StitchSpacing.sm,
+            ),
+            child: SegmentedButton<VehicleType>(
               segments: [
                 ButtonSegment(
                   value: VehicleType.bike,
@@ -157,29 +163,24 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                   _syncInputsForType();
                 });
               },
-                ),
-              ],
             ),
           ),
           Expanded(
             child: _loading
-                ? Center(
-                    child: CircularProgressIndicator(color: colors.brandDeep),
-                  )
+                ? const Center(child: CircularProgressIndicator())
                 : servicesAsync.when(
-                    loading: () => Center(
-                      child: CircularProgressIndicator(color: colors.brandDeep),
-                    ),
-                    error: (err, _) => ErrorState(
-                      message: localizeAppError(
-                        AppError.fromException(err),
-                        l10n,
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
+                    error: (err, _) => Center(
+                      child: Text(
+                        localizeAppError(AppError.fromException(err), l10n),
                       ),
                     ),
                     data: (services) => ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                      padding: const EdgeInsets.all(StitchSpacing.pageMargin),
                       itemCount: services.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 12),
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: StitchSpacing.sm),
                       itemBuilder: (context, index) {
                         final svc = services[index];
                         ServicePriceBand? band;
@@ -196,26 +197,31 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                         );
                         final active = _activeFlags[svc.id] ?? false;
 
-                        return VCard(
+                        return StitchCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SwitchListTile(
                                 contentPadding: EdgeInsets.zero,
-                                title: Text(svc.name),
+                                title: Text(
+                                  svc.name,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
+                                ),
                                 subtitle: Text(
                                   svc.requiresQuote
                                       ? l10n.quoteAfterInspection
                                       : (band != null
-                                            ? l10n.allowedRangeHint(
-                                                VLinkFormatters.inr(
-                                                  band.minPrice,
-                                                ),
-                                                VLinkFormatters.inr(
-                                                  band.maxPrice,
-                                                ),
-                                              )
-                                            : l10n.errPriceBandNotConfigured),
+                                          ? l10n.allowedRangeHint(
+                                              VLinkFormatters.inr(
+                                                band.minPrice,
+                                              ),
+                                              VLinkFormatters.inr(
+                                                band.maxPrice,
+                                              ),
+                                            )
+                                          : l10n.errPriceBandNotConfigured),
+                                  style: Theme.of(context).textTheme.labelSmall,
                                 ),
                                 value: active,
                                 onChanged: (val) {
@@ -226,7 +232,7 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                                 },
                               ),
                               if (!svc.requiresQuote && active) ...[
-                                const SizedBox(height: 8),
+                                const SizedBox(height: StitchSpacing.sm),
                                 Row(
                                   children: [
                                     Expanded(
@@ -239,12 +245,11 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
-                                    VButton(
-                                      expand: false,
-                                      kind: VButtonKind.primary,
-                                      onPressed: () => _saveService(svc, band),
+                                    const SizedBox(width: StitchSpacing.sm),
+                                    StitchButton(
                                       label: l10n.save,
+                                      fullWidth: false,
+                                      onPressed: () => _saveService(svc, band),
                                     ),
                                   ],
                                 ),

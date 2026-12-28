@@ -16,6 +16,7 @@ class MechanicProfile {
     this.completedJobsCount = 0,
     this.cancelAfterAcceptCount = 0,
     this.payoutUpiId,
+    this.shopAddress,
   });
 
   final String userId;
@@ -31,6 +32,7 @@ class MechanicProfile {
   final int completedJobsCount;
   final int cancelAfterAcceptCount;
   final String? payoutUpiId;
+  final String? shopAddress;
 
   factory MechanicProfile.fromJson(Map<String, dynamic> json) {
     final rawTypes = json['vehicle_types'] as List<dynamic>? ?? const ['bike'];
@@ -51,6 +53,7 @@ class MechanicProfile {
       cancelAfterAcceptCount:
           (json['cancel_after_accept_count'] as num?)?.toInt() ?? 0,
       payoutUpiId: json['payout_upi_id'] as String?,
+      shopAddress: json['shop_address'] as String?,
     );
   }
 }

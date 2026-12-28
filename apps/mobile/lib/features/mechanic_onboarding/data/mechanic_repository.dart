@@ -101,6 +101,20 @@ class MechanicRepository {
     );
   }
 
+  Future<Result<void>> updateShopLocation({
+    required double lat,
+    required double lng,
+    String? address,
+  }) {
+    return callRpc<void>(
+      _client,
+      'update_my_shop_location',
+      params: {'p_lat': lat, 'p_lng': lng, 'p_address': address?.trim()},
+      parse: (_) {},
+      onUnknownError: (err, st) => Sentry.captureException(err, stackTrace: st),
+    );
+  }
+
   Future<Result<List<MechanicOffer>>> fetchNearbyRequests() {
     return callRpc<List<MechanicOffer>>(
       _client,

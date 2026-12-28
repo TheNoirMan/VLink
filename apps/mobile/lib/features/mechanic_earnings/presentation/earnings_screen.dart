@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/features/mechanic_onboarding/data/mechanic_repository.dart';
 
+/// Partner Earnings screen matching `Earnings.html`.
 class EarningsScreen extends ConsumerStatefulWidget {
   const EarningsScreen({super.key});
+
   @override
   ConsumerState<EarningsScreen> createState() => _EarningsScreenState();
 }
@@ -15,6 +19,7 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> {
   List<LedgerEntry> ledger = const [];
   List<PayoutRecord> payouts = const [];
   bool loading = true;
+
   @override
   void initState() {
     super.initState();
@@ -39,76 +44,145 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
     final positive = balance >= 0;
-    return VScaffold(
-      title: 'Earnings & payouts',
-      actions: [
-        IconButton(tooltip: 'Refresh earnings', onPressed: load, icon: const Icon(Icons.refresh_outlined)),
-      ],
-      children: [
-        const VOverline('Your money', icon: Icons.account_balance_wallet_outlined),
-        const SizedBox(height: 8),
-        VCard(
-          color: positive ? Theme.of(context).colorScheme.primaryContainer : Theme.of(context).colorScheme.errorContainer,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Current balance', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 6),
-              Text(VLinkFormatters.inr(balance), style: Theme.of(context).textTheme.headlineMedium),
-              const SizedBox(height: 6),
-              Text(positive ? 'Available for payout' : 'Commission owed to VLink'),
-            ],
-          ),
+
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Earnings',
+        subtitle: 'Balance & payouts',
+        trailing: StitchIconButton(
+          icon: Icons.refresh_outlined,
+          tooltip: 'Refresh earnings',
+          size: StitchSizes.headerIconButton,
+          onPressed: load,
         ),
-        if (!positive) ...[
-          const SizedBox(height: 12),
-          VStatusChip(VStatus.cancelled, label: 'Dues may block new jobs'),
-        ],
-        const VSectionTitle('Ledger'),
-        if (ledger.isEmpty)
-          const VCard(child: VEmptyState(icon: Icons.receipt_long_outlined, title: 'No ledger entries yet'))
-        else
-          VCard(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                for (var i = 0; i < ledger.length; i++) ...[
-                  ListTile(
-                    leading: Icon(ledger[i].netAmount >= 0 ? Icons.arrow_downward : Icons.arrow_upward),
-                    title: Text(ledger[i].entryType),
-                    subtitle: Text(ledger[i].note ?? ''),
-                    trailing: Text(VLinkFormatters.inr(ledger[i].netAmount)),
+      ),
+      body: loading
+          ? const Center(child: CircularProgressIndicator())
+          : RefreshIndicator(
+              onRefresh: load,
+              child: ListView(
+                padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+                children: [
+                  StitchCard(
+                    backgroundColor: positive
+                        ? StitchColors.primaryContainer
+                        : StitchColors.dangerContainer,
+                    borderColor:
+                        positive ? StitchColors.onPrimary : StitchColors.danger,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Net payable balance',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: StitchSpacing.xs),
+                        Text(
+                          VLinkFormatters.inr(balance),
+                          style: Theme.of(context).textTheme.headlineLarge,
+                        ),
+                        const SizedBox(height: StitchSpacing.xs),
+                        Text(
+                          positive
+                              ? 'VLink pays this after admin approval.'
+                              : 'Commission owed to VLink. Dues may block new jobs.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
                   ),
-                  if (i < ledger.length - 1) const Divider(height: 1, indent: 64),
-                ],
-              ],
-            ),
-          ),
-        const VSectionTitle('Payout history'),
-        if (payouts.isEmpty)
-          const VCard(child: VEmptyState(icon: Icons.payments_outlined, title: 'No payouts yet'))
-        else
-          VCard(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                for (var i = 0; i < payouts.length; i++) ...[
-                  ListTile(
-                    leading: const Icon(Icons.payments_outlined),
-                    title: Text(payouts[i].status.wireValue),
-                    subtitle: Text(payouts[i].reference ?? ''),
-                    trailing: Text(VLinkFormatters.inr(payouts[i].amount)),
+                  const SizedBox(height: StitchSpacing.xl),
+                  Text(
+                    'Ledger',
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  if (i < payouts.length - 1) const Divider(height: 1, indent: 64),
+                  const SizedBox(height: StitchSpacing.sm),
+                  if (ledger.isEmpty)
+                    const StitchCard(child: Text('No ledger entries yet.'))
+                  else
+                    StitchCard(
+                      padding: EdgeInsets.zero,
+                      child: Column(
+                        children: [
+                          for (var i = 0; i < ledger.length; i++) ...[
+                            ListTile(
+                              leading: Icon(
+                                ledger[i].netAmount >= 0
+                                    ? Icons.arrow_downward
+                                    : Icons.arrow_upward,
+                                color: ledger[i].netAmount >= 0
+                                    ? StitchColors.success
+                                    : StitchColors.danger,
+                              ),
+                              title: Text(ledger[i].entryType),
+                              subtitle: Text(ledger[i].note ?? ''),
+                              trailing: Text(
+                                VLinkFormatters.inr(ledger[i].netAmount),
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                            if (i < ledger.length - 1) const Divider(height: 1),
+                          ],
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: StitchSpacing.xl),
+                  Text(
+                    'Payout history',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: StitchSpacing.sm),
+                  if (payouts.isEmpty)
+                    const StitchCard(child: Text('No payouts yet.'))
+                  else
+                    for (final payout in payouts) ...[
+                      StitchCard(
+                        borderColor: payout.status == PayoutStatus.failed
+                            ? StitchColors.danger
+                            : StitchColors.outlineVariant,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    VLinkFormatters.inr(payout.amount),
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge,
+                                  ),
+                                  if (payout.reference?.isNotEmpty == true)
+                                    Text(
+                                      'Ref: ${payout.reference!}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelSmall,
+                                    ),
+                                ],
+                              ),
+                            ),
+                            StitchStatusBadge(
+                              label: payout.status.wireValue,
+                              backgroundColor: payout.status == PayoutStatus.paid
+                                  ? StitchColors.successContainer
+                                  : payout.status == PayoutStatus.failed
+                                      ? StitchColors.dangerContainer
+                                      : StitchColors.warningContainer,
+                              foregroundColor: payout.status == PayoutStatus.paid
+                                  ? StitchColors.onSuccessContainer
+                                  : payout.status == PayoutStatus.failed
+                                      ? StitchColors.onDangerContainer
+                                      : StitchColors.onWarningContainer,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: StitchSpacing.sm),
+                    ],
                 ],
-              ],
+              ),
             ),
-          ),
-      ],
     );
   }
 }

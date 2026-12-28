@@ -4,9 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 
+/// Partner Profile screen matching `PartnerProfile.html`.
 class MechanicProfileScreen extends ConsumerStatefulWidget {
   const MechanicProfileScreen({super.key});
+
   @override
   ConsumerState<MechanicProfileScreen> createState() =>
       _MechanicProfileScreenState();
@@ -15,6 +19,7 @@ class MechanicProfileScreen extends ConsumerStatefulWidget {
 class _MechanicProfileScreenState extends ConsumerState<MechanicProfileScreen> {
   List<Map<String, dynamic>> reviews = const [];
   final reply = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -59,100 +64,220 @@ class _MechanicProfileScreenState extends ConsumerState<MechanicProfileScreen> {
     final session = ref.watch(sessionControllerProvider);
     final mechanic = session.mechanic;
     final profile = session.profile;
-    final colors = Theme.of(context).colorScheme;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Mechanic profile')),
+
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Profile',
+        subtitle: mechanic?.shopName ?? 'Partner profile',
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            StitchIconButton(
+              icon: Icons.notifications_outlined,
+              tooltip: 'Notifications',
+              size: StitchSizes.headerIconButton,
+              onPressed: () => context.push('/notifications'),
+            ),
+            const SizedBox(width: StitchSpacing.sm),
+            StitchIconButton(
+              icon: Icons.settings_outlined,
+              tooltip: 'Settings',
+              size: StitchSizes.headerIconButton,
+              onPressed: () => context.push('/settings'),
+            ),
+          ],
+        ),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
         children: [
-          VCard(
-            padding: const EdgeInsets.all(20),
+          StitchCard(
             child: Row(
               children: [
-                VAvatar(name: mechanic?.shopName ?? profile?.fullName ?? 'Mechanic', size: 72, verified: mechanic?.status == MechanicStatus.approved),
-                const SizedBox(width: 16),
+                VAvatar(
+                  name: mechanic?.shopName ?? profile?.fullName ?? 'Partner',
+                  size: 56,
+                  verified: mechanic?.status == MechanicStatus.approved,
+                ),
+                const SizedBox(width: StitchSpacing.lg),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('MECHANIC PROFILE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
-                      const SizedBox(height: 4),
-                      Text(mechanic?.shopName ?? profile?.fullName ?? 'Your shop', style: Theme.of(context).textTheme.titleLarge),
-                      Text(mechanic?.status.wireValue ?? 'Pending verification'),
+                      Text(
+                        profile?.fullName ?? 'Partner',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(
+                        mechanic?.shopName ?? 'Workshop',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: StitchSpacing.xs),
+                      StitchStatusBadge(
+                        label: mechanic?.status == MechanicStatus.approved
+                            ? 'Verified'
+                            : (mechanic?.status.wireValue ?? 'Pending'),
+                        backgroundColor:
+                            mechanic?.status == MechanicStatus.approved
+                                ? StitchColors.successContainer
+                                : StitchColors.warningContainer,
+                        foregroundColor:
+                            mechanic?.status == MechanicStatus.approved
+                                ? StitchColors.onSuccessContainer
+                                : StitchColors.onWarningContainer,
+                      ),
                     ],
                   ),
                 ),
               ],
             ),
           ),
-          const VSectionTitle('Shop and work'),
-          VCard(
-            padding: EdgeInsets.zero,
-            child: Column(
+          const SizedBox(height: StitchSpacing.md),
+          StitchCard(
+            child: Row(
               children: [
-                _ProfileLink(icon: Icons.storefront_outlined, label: 'Shop profile and services', onTap: () => context.push('/mechanic/profile/shop')),
-                const Divider(height: 1, indent: 64),
-                _ProfileLink(icon: Icons.price_change_outlined, label: 'My rates', onTap: () => context.push('/mechanic/rates')),
-                const Divider(height: 1, indent: 64),
-                _ProfileLink(icon: Icons.account_balance_wallet_outlined, label: 'Earnings and payouts', onTap: () => context.push('/mechanic/earnings')),
-                const Divider(height: 1, indent: 64),
-                _ProfileLink(icon: Icons.folder_copy_outlined, label: 'Documents and verification', onTap: () => context.push('/mechanic/profile/documents')),
-                const Divider(height: 1, indent: 64),
-                _ProfileLink(icon: Icons.history_outlined, label: 'Job history', onTap: () => context.push('/history')),
-                const Divider(height: 1, indent: 64),
-                _ProfileLink(icon: Icons.settings_outlined, label: 'Settings', onTap: () => context.push('/settings')),
+                Expanded(
+                  child: _MetricTile(
+                    value: (mechanic?.ratingAvg ?? 0).toStringAsFixed(1),
+                    label: 'Rating',
+                  ),
+                ),
+                Expanded(
+                  child: _MetricTile(
+                    value: '${mechanic?.ratingCount ?? 0}',
+                    label: 'Reviews',
+                  ),
+                ),
+                Expanded(
+                  child: _MetricTile(
+                    value: '${mechanic?.completedJobsCount ?? 0}',
+                    label: 'Jobs',
+                  ),
+                ),
               ],
             ),
           ),
-          const VSectionTitle('Reviews and replies'),
-          const Text(
-            'Customer reviews',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          const SizedBox(height: StitchSpacing.lg),
+          StitchCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.storefront_outlined),
+                  title: const Text('Shop profile & location'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/mechanic/profile/shop'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.price_change_outlined),
+                  title: const Text('My rates'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/mechanic/rates'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.folder_copy_outlined),
+                  title: const Text('Documents & verification'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/mechanic/profile/documents'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.settings_outlined),
+                  title: const Text('Settings & policies'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/settings'),
+                ),
+              ],
+            ),
           ),
-          ...reviews.map(
-            (r) => Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
+          const SizedBox(height: StitchSpacing.xl),
+          Text(
+            'Customer reviews',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: StitchSpacing.sm),
+          if (reviews.isEmpty)
+            const StitchCard(child: Text('No customer reviews yet.'))
+          else
+            for (final r in reviews) ...[
+              StitchCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Rating: ${r['rating'] ?? 0}'),
-                    if (r['comment'] != null) Text(r['comment'].toString()),
-                    if (r['mechanic_reply'] != null)
-                      Text('Reply: ${r['mechanic_reply']}'),
-                    if (r['mechanic_reply'] == null)
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.star,
+                          size: 18,
+                          color: StitchColors.warning,
+                        ),
+                        const SizedBox(width: StitchSpacing.xs),
+                        Text(
+                          '${r['rating'] ?? 0}',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ],
+                    ),
+                    if (r['comment'] != null) ...[
+                      const SizedBox(height: StitchSpacing.xs),
+                      Text(
+                        r['comment'].toString(),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                    if (r['mechanic_reply'] != null) ...[
+                      const SizedBox(height: StitchSpacing.sm),
+                      Text(
+                        'Your reply: ${r['mechanic_reply']}',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                    ] else ...[
+                      const SizedBox(height: StitchSpacing.sm),
                       Row(
                         children: [
-                          Expanded(child: TextField(controller: reply)),
-                          IconButton(
+                          Expanded(
+                            child: TextField(
+                              controller: reply,
+                              decoration: const InputDecoration(
+                                hintText: 'Write a reply...',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: StitchSpacing.sm),
+                          StitchIconButton(
+                            icon: Icons.send,
+                            tooltip: 'Send reply',
                             onPressed: () => send(r['id'].toString()),
-                            icon: const Icon(Icons.send),
                           ),
                         ],
                       ),
+                    ],
                   ],
                 ),
               ),
-            ),
-          ),
+              const SizedBox(height: StitchSpacing.sm),
+            ],
         ],
       ),
     );
   }
 }
 
-class _ProfileLink extends StatelessWidget {
-  const _ProfileLink({required this.icon, required this.label, required this.onTap});
-  final IconData icon;
+class _MetricTile extends StatelessWidget {
+  const _MetricTile({required this.value, required this.label});
+
+  final String value;
   final String label;
-  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-        minTileHeight: 58,
-        leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-        title: Text(label),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
-      );
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(value, style: Theme.of(context).textTheme.headlineMedium),
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+      ],
+    );
+  }
 }

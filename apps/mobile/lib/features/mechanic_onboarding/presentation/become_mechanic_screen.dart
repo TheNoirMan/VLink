@@ -3,11 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
+import 'package:vlink_mobile/core/location/location_service.dart';
 import 'package:vlink_mobile/core/media/image_upload_service.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/features/mechanic_onboarding/data/mechanic_repository.dart';
+import 'package:vlink_mobile/features/mechanic_onboarding/presentation/shop_location_picker_card.dart';
 
-/// M2 Mechanic application screen (`become_mechanic` + documents & photos).
+/// Partner onboarding screen matching `ShopSetup.html` & `Verification.html`.
 class BecomeMechanicScreen extends ConsumerStatefulWidget {
   const BecomeMechanicScreen({super.key});
 
@@ -21,6 +25,9 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
   late final TextEditingController _shopCtrl;
   late final TextEditingController _expCtrl;
   late final TextEditingController _phoneCtrl;
+  late final TextEditingController _shopAddressCtrl;
+  GeoPoint _shopPin = LocationService.defaultFallbackChennai;
+  bool _shopPinConfirmed = false;
   final Set<VehicleType> _vehicleTypes = {VehicleType.bike};
   double _radiusKm = 10;
 
@@ -37,6 +44,14 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
     _shopCtrl = TextEditingController();
     _expCtrl = TextEditingController(text: '3');
     _phoneCtrl = TextEditingController(text: profile?.phone ?? '');
+    _shopAddressCtrl = TextEditingController();
+    Future.microtask(() async {
+      final res = await ref.read(locationServiceProvider).getCurrentOrFallback();
+      if (!mounted) return;
+      if (res.hasPermission) {
+        setState(() => _shopPin = res.point);
+      }
+    });
   }
 
   @override
@@ -44,6 +59,7 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
     _shopCtrl.dispose();
     _expCtrl.dispose();
     _phoneCtrl.dispose();
+    _shopAddressCtrl.dispose();
     super.dispose();
   }
 
@@ -71,6 +87,13 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
 
   Future<void> _submit() async {
     if (_submitting || !(_formKey.currentState?.validate() ?? false)) return;
+    if (!_shopPinConfirmed) {
+      setState(() {
+        _errorText =
+            'Please place and confirm your shop pin on the map before submitting.';
+      });
+      return;
+    }
     final repo = ref.read(mechanicRepositoryProvider);
     final client = ref.read(supabaseClientProvider);
     final userId = client?.auth.currentUser?.id;
@@ -99,11 +122,25 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
       return;
     }
 
-    // Update chosen radius on newly created mechanics row.
     await repo.updateMechanicProfile(
       mechanicId: userId,
       serviceRadiusKm: _radiusKm,
     );
+    final locRes = await repo.updateShopLocation(
+      lat: _shopPin.lat,
+      lng: _shopPin.lng,
+      address: _shopAddressCtrl.text,
+    );
+    final locErr = locRes.when(ok: (_) => null, err: (e) => e);
+    if (locErr != null) {
+      if (!mounted) return;
+      setState(() {
+        _submitting = false;
+        _errorText =
+            'Could not save your shop location: ${localizeAppError(locErr, VLinkLocalizations.of(context))} Please try again.';
+      });
+      return;
+    }
 
     final uploader = ref.read(imageUploadServiceProvider);
     String? uploadError;
@@ -154,7 +191,8 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
         ok: (p) =>
             repo.savePhotoRow(mechanicId: userId, kind: 'shop', storagePath: p),
         err: (_) async {
-          uploadError = 'Shop photo upload failed. Try a JPG or PNG under 500 KB.';
+          uploadError =
+              'Shop photo upload failed. Try a JPG or PNG under 500 KB.';
         },
       );
     }
@@ -173,183 +211,218 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
-    final colors = context.vlinkColors;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.becomeMechanicTitle)),
-      bottomNavigationBar: VLinkStickyActionBar(
-        label: l10n.submitApplication,
-        isLoading: _submitting,
-        onPressed: _submit,
-        icon: Icons.send_outlined,
-        hint: 'Your documents are sent privately for admin review.',
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Shop setup',
+        subtitle: 'Set up your shop and upload documents',
+        trailing: StitchIconButton(
+          icon: Icons.logout,
+          tooltip: l10n.signOut,
+          size: StitchSizes.headerIconButton,
+          onPressed: () =>
+              ref.read(sessionControllerProvider.notifier).signOut(),
+        ),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+      bottomBar: Container(
+        decoration: const BoxDecoration(
+          color: StitchColors.surface,
+          border: Border(top: BorderSide(color: StitchColors.outlineVariant)),
+        ),
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: StitchButton(
+          label: _submitting ? 'Submitting...' : l10n.submitApplication,
+          icon: Icons.send_outlined,
+          minHeight: StitchSizes.primaryButtonHeight,
+          onPressed: _submitting ? null : _submit,
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              StitchCard(
+                backgroundColor: StitchColors.primaryContainer,
+                borderColor: StitchColors.outline,
+                child: Row(
                   children: [
-                    _OnboardingStep(label: 'Profile', active: true),
-                    _OnboardingLine(),
-                    _OnboardingStep(label: 'Documents', active: true),
-                    _OnboardingLine(),
-                    _OnboardingStep(label: 'Review', active: false),
+                    const Icon(
+                      Icons.lock_outline,
+                      color: StitchColors.onPrimaryContainer,
+                    ),
+                    const SizedBox(width: StitchSpacing.md),
+                    Expanded(
+                      child: Text(
+                        l10n.becomeMechanicWarning,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: StitchColors.onPrimaryContainer,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.becomeMechanicSubtitle,
-                  style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: StitchSpacing.lg),
+              StitchCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    StitchTextField(
+                      label: l10n.shopNameLabel,
+                      controller: _shopCtrl,
+                      validator: (v) => VLinkValidators.isValidName(v)
+                          ? null
+                          : l10n.shopNameLabel,
+                    ),
+                    const SizedBox(height: StitchSpacing.md),
+                    StitchTextField(
+                      label: l10n.experienceYearsLabel,
+                      controller: _expCtrl,
+                      keyboardType: TextInputType.number,
+                      validator: (v) {
+                        final n = int.tryParse(v?.trim() ?? '');
+                        return (n == null || n < 0 || n > 60)
+                            ? l10n.experienceYearsLabel
+                            : null;
+                      },
+                    ),
+                    const SizedBox(height: StitchSpacing.md),
+                    StitchTextField(
+                      label: l10n.phoneLabel,
+                      controller: _phoneCtrl,
+                      keyboardType: TextInputType.phone,
+                      prefixIcon: Icons.call_outlined,
+                      validator: (v) => VLinkValidators.isValidIndianPhone(v)
+                          ? null
+                          : l10n.phoneInvalid,
+                    ),
+                    const SizedBox(height: StitchSpacing.md),
+                    Text(
+                      'Vehicles you repair',
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                    const SizedBox(height: StitchSpacing.xs),
+                    Wrap(
+                      spacing: StitchSpacing.sm,
+                      children: VehicleType.values.map((t) {
+                        final selected = _vehicleTypes.contains(t);
+                        return FilterChip(
+                          selected: selected,
+                          selectedColor: StitchColors.primaryContainer,
+                          label: Text(
+                            t == VehicleType.bike
+                                ? l10n.vehicleBike
+                                : l10n.vehicleCar,
+                          ),
+                          onSelected: (on) {
+                            setState(() {
+                              if (on) {
+                                _vehicleTypes.add(t);
+                              } else if (_vehicleTypes.length > 1) {
+                                _vehicleTypes.remove(t);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: StitchSpacing.md),
+                    Text(
+                      l10n.serviceRadiusLabel(_radiusKm.round()),
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                    Slider(
+                      min: 2,
+                      max: 30,
+                      divisions: 28,
+                      value: _radiusKm,
+                      activeColor: StitchColors.onSurface,
+                      onChanged: (v) => setState(() => _radiusKm = v),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                InfoCard(
-                  color: colors.warning.withAlpha(24),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(Icons.lock_outline, color: colors.brandDeep),
-                      const SizedBox(width: 12),
-                      Expanded(child: Text(l10n.becomeMechanicWarning)),
-                    ],
+              ),
+              const SizedBox(height: StitchSpacing.lg),
+              ShopLocationPickerCard(
+                initialPoint: _shopPin,
+                addressController: _shopAddressCtrl,
+                onLocationChanged: (p) => _shopPin = p,
+                onConfirmedChanged: (c) => setState(() {
+                  _shopPinConfirmed = c;
+                  if (c && _errorText != null) _errorText = null;
+                }),
+              ),
+              if (!_shopPinConfirmed) ...[
+                const SizedBox(height: StitchSpacing.xs),
+                Text(
+                  'Confirm your shop pin on the map to enable submission.',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: StitchColors.warning,
                   ),
                 ),
-                const SizedBox(height: 16),
-                LabeledTextField(
-                  label: l10n.shopNameLabel,
-                  controller: _shopCtrl,
-                  validator: (v) => VLinkValidators.isValidName(v)
-                      ? null
-                      : l10n.shopNameLabel,
-                ),
-                const SizedBox(height: 14),
-                LabeledTextField(
-                  label: l10n.experienceYearsLabel,
-                  controller: _expCtrl,
-                  keyboardType: TextInputType.number,
-                  validator: (v) {
-                    final n = int.tryParse(v?.trim() ?? '');
-                    return (n == null || n < 0 || n > 60)
-                        ? l10n.experienceYearsLabel
-                        : null;
-                  },
-                ),
-                const SizedBox(height: 14),
-                LabeledTextField(
-                  label: l10n.phoneLabel,
-                  controller: _phoneCtrl,
-                  prefixText: '+91 ',
-                  keyboardType: TextInputType.phone,
-                  validator: (v) => VLinkValidators.isValidIndianPhone(v)
-                      ? null
-                      : l10n.phoneInvalid,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.vehicleTypesServed,
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  children: VehicleType.values.map((t) {
-                    final selected = _vehicleTypes.contains(t);
-                    return FilterChip(
-                      selected: selected,
-                      label: Text(
-                        t == VehicleType.bike
-                            ? l10n.vehicleBike
-                            : l10n.vehicleCar,
-                      ),
-                      onSelected: (on) {
-                        setState(() {
-                          if (on) {
-                            _vehicleTypes.add(t);
-                          } else if (_vehicleTypes.length > 1) {
-                            _vehicleTypes.remove(t);
-                          }
-                        });
-                      },
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.serviceRadiusLabel(_radiusKm.round()),
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-                Slider(
-                  min: 2,
-                  max: 30,
-                  divisions: 28,
-                  value: _radiusKm,
-                  activeColor: colors.brandDeep,
-                  onChanged: (v) => setState(() => _radiusKm = v),
-                ),
-                const SizedBox(height: 12),
-                VLinkSectionHeader(
-                  title: l10n.uploadDocumentsTitle,
-                  subtitle: 'Clear images are compressed before upload.',
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Upload clear JPG or PNG images. Identity and licence documents: maximum 1 MB each. Shop photo: maximum 500 KB. Images are compressed before upload and sent privately for admin review.',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 10),
-                VCard(
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                    VLinkUploadTile(
-                      onPressed: () => _pickFile(
+              ],
+              const SizedBox(height: StitchSpacing.lg),
+              Text(
+                l10n.uploadDocumentsTitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: StitchSpacing.sm),
+              StitchCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    _DocUploadRow(
+                      icon: Icons.badge_outlined,
+                      title: 'Identity document',
+                      subtitle: _idDoc?.previewName ?? 'JPG or PNG · max 1 MB',
+                      uploaded: _idDoc != null,
+                      onTap: () => _pickFile(
                         (p) => _idDoc = p,
                         maxBytes: ImageUploadService.maxDocBytes,
                       ),
-                      selected: _idDoc != null,
-                      icon: Icons.badge_outlined,
-                      label: 'Identity document',
-                      limit: 'JPG or PNG · maximum 1 MB',
                     ),
-                    VLinkUploadTile(
-                      onPressed: () => _pickFile(
+                    const Divider(height: 1),
+                    _DocUploadRow(
+                      icon: Icons.description_outlined,
+                      title: 'Licence document',
+                      subtitle:
+                          _licenseDoc?.previewName ?? 'JPG or PNG · max 1 MB',
+                      uploaded: _licenseDoc != null,
+                      onTap: () => _pickFile(
                         (p) => _licenseDoc = p,
                         maxBytes: ImageUploadService.maxDocBytes,
                       ),
-                      selected: _licenseDoc != null,
-                      icon: Icons.description_outlined,
-                      label: 'Licence document',
-                      limit: 'JPG or PNG · maximum 1 MB',
                     ),
-                    VLinkUploadTile(
-                      onPressed: () => _pickFile((p) => _shopPhoto = p),
-                      selected: _shopPhoto != null,
+                    const Divider(height: 1),
+                    _DocUploadRow(
                       icon: Icons.storefront_outlined,
-                      label: 'Shop photo',
-                      limit: 'JPG or PNG · maximum 500 KB',
+                      title: 'Shop photo',
+                      subtitle:
+                          _shopPhoto?.previewName ?? 'JPG or PNG · max 500 KB',
+                      uploaded: _shopPhoto != null,
+                      onTap: () => _pickFile((p) => _shopPhoto = p),
                     ),
-                    ],
+                  ],
+                ),
+              ),
+              if (_errorText != null) ...[
+                const SizedBox(height: StitchSpacing.lg),
+                StitchCard(
+                  backgroundColor: StitchColors.dangerContainer,
+                  borderColor: StitchColors.danger,
+                  child: Text(
+                    _errorText!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: StitchColors.onDangerContainer,
+                    ),
                   ),
                 ),
-                if (_idDoc != null || _licenseDoc != null || _shopPhoto != null) ...[
-                  const SizedBox(height: 10),
-                  VStatusChip(
-                    VStatus.completed,
-                    label: '${[_idDoc, _licenseDoc, _shopPhoto].where((file) => file != null).length}/3 files compressed and ready',
-                  ),
-                ],
-                if (_errorText != null) ...[
-                  const SizedBox(height: 14),
-                  Text(_errorText!, style: TextStyle(color: colors.error)),
-                ],
-                const SizedBox(height: 88),
               ],
-            ),
+              const SizedBox(height: StitchSpacing.lg),
+            ],
           ),
         ),
       ),
@@ -357,29 +430,40 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
   }
 }
 
-class _OnboardingStep extends StatelessWidget {
-  const _OnboardingStep({required this.label, required this.active});
-  final String label;
-  final bool active;
-  @override
-  Widget build(BuildContext context) => Expanded(
-        child: Column(
-          children: [
-            Icon(active ? Icons.check_circle : Icons.circle_outlined,
-                size: 20,
-                color: active
-                    ? context.vlinkColors.brandDeep
-                    : context.vlinkColors.brandDeep.withAlpha(100)),
-            const SizedBox(height: 4),
-            Text(label, style: Theme.of(context).textTheme.labelSmall),
-          ],
-        ),
-      );
-}
+class _DocUploadRow extends StatelessWidget {
+  const _DocUploadRow({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.uploaded,
+    required this.onTap,
+  });
 
-class _OnboardingLine extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool uploaded;
+  final VoidCallback onTap;
+
   @override
-  Widget build(BuildContext context) => Expanded(
-        child: Divider(color: context.vlinkColors.brandDeep.withAlpha(100)),
-      );
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(
+        icon,
+        color: uploaded ? StitchColors.success : StitchColors.onSurface,
+      ),
+      title: Text(title, style: Theme.of(context).textTheme.bodyLarge),
+      subtitle: Text(subtitle, style: Theme.of(context).textTheme.labelSmall),
+      trailing: StitchStatusBadge(
+        label: uploaded ? 'Ready' : 'Upload',
+        backgroundColor: uploaded
+            ? StitchColors.successContainer
+            : StitchColors.surfaceSubtle,
+        foregroundColor: uploaded
+            ? StitchColors.onSuccessContainer
+            : StitchColors.onSurface,
+      ),
+      onTap: onTap,
+    );
+  }
 }
