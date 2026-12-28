@@ -23,10 +23,13 @@ class PushTokenService {
       }
       await _refreshSub?.cancel();
       // ignore: deprecated_member_use
-      _refreshSub = FirebaseMessaging.instance.onTokenRefresh.listen((next) {
-        _currentToken = next;
-        unawaited(_upsertToken(client, userId, next));
-      });
+      _refreshSub = FirebaseMessaging.instance.onTokenRefresh.listen(
+        (next) {
+          _currentToken = next;
+          unawaited(_upsertToken(client, userId, next));
+        },
+        onError: (_, _) {},
+      );
     } catch (_) {
       // Non-fatal in M1; M7 wires notification permissions & tap routing.
     }

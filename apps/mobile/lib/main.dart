@@ -50,6 +50,21 @@ class LocaleNotifier extends Notifier<Locale> {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    if (EnvConfig.hasSentryDsn) {
+      unawaited(
+        Sentry.captureException(details.exception, stackTrace: details.stack),
+      );
+    }
+  };
+  ui.PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('Uncaught platform error: $error\n$stack');
+    if (EnvConfig.hasSentryDsn) {
+      unawaited(Sentry.captureException(error, stackTrace: stack));
+    }
+    return true;
+  };
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

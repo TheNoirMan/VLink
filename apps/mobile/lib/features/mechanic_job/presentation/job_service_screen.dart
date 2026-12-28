@@ -55,9 +55,12 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
       },
       err: (_) {},
     );
-    sub = repo.watchJob(widget.jobId).listen((value) {
-      if (mounted) setState(() => job = value);
-    });
+    sub = repo.watchJob(widget.jobId).listen(
+      (value) {
+        if (mounted) setState(() => job = value);
+      },
+      onError: (_, _) {},
+    );
   }
 
   Future<void> action(String name) async {

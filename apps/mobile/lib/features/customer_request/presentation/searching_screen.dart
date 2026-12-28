@@ -49,7 +49,7 @@ class _SearchingScreenState extends ConsumerState<SearchingScreen>
             job.status != JobStatus.cancelled) {
           unawaited(ref.read(sessionControllerProvider.notifier).refresh());
         }
-      });
+      }, onError: (_, _) {});
     }
     _tickTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});

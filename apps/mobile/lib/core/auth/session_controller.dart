@@ -104,9 +104,10 @@ class SessionController extends Notifier<VLinkSessionState> {
     }
 
     _authSub?.cancel();
-    _authSub = client.auth.onAuthStateChange.listen((_) {
-      unawaited(refresh());
-    });
+    _authSub = client.auth.onAuthStateChange.listen(
+      (_) => unawaited(refresh()),
+      onError: (_, _) {},
+    );
 
     Future.microtask(refresh);
     return const VLinkSessionState.initializing();

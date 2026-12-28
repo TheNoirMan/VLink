@@ -58,16 +58,22 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       },
       err: (_) {},
     );
-    _sub = repo.watchJob(widget.jobId).listen((job) {
-      if (mounted) setState(() => _job = job);
-    });
-    _locationSub = repo.watchMechanicLocation(widget.jobId).listen((location) {
-      if (mounted) {
-        setState(() => _mechanicLocation = location);
-        final map = _map;
-        if (map != null) unawaited(_renderLiveLocation(map));
-      }
-    });
+    _sub = repo.watchJob(widget.jobId).listen(
+      (job) {
+        if (mounted) setState(() => _job = job);
+      },
+      onError: (_, _) {},
+    );
+    _locationSub = repo.watchMechanicLocation(widget.jobId).listen(
+      (location) {
+        if (mounted) {
+          setState(() => _mechanicLocation = location);
+          final map = _map;
+          if (map != null) unawaited(_renderLiveLocation(map));
+        }
+      },
+      onError: (_, _) {},
+    );
   }
 
   @override

@@ -139,7 +139,7 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
         ok: (offers) => setState(() => _offers = offers),
         err: (_) {},
       );
-    });
+    }, onError: (_, _) {});
     final result = await repo.fetchNearbyRequests();
     if (mounted) {
       result.when(

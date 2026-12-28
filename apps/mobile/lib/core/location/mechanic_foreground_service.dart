@@ -139,6 +139,8 @@ class MechanicForegroundService {
             ),
           );
           _maybeBroadcastLocation(pos);
+        }, onError: (_) {
+          onState(const MechanicPresenceState(gpsDisabled: true));
         });
 
     // Immediate initial location push + 18s server heartbeat.
