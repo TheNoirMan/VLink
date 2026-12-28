@@ -486,39 +486,23 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
       backgroundColor: StitchColors.surface,
       body: switch (_tabIndex) {
         0 => _buildHomeTab(session, isOffline),
-        1 => SafeArea(
-            child: Column(
-              children: [
-                Expanded(child: const HistoryScreen()),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    StitchSpacing.pageMargin,
-                    StitchSpacing.sm,
-                    StitchSpacing.pageMargin,
-                    StitchSpacing.lg,
-                  ),
-                  child: _buildBottomNav(l10n),
-                ),
-              ],
-            ),
-          ),
-        _ => SafeArea(
-            child: Column(
-              children: [
-                Expanded(child: _buildProfileTab(l10n, session)),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    StitchSpacing.pageMargin,
-                    StitchSpacing.sm,
-                    StitchSpacing.pageMargin,
-                    StitchSpacing.lg,
-                  ),
-                  child: _buildBottomNav(l10n),
-                ),
-              ],
-            ),
-          ),
+        1 => const SafeArea(bottom: false, child: HistoryScreen()),
+        _ => SafeArea(bottom: false, child: _buildProfileTab(l10n, session)),
       },
+      bottomNavigationBar: _tabIndex == 0
+          ? null
+          : SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  StitchSpacing.pageMargin,
+                  StitchSpacing.sm,
+                  StitchSpacing.pageMargin,
+                  StitchSpacing.md,
+                ),
+                child: _buildBottomNav(l10n),
+              ),
+            ),
     );
   }
 

@@ -230,45 +230,42 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
 
     return Scaffold(
       backgroundColor: StitchColors.surface,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(child: body),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                StitchSpacing.pageMargin,
-                StitchSpacing.sm,
-                StitchSpacing.pageMargin,
-                StitchSpacing.lg,
+      body: SafeArea(bottom: false, child: body),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            StitchSpacing.pageMargin,
+            StitchSpacing.sm,
+            StitchSpacing.pageMargin,
+            StitchSpacing.md,
+          ),
+          child: StitchFloatingNavBar(
+            currentIndex: _tabIndex,
+            onTap: (i) => setState(() => _tabIndex = i),
+            items: const [
+              StitchNavItem(
+                label: 'Jobs',
+                icon: Icons.work_outline,
+                selectedIcon: Icons.work,
               ),
-              child: StitchFloatingNavBar(
-                currentIndex: _tabIndex,
-                onTap: (i) => setState(() => _tabIndex = i),
-                items: const [
-                  StitchNavItem(
-                    label: 'Jobs',
-                    icon: Icons.work_outline,
-                    selectedIcon: Icons.work,
-                  ),
-                  StitchNavItem(
-                    label: 'History',
-                    icon: Icons.history_outlined,
-                    selectedIcon: Icons.history,
-                  ),
-                  StitchNavItem(
-                    label: 'Earnings',
-                    icon: Icons.payments_outlined,
-                    selectedIcon: Icons.payments,
-                  ),
-                  StitchNavItem(
-                    label: 'Profile',
-                    icon: Icons.person_outline,
-                    selectedIcon: Icons.person,
-                  ),
-                ],
+              StitchNavItem(
+                label: 'History',
+                icon: Icons.history_outlined,
+                selectedIcon: Icons.history,
               ),
-            ),
-          ],
+              StitchNavItem(
+                label: 'Earnings',
+                icon: Icons.payments_outlined,
+                selectedIcon: Icons.payments,
+              ),
+              StitchNavItem(
+                label: 'Profile',
+                icon: Icons.person_outline,
+                selectedIcon: Icons.person,
+              ),
+            ],
+          ),
         ),
       ),
     );

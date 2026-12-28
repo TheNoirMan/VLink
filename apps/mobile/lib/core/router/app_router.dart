@@ -69,6 +69,135 @@ class _RouterNotifier extends ChangeNotifier {
   final Ref ref;
 }
 
+bool _isPublicAuthOrLegalRoute(String loc) {
+  return loc == '/settings/terms' ||
+      loc == '/settings/privacy' ||
+      loc.startsWith('/auth/');
+}
+
+bool _isSharedRoute(String loc) {
+  return loc == '/notifications' ||
+      loc == '/settings' ||
+      loc.startsWith('/settings/') ||
+      loc == '/support' ||
+      loc == '/support/faq' ||
+      loc == '/feedback' ||
+      loc == '/history' ||
+      loc.startsWith('/job/');
+}
+
+bool _isCustomerOnlyRoute(String loc) {
+  return loc == AppRoutes.customer ||
+      loc.startsWith('/customer/') ||
+      loc.startsWith('/payment/') ||
+      loc.startsWith('/review/');
+}
+
+bool _isMechanicApprovedRoute(String loc) {
+  return loc == AppRoutes.mechanic ||
+      loc == '/mechanic/rates' ||
+      loc == '/mechanic/earnings' ||
+      loc == '/mechanic/profile' ||
+      loc == '/mechanic/profile/shop' ||
+      loc == '/mechanic/profile/documents' ||
+      loc.startsWith('/mechanic/job/');
+}
+
+/// Pure redirect function used by [mobileRouterProvider] and router tests.
+String? computeMobileRedirect({
+  required VLinkSessionState session,
+  required String location,
+  bool isDebug = kDebugMode,
+}) {
+  if (isDebug && location == '/__ui_gallery') return null;
+
+  // Terms, Privacy, Sign-up, Forgot-password, Verify-email open in EVERY auth state.
+  if (_isPublicAuthOrLegalRoute(location)) return null;
+
+  // Sign-in is also reachable from blocked/admin/incomplete/error states.
+  if (location == AppRoutes.signIn &&
+      (session.phase == AuthPhase.unauthenticated ||
+          session.phase == AuthPhase.welcome ||
+          session.phase == AuthPhase.blocked ||
+          session.phase == AuthPhase.incompleteProfile ||
+          session.phase == AuthPhase.adminOnMobile ||
+          session.phase == AuthPhase.error)) {
+    return null;
+  }
+
+  if (session.phase == AuthPhase.customer) {
+    final active = session.activeJob;
+    if (active != null && active.status == JobStatus.requested) {
+      final searchingLoc = '/customer/searching/${active.id}';
+      if (location != searchingLoc && !_isSharedRoute(location)) {
+        return searchingLoc;
+      }
+    } else if (active != null && active.status != JobStatus.completed) {
+      final trackingLoc = '/customer/tracking/${active.id}';
+      final allowedDuringActive =
+          location == trackingLoc ||
+          location == '/customer/inspection-quote/${active.id}' ||
+          location == '/customer/cancel-fee/${active.id}' ||
+          _isSharedRoute(location);
+      if (!allowedDuringActive) {
+        return trackingLoc;
+      }
+    }
+
+    if (_isCustomerOnlyRoute(location) || _isSharedRoute(location)) {
+      return null;
+    }
+    return AppRoutes.customer;
+  }
+
+  if (session.phase == AuthPhase.mechanicApproved) {
+    final active = session.activeJob;
+    if (active != null && active.status != JobStatus.completed) {
+      final jobLoc = '/mechanic/job/${active.id}';
+      if (location != jobLoc && !_isSharedRoute(location)) {
+        return jobLoc;
+      }
+    }
+
+    if (_isMechanicApprovedRoute(location) || _isSharedRoute(location)) {
+      return null;
+    }
+    return AppRoutes.mechanic;
+  }
+
+  if (session.phase == AuthPhase.mechanicPending) {
+    final target = session.mechanic?.shopName == null
+        ? AppRoutes.mechanicApplication
+        : AppRoutes.mechanicPending;
+    if (location == target ||
+        location == '/settings' ||
+        location.startsWith('/settings/') ||
+        location == '/support' ||
+        location == '/support/faq' ||
+        location == '/feedback' ||
+        location == '/notifications') {
+      return null;
+    }
+    return target;
+  }
+
+  final target = switch (session.phase) {
+    AuthPhase.initializing => AppRoutes.splash,
+    AuthPhase.welcome => AppRoutes.welcome,
+    AuthPhase.unauthenticated => AppRoutes.signIn,
+    AuthPhase.blocked => AppRoutes.blocked,
+    AuthPhase.incompleteProfile => AppRoutes.completeProfile,
+    AuthPhase.adminOnMobile => AppRoutes.adminNotice,
+    AuthPhase.customer => AppRoutes.customer,
+    AuthPhase.mechanicPending => AppRoutes.mechanicPending,
+    AuthPhase.mechanicApproved => AppRoutes.mechanic,
+    AuthPhase.error => AppRoutes.error,
+  };
+
+  if (location == target) return null;
+  return target;
+}
+
 final mobileRouterProvider = Provider<GoRouter>((ref) {
   final notifier = _RouterNotifier(ref);
   ref.onDispose(notifier.dispose);
@@ -78,54 +207,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
     refreshListenable: notifier,
     redirect: (context, state) {
       final session = ref.read(sessionControllerProvider);
-      final loc = state.matchedLocation;
-
-      if (kDebugMode && loc == '/__ui_gallery') return null;
-
-      if (session.phase == AuthPhase.customer) {
-        final active = session.activeJob;
-        if (active != null &&
-            active.status == JobStatus.requested &&
-            !loc.startsWith('/customer/searching/')) {
-          return '/customer/searching/${active.id}';
-        }
-        if (active != null &&
-            active.status != JobStatus.requested &&
-            active.status != JobStatus.completed &&
-            !loc.startsWith('/customer/tracking/')) {
-          return '/customer/tracking/${active.id}';
-        }
-        if (loc.startsWith('/customer')) return null;
-        return AppRoutes.customer;
-      }
-
-      if (loc.startsWith('/auth/')) return null;
-
-      if (session.phase == AuthPhase.mechanicApproved &&
-          session.activeJob != null &&
-          session.activeJob!.status != JobStatus.completed &&
-          !loc.startsWith('/mechanic/job/')) {
-        return '/mechanic/job/${session.activeJob!.id}';
-      }
-
-      final target = switch (session.phase) {
-        AuthPhase.initializing => AppRoutes.splash,
-        AuthPhase.welcome => AppRoutes.welcome,
-        AuthPhase.unauthenticated => AppRoutes.signIn,
-        AuthPhase.blocked => AppRoutes.blocked,
-        AuthPhase.incompleteProfile => AppRoutes.completeProfile,
-        AuthPhase.adminOnMobile => AppRoutes.adminNotice,
-        AuthPhase.customer => AppRoutes.customer,
-        AuthPhase.mechanicPending =>
-          session.mechanic?.shopName == null
-              ? AppRoutes.mechanicApplication
-              : AppRoutes.mechanicPending,
-        AuthPhase.mechanicApproved => AppRoutes.mechanic,
-        AuthPhase.error => AppRoutes.error,
-      };
-
-      if (loc == target) return null;
-      return target;
+      return computeMobileRedirect(
+        session: session,
+        location: state.matchedLocation,
+      );
     },
     routes: [
       if (kDebugMode)

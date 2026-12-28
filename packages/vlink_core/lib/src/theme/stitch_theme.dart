@@ -311,6 +311,12 @@ class VLinkStitchTheme {
           textStyle: textTheme.labelLarge,
         ),
       ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: StitchColors.onSurface,
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
       dividerTheme: const DividerThemeData(
         color: StitchColors.outlineVariant,
         thickness: StitchSizes.borderWidth,
