@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/core/router/app_router.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
 
 final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
   LocaleNotifier.new,
@@ -110,15 +111,13 @@ class _VLinkMobileAppState extends ConsumerState<VLinkMobileApp>
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
-    final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(mobileRouterProvider);
 
     return MaterialApp.router(
       title: 'VLink',
       debugShowCheckedModeBanner: false,
-      theme: VLinkTheme.light(),
-      darkTheme: VLinkTheme.dark(),
-      themeMode: themeMode,
+      theme: VLinkStitchTheme.light(),
+      themeMode: ThemeMode.light,
       locale: locale,
       supportedLocales: VLinkLocalizations.supportedLocales,
       localizationsDelegates: VLinkLocalizations.localizationsDelegates,

@@ -4,17 +4,20 @@ import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/features/auth/presentation/sign_in_screen.dart';
+import 'package:vlink_mobile/features/auth/presentation/auth_reference_screens.dart';
 import 'package:vlink_mobile/features/auth/presentation/status_screens.dart';
 import 'package:vlink_mobile/features/auth/presentation/welcome_screen.dart';
 import 'package:vlink_mobile/features/customer_home/presentation/customer_shell.dart';
 import 'package:vlink_mobile/features/customer_request/presentation/request_flow_screen.dart';
 import 'package:vlink_mobile/features/customer_request/presentation/searching_screen.dart';
+import 'package:vlink_mobile/features/customer_payment/presentation/pay_fee_screen.dart';
 import 'package:vlink_mobile/features/customer_payment/presentation/payment_screen.dart';
 import 'package:vlink_mobile/features/mechanic_home/presentation/mechanic_shell.dart';
 import 'package:vlink_mobile/features/profile/presentation/complete_profile_screen.dart';
 import 'package:vlink_mobile/features/vehicles/presentation/vehicles_screen.dart';
 import 'package:vlink_mobile/features/mechanic_rates/presentation/rate_card_screen.dart';
 import 'package:vlink_mobile/features/customer_tracking/presentation/tracking_screen.dart';
+import 'package:vlink_mobile/features/customer_tracking/presentation/customer_state_screens.dart';
 import 'package:vlink_mobile/features/mechanic_job/presentation/job_service_screen.dart';
 import 'package:vlink_mobile/features/chat/presentation/chat_screen.dart';
 import 'package:vlink_mobile/features/notifications/presentation/notifications_screen.dart';
@@ -26,9 +29,11 @@ import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_me
 import 'package:vlink_mobile/features/ui_gallery/presentation/ui_gallery_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_info_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/legal_documents_screen.dart';
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_detail_screen.dart';
 import 'package:vlink_mobile/features/history/presentation/job_detail_screen.dart';
 import 'package:vlink_mobile/features/support/presentation/support_screen.dart';
+import 'package:vlink_mobile/features/support/presentation/support_tickets_screen.dart';
 import 'package:vlink_mobile/features/support/presentation/report_problem_screen.dart';
 
 class AppRoutes {
@@ -90,6 +95,8 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         return AppRoutes.customer;
       }
 
+      if (loc.startsWith('/auth/')) return null;
+
       if (session.phase == AuthPhase.mechanicApproved &&
           session.activeJob != null &&
           session.activeJob!.status != JobStatus.completed &&
@@ -128,6 +135,9 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WelcomeScreen(),
       ),
       GoRoute(path: AppRoutes.signIn, builder: (_, _) => const SignInScreen()),
+      GoRoute(path: '/auth/sign-up', builder: (_, state) => SignUpReferenceScreen(accountType: state.extra is String ? state.extra! as String : 'customer')),
+      GoRoute(path: '/auth/forgot-password', builder: (_, _) => const ForgotPasswordReferenceScreen()),
+      GoRoute(path: '/auth/verify-email', builder: (_, state) => VerifyEmailReferenceScreen(email: state.extra as String?)),
       GoRoute(
         path: AppRoutes.completeProfile,
         builder: (_, _) => const CompleteProfileScreen(),
@@ -169,6 +179,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => PaymentScreen(job: state.extra! as JobDetail),
       ),
       GoRoute(
+        path: '/customer/pay-fee',
+        builder: (_, state) => PayFeeScreen(fee: state.extra! as OpenFeeDue),
+      ),
+      GoRoute(
         path: '/customer/searching/:jobId',
         builder: (_, state) =>
             SearchingScreen(jobId: state.pathParameters['jobId']!),
@@ -178,6 +192,8 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             TrackingScreen(jobId: state.pathParameters['jobId']!),
       ),
+      GoRoute(path: '/customer/inspection-quote/:jobId', builder: (_, state) => CustomerInspectionQuoteScreen(jobId: state.pathParameters['jobId']!)),
+      GoRoute(path: '/customer/cancel-fee/:jobId', builder: (_, state) => CancelFeeScreen(jobId: state.pathParameters['jobId']!)),
       GoRoute(
         path: AppRoutes.mechanicApplication,
         builder: (_, _) => const BecomeMechanicScreen(),
@@ -208,7 +224,8 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: '/notifications',
         builder: (_, _) => const NotificationsScreen(),
       ),
-      GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
+      GoRoute(path: '/support', builder: (_, _) => const SupportTicketsScreen()),
+      GoRoute(path: '/support/faq', builder: (_, _) => const SupportScreen()),
       GoRoute(path: '/feedback', builder: (_, _) => const FeedbackScreen()),
       GoRoute(path: '/job/:jobId/report', builder: (_, state) => ReportProblemScreen(jobId: state.pathParameters['jobId']!)),
       GoRoute(
@@ -229,20 +246,9 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
         path: '/settings/privacy',
-        builder: (_, _) => const SettingsInfoScreen(
-          title: 'Privacy and your data',
-          sections: [
-            SettingsInfoSection(
-              'Your choices',
-              'Manage marketing preferences, request a copy or correction of your data, and contact support about account privacy.',
-            ),
-            SettingsInfoSection(
-              'Account deletion',
-              'Account deletion is permanent and may be subject to active-job, payment, and legal record requirements. Contact support before requesting deletion.',
-            ),
-          ],
-        ),
+        builder: (_, _) => const LegalDocumentsScreen(document: LegalDocument.privacy),
       ),
+      GoRoute(path: '/settings/terms', builder: (_, _) => const LegalDocumentsScreen(document: LegalDocument.terms)),
       GoRoute(
         path: '/settings/policies',
         builder: (_, _) => const SettingsInfoScreen(

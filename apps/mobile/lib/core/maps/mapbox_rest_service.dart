@@ -11,6 +11,20 @@ class GeocodeSuggestion {
   final GeoPoint point;
 }
 
+class CategoryPlace {
+  const CategoryPlace({
+    required this.id,
+    required this.name,
+    required this.point,
+    required this.category,
+  });
+
+  final String id;
+  final String name;
+  final GeoPoint point;
+  final String category;
+}
+
 class DirectionsStep {
   const DirectionsStep({
     required this.instruction,
@@ -48,6 +62,8 @@ class MapboxRestService {
   final http.Client _http;
   final Map<String, List<GeocodeSuggestion>> _forwardCache = {};
   final Map<String, String> _reverseCache = {};
+  final Map<String, String> _areaTownCache = {};
+  final Map<String, List<CategoryPlace>> _categoryCache = {};
 
   /// Reverse-geocodes [point] using Mapbox Geocoding v6.
   Future<String> reverseGeocode(GeoPoint point) async {
@@ -84,6 +100,131 @@ class MapboxRestService {
       return address;
     } catch (_) {
       return fallback;
+    }
+  }
+
+  /// Reverse-geocodes [point] to a short `"Area, Town"` label for the header.
+  Future<String> reverseGeocodeAreaTown(GeoPoint point) async {
+    const fallback = 'Current location';
+    if (!EnvConfig.hasMapboxToken) return fallback;
+
+    final cacheKey =
+        '${point.lat.toStringAsFixed(4)},${point.lng.toStringAsFixed(4)}';
+    final cached = _areaTownCache[cacheKey];
+    if (cached != null) return cached;
+
+    try {
+      final uri = Uri.https('api.mapbox.com', '/search/geocode/v6/reverse', {
+        'longitude': point.lng.toString(),
+        'latitude': point.lat.toString(),
+        'limit': '1',
+        'access_token': EnvConfig.mapboxPublicToken,
+      });
+      final res = await _http.get(uri).timeout(const Duration(seconds: 6));
+      if (res.statusCode != 200) return fallback;
+      final body = jsonDecode(res.body) as Map<String, dynamic>;
+      final features = body['features'] as List<dynamic>? ?? const [];
+      if (features.isEmpty) return fallback;
+      final props =
+          (features.first as Map<String, dynamic>)['properties']
+              as Map<String, dynamic>?;
+      final ctx = props?['context'] as Map<String, dynamic>?;
+      final locality =
+          ((ctx?['locality'] as Map<String, dynamic>?)?['name'] as String?) ??
+          ((ctx?['neighborhood'] as Map<String, dynamic>?)?['name'] as String?);
+      final town =
+          ((ctx?['place'] as Map<String, dynamic>?)?['name'] as String?) ??
+          ((ctx?['district'] as Map<String, dynamic>?)?['name'] as String?);
+
+      String? shortLabel;
+      if (locality != null &&
+          locality.trim().isNotEmpty &&
+          town != null &&
+          town.trim().isNotEmpty &&
+          locality.trim().toLowerCase() != town.trim().toLowerCase()) {
+        shortLabel = '${locality.trim()}, ${town.trim()}';
+      } else if (town != null && town.trim().isNotEmpty) {
+        shortLabel = town.trim();
+      } else if (locality != null && locality.trim().isNotEmpty) {
+        shortLabel = locality.trim();
+      } else {
+        final full =
+            (props?['place_formatted'] as String?) ??
+            (props?['full_address'] as String?);
+        if (full != null && full.trim().isNotEmpty) {
+          final parts = full
+              .split(',')
+              .map((p) => p.trim())
+              .where((p) => p.isNotEmpty && !RegExp(r'^\d{5,}$').hasMatch(p))
+              .toList();
+          if (parts.length >= 2) {
+            shortLabel = '${parts[0]}, ${parts[1]}';
+          } else if (parts.isNotEmpty) {
+            shortLabel = parts.first;
+          }
+        }
+      }
+
+      if (shortLabel == null || shortLabel.isEmpty) return fallback;
+      _areaTownCache[cacheKey] = shortLabel;
+      return shortLabel;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  /// Searches nearby POIs by Mapbox Search Box category (e.g. `gas_station`,
+  /// `ev_charging_station`).
+  Future<List<CategoryPlace>> searchCategory(
+    String categoryId,
+    GeoPoint proximity, {
+    int limit = 8,
+  }) async {
+    if (!EnvConfig.hasMapboxToken) return const [];
+    final cacheKey =
+        '$categoryId:${proximity.lat.toStringAsFixed(3)},${proximity.lng.toStringAsFixed(3)}';
+    final cached = _categoryCache[cacheKey];
+    if (cached != null) return cached;
+
+    try {
+      final uri = Uri.https(
+        'api.mapbox.com',
+        '/search/searchbox/v1/category/$categoryId',
+        {
+          'proximity': '${proximity.lng},${proximity.lat}',
+          'limit': limit.toString(),
+          'access_token': EnvConfig.mapboxPublicToken,
+        },
+      );
+      final res = await _http.get(uri).timeout(const Duration(seconds: 6));
+      if (res.statusCode != 200) return const [];
+      final body = jsonDecode(res.body) as Map<String, dynamic>;
+      final features = body['features'] as List<dynamic>? ?? const [];
+      final places = <CategoryPlace>[];
+      for (final f in features) {
+        final feature = f as Map<String, dynamic>;
+        final props = feature['properties'] as Map<String, dynamic>?;
+        final geom = feature['geometry'] as Map<String, dynamic>?;
+        final coords = geom?['coordinates'] as List<dynamic>?;
+        final name = props?['name'] as String?;
+        if (name == null || coords == null || coords.length < 2) continue;
+        final id = (props?['mapbox_id'] as String?) ?? name;
+        places.add(
+          CategoryPlace(
+            id: id,
+            name: name,
+            point: GeoPoint(
+              (coords[1] as num).toDouble(),
+              (coords[0] as num).toDouble(),
+            ),
+            category: categoryId,
+          ),
+        );
+      }
+      _categoryCache[cacheKey] = places;
+      return places;
+    } catch (_) {
+      return const [];
     }
   }
 

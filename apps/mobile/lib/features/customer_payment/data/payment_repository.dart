@@ -10,8 +10,22 @@ class PaymentRepository {
       'create-payment-order',
       body: {'job_id': jobId},
     );
-    if (response.status < 200 || response.status >= 300)
+    if (response.status < 200 || response.status >= 300) {
       throw StateError('payment_order_failed');
+    }
+    return PaymentOrder.fromJson(
+      Map<String, dynamic>.from(response.data as Map),
+    );
+  }
+
+  Future<PaymentOrder> createFeeOrder({required String feeDueId}) async {
+    final response = await client.functions.invoke(
+      'create-payment-order',
+      body: {'fee_due_id': feeDueId},
+    );
+    if (response.status < 200 || response.status >= 300) {
+      throw StateError('payment_order_failed');
+    }
     return PaymentOrder.fromJson(
       Map<String, dynamic>.from(response.data as Map),
     );
@@ -30,8 +44,9 @@ class PaymentRepository {
         'razorpay_signature': signature,
       },
     );
-    if (response.status < 200 || response.status >= 300)
+    if (response.status < 200 || response.status >= 300) {
       throw StateError('payment_verification_failed');
+    }
   }
 
   Future<void> declareCash({

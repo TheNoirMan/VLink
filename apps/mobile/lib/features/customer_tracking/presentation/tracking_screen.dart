@@ -3,15 +3,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart' hide Size;
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/maps/mapbox_rest_service.dart';
 import 'package:vlink_mobile/core/router/app_router.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
+/// Customer Tracking screen matching `MechanicAccepted.html` and `LiveTracking.html`.
 class TrackingScreen extends ConsumerStatefulWidget {
   const TrackingScreen({required this.jobId, super.key});
+
   final String jobId;
+
   @override
   ConsumerState<TrackingScreen> createState() => _TrackingScreenState();
 }
@@ -26,14 +31,18 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   PolylineAnnotationManager? _routeManager;
   PolylineAnnotation? _routeLine;
   MapboxMap? _map;
-  bool _usedStockMapStyle = false;
   DirectionsRoute? _directions;
   DateTime? _lastDirectionsAt;
   bool _busy = false;
+  Timer? _countdownTimer;
+
   @override
   void initState() {
     super.initState();
     Future.microtask(_load);
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
   }
 
   Future<void> _load() async {
@@ -54,13 +63,14 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       if (mounted) {
         setState(() => _mechanicLocation = location);
         final map = _map;
-        if (map != null) _renderLiveLocation(map);
+        if (map != null) unawaited(_renderLiveLocation(map));
       }
     });
   }
 
   @override
   void dispose() {
+    _countdownTimer?.cancel();
     _sub?.cancel();
     _locationSub?.cancel();
     super.dispose();
@@ -94,33 +104,50 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     );
   }
 
-  void _openChat(BuildContext context) {
-    Navigator.of(context).pushNamed('/job/${widget.jobId}/chat');
-  }
-
-  void _fallbackMapStyle(MapLoadingErrorEventData _) {
-    final map = _map;
-    if (map == null || _usedStockMapStyle) return;
-    _usedStockMapStyle = true;
-    unawaited(map.loadStyleURI('mapbox://styles/mapbox/navigation-day-v1'));
+  Future<void> _confirmRejectQuote(double rejectFee) async {
+    final feeNote = rejectFee > 0
+        ? 'Because the mechanic has arrived, rejecting this quote charges a travel convenience fee of ${VLinkFormatters.inr(rejectFee)}.'
+        : 'Rejecting this quote will cancel the request.';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reject quote?'),
+        content: Text(feeNote),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Keep quote'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(
+              rejectFee > 0
+                  ? 'Reject (${VLinkFormatters.inr(rejectFee)} fee)'
+                  : 'Reject quote',
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await _transition('reject');
   }
 
   Future<void> _renderLiveLocation(MapboxMap map) async {
-    final colors = context.vlinkColors;
-    _locationMarkerManager ??= await map.annotations
-        .createCircleAnnotationManager();
+    _locationMarkerManager ??=
+        await map.annotations.createCircleAnnotationManager();
     _routeManager ??= await map.annotations.createPolylineAnnotationManager();
     final location = _mechanicLocation;
     final pickup = _job?.pickup;
     if (location == null) return;
+
     final point = Point(
       coordinates: Position(location.point.lng, location.point.lat),
     );
     final markerOptions = CircleAnnotationOptions(
       geometry: point,
-      circleColor: colors.brandDeep.toARGB32(),
+      circleColor: StitchColors.onSurface.toARGB32(),
       circleRadius: 9,
-      circleStrokeColor: Colors.white.toARGB32(),
+      circleStrokeColor: StitchColors.card.toARGB32(),
       circleStrokeWidth: 3,
     );
     if (_locationMarker == null) {
@@ -129,6 +156,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       _locationMarker!.geometry = point;
       await _locationMarkerManager!.update(_locationMarker!);
     }
+
     if (pickup == null) return;
     final now = DateTime.now();
     if (_directions == null ||
@@ -145,14 +173,14 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
         : [pickup, location.point];
     final route = LineString(
       coordinates: routePoints
-          .map((point) => Position(point.lng, point.lat))
+          .map((p) => Position(p.lng, p.lat))
           .toList(growable: false),
     );
     final routeOptions = PolylineAnnotationOptions(
       geometry: route,
-      lineColor: colors.brandDeep.toARGB32(),
+      lineColor: StitchColors.onSurface.toARGB32(),
       lineWidth: 4,
-      lineOpacity: 0.8,
+      lineOpacity: 0.85,
     );
     if (_routeLine == null) {
       _routeLine = await _routeManager!.create(routeOptions);
@@ -165,225 +193,376 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   @override
   Widget build(BuildContext context) {
     final job = _job;
+    if (job == null) {
+      return const StitchScaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    final settings =
+        ref.watch(appSettingsProvider).value ?? const AppSettings();
+    final rejectFee = settings.waiveFeeOnQuoteReject
+        ? 0.0
+        : settings.estimateCancelFee(distanceKm: job.routeDistanceKm ?? 0);
+
+    if (job.status == JobStatus.accepted) {
+      return _buildAcceptedView(job, settings);
+    }
+
+    final etaMinutes = _directions == null
+        ? null
+        : (_directions!.durationSeconds / 60).ceil();
+    final distanceKm = _directions == null
+        ? job.routeDistanceKm
+        : (_directions!.distanceMeters / 1000);
+    final etaTitle = switch (job.status) {
+      JobStatus.arrived => 'Mechanic arrived',
+      JobStatus.inspecting => 'Inspecting vehicle',
+      JobStatus.quoted => 'Inspection quote ready',
+      JobStatus.inService => 'Repair in progress',
+      JobStatus.completed => 'Service completed',
+      _ => etaMinutes != null
+          ? '$etaMinutes min away'
+          : 'Mechanic on the way',
+    };
+    final etaSubtitle = distanceKm != null
+        ? '${distanceKm.toStringAsFixed(1)} km · ${job.pickupAddress ?? 'Pickup pin'}'
+        : (job.pickupAddress ?? 'Pickup pin');
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Live service')),
-      body: job == null
-          ? const Center(child: CircularProgressIndicator())
-          : Column(
-              children: [
-                Expanded(
-                  child: Stack(
-                    children: [
-                      if (EnvConfig.hasMapboxToken && job.pickup != null)
-                        MapWidget(
-                          styleUri: EnvConfig.mapboxStyleUrl,
-                          viewport: CameraViewportState(
-                            center: Point(
-                              coordinates: Position(
-                                job.pickup!.lng,
-                                job.pickup!.lat,
-                              ),
-                            ),
-                            zoom: 14,
-                          ),
-                          onMapCreated: (map) {
-                            _map = map;
-                            unawaited(_renderLiveLocation(map));
-                          },
-                          onMapLoadErrorListener: _fallbackMapStyle,
-                        )
-                      else
-                        Container(
-                          color: context.vlinkColors.brandTint,
-                          alignment: Alignment.center,
-                          child: const Icon(Icons.map_outlined, size: 88),
-                        ),
-                      Positioned(
-                        top: 16,
-                        left: 16,
-                        right: 16,
-                        child: VLinkStatusBanner(
-                          label: 'Live service map',
-                          message: job.status == JobStatus.enRoute
-                              ? (_mechanicLocation == null ||
-                                        _mechanicLocation!.isStale
-                                    ? 'Reconnecting to mechanic location…'
-                                    : _directions == null
-                                    ? 'Your mechanic is travelling to your location.'
-                                    : 'Your mechanic is travelling to your location. '
-                                          '${(_directions!.durationSeconds / 60).ceil()} min ETA'
-                                          ' · ${(_directions!.distanceMeters / 1000).toStringAsFixed(1)} km')
-                              : 'Tracking will update as the service progresses.',
-                          icon: Icons.navigation_outlined,
-                        ),
+      backgroundColor: StitchColors.surfaceSubtle,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: EnvConfig.hasMapboxToken && job.pickup != null
+                ? MapWidget(
+                    styleUri: MapboxStyles.MAPBOX_STREETS,
+                    viewport: CameraViewportState(
+                      center: Point(
+                        coordinates: Position(job.pickup!.lng, job.pickup!.lat),
                       ),
-                    ],
+                      zoom: 14.5,
+                    ),
+                    onMapCreated: (map) async {
+                      _map = map;
+                      await Future.wait([
+                        map.scaleBar.updateSettings(
+                          ScaleBarSettings(enabled: false),
+                        ),
+                        map.compass.updateSettings(
+                          CompassSettings(enabled: false),
+                        ),
+                      ]);
+                      unawaited(_renderLiveLocation(map));
+                    },
+                  )
+                : Container(
+                    color: StitchColors.surfaceSubtle,
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      Icons.map_outlined,
+                      size: 72,
+                      color: StitchColors.onSurfaceMuted,
+                    ),
+                  ),
+          ),
+          SafeArea(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    StitchSpacing.pageMargin,
+                    StitchSpacing.lg,
+                    StitchSpacing.pageMargin,
+                    0,
+                  ),
+                  child: StitchCard(
+                    borderColor: StitchColors.outline,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: StitchSpacing.lg,
+                      vertical: StitchSpacing.md,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                etaTitle,
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                              const SizedBox(height: StitchSpacing.xs),
+                              Text(
+                                etaSubtitle,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: StitchSpacing.sm),
+                        StitchStatusBadge(
+                          label: 'Live',
+                          backgroundColor: StitchColors.successContainer,
+                          foregroundColor: StitchColors.onSuccessContainer,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                Material(
-                  elevation: 10,
-                  color: Theme.of(context).colorScheme.surface,
-                  child: SafeArea(
-                    top: false,
-                    minimum: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    StitchSpacing.pageMargin,
+                    0,
+                    StitchSpacing.pageMargin,
+                    StitchSpacing.lg,
+                  ),
+                  child: StitchCard(
+                    borderColor: StitchColors.outline,
+                    padding: const EdgeInsets.all(StitchSpacing.lg),
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Row(
                           children: [
-                            _JobStep(label: 'Request', active: true),
-                            _JobStepLine(),
-                            _JobStep(
-                              label: 'On the way',
-                              active:
-                                  job.status == JobStatus.enRoute ||
-                                  job.status == JobStatus.arrived,
-                            ),
-                            _JobStepLine(),
-                            _JobStep(
-                              label: 'Service',
-                              active:
-                                  job.status == JobStatus.inService ||
-                                  job.status == JobStatus.completed,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                'Service status',
-                                style: Theme.of(context).textTheme.titleMedium,
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: const BoxDecoration(
+                                color: StitchColors.primaryContainer,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.engineering_outlined,
+                                color: StitchColors.onPrimaryContainer,
                               ),
                             ),
-                            VStatusChip(
-                              job.status == JobStatus.enRoute
-                                  ? VStatus.inProgress
-                                  : job.status == JobStatus.completed
-                                  ? VStatus.completed
-                                  : VStatus.info,
-                              label: job.status.wireValue,
+                            const SizedBox(width: StitchSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Assigned mechanic',
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  Text(
+                                    job.status.wireValue,
+                                    style:
+                                        Theme.of(context).textTheme.labelSmall,
+                                  ),
+                                ],
+                              ),
                             ),
-                            IconButton(
-                              tooltip: 'Open chat',
-                              onPressed: () => _openChat(context),
-                              icon: const Icon(Icons.chat_bubble_outline),
-                            ),
+                            if (job.agreedPrice != null)
+                              Text(
+                                VLinkFormatters.inr(job.agreedPrice!),
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
                           ],
                         ),
-                        const SizedBox(height: 12),
-                        if (job.status == JobStatus.accepted)
-                          VButton(
-                            label: 'Confirm mechanic',
-                            icon: Icons.check_circle_outline,
-                            loading: _busy,
-                            onPressed: () => _transition('confirm'),
-                          ),
-                        if (job.status == JobStatus.accepted &&
-                            job.mechanicId != null)
-                          VButton(
-                            label: 'Start travel',
-                            kind: VButtonKind.outline,
-                            onPressed: _busy
-                                ? null
-                                : () => _transition('travel'),
-                          ),
-                        if (job.status == JobStatus.enRoute)
-                          VButton(
-                            label: "I've arrived",
-                            icon: Icons.location_on_outlined,
-                            kind: VButtonKind.outline,
-                            onPressed: _busy
-                                ? null
-                                : () => _transition('arrive'),
-                          ),
+                        const SizedBox(height: StitchSpacing.md),
+                        StitchButton(
+                          label: 'Message mechanic',
+                          icon: Icons.chat_bubble_outline,
+                          variant: StitchButtonVariant.secondary,
+                          onPressed: () =>
+                              context.push('/job/${widget.jobId}/chat'),
+                        ),
                         if (job.status == JobStatus.quoted) ...[
-                          VButton(
-                            label: 'Approve quote',
-                            icon: Icons.check_circle_outline,
-                            loading: _busy,
-                            onPressed: () => _transition('approve'),
-                          ),
-                          VButton(
-                            label: 'Reject quote',
-                            kind: VButtonKind.danger,
-                            onPressed: _busy
-                                ? null
-                                : () => _transition('reject'),
-                          ),
-                        ],
-                        if (job.status == JobStatus.arrived)
-                          VCard(
-                            child: Row(
-                              children: [
-                                const Icon(Icons.location_on_outlined),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    'Your mechanic has arrived and can begin inspection.',
-                                  ),
-                                ),
-                              ],
+                          const SizedBox(height: StitchSpacing.sm),
+                          StitchButton(
+                            label: 'View full inspection quote',
+                            icon: Icons.receipt_long_outlined,
+                            variant: StitchButtonVariant.secondary,
+                            onPressed: () => context.push(
+                              '/customer/inspection-quote/${widget.jobId}',
                             ),
                           ),
-                        if (job.status == JobStatus.inService)
-                          VCard(
-                            child: Row(
-                              children: [
-                                const Icon(Icons.handyman_outlined),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    'Service is in progress. Chat with your mechanic if you need help.',
-                                  ),
+                          const SizedBox(height: StitchSpacing.sm),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: StitchButton(
+                                  label: rejectFee > 0
+                                      ? 'Reject (${VLinkFormatters.inr(rejectFee)})'
+                                      : 'Reject',
+                                  variant: StitchButtonVariant.dangerOutline,
+                                  onPressed: _busy
+                                      ? null
+                                      : () => _confirmRejectQuote(rejectFee),
                                 ),
-                              ],
+                              ),
+                              const SizedBox(width: StitchSpacing.sm),
+                              Expanded(
+                                child: StitchButton(
+                                  label: 'Approve quote',
+                                  variant: StitchButtonVariant.primary,
+                                  onPressed:
+                                      _busy ? null : () => _transition('approve'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ] else if (job.status == JobStatus.arrived) ...[
+                          const SizedBox(height: StitchSpacing.sm),
+                          StitchButton(
+                            label: 'Cancel and pay fee',
+                            icon: Icons.cancel_outlined,
+                            variant: StitchButtonVariant.dangerOutline,
+                            onPressed: () => context.push(
+                              '/customer/cancel-fee/${widget.jobId}',
                             ),
                           ),
-                        if (job.status == JobStatus.completed &&
-                            job.paymentStatus == PaymentStatus.pending)
-                          VButton(
-                            label: 'Pay now',
-                            icon: Icons.payment_outlined,
+                        ] else if (job.status == JobStatus.completed) ...[
+                          const SizedBox(height: StitchSpacing.sm),
+                          StitchButton(
+                            label: 'Proceed to payment',
+                            icon: Icons.payments_outlined,
+                            variant: StitchButtonVariant.primary,
                             onPressed: () =>
                                 context.push(AppRoutes.payment, extra: job),
                           ),
+                        ],
                       ],
                     ),
                   ),
                 ),
               ],
             ),
+          ),
+        ],
+      ),
     );
   }
-}
 
-class _JobStep extends StatelessWidget {
-  const _JobStep({required this.label, required this.active});
-  final String label;
-  final bool active;
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: Column(
-      children: [
-        Icon(
-          active ? Icons.check_circle : Icons.circle_outlined,
-          size: 18,
-          color: active
-              ? context.vlinkColors.brandDeep
-              : context.vlinkColors.brandDeep.withAlpha(100),
+  Widget _buildAcceptedView(JobDetail job, AppSettings settings) {
+    final acceptedAt = job.acceptedAt;
+    final elapsed = acceptedAt == null
+        ? 0
+        : DateTime.now().toUtc().difference(acceptedAt.toUtc()).inSeconds;
+    final freeLeft = (settings.acceptWindowSeconds - elapsed).clamp(0, 600);
+
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Mechanic accepted',
+        subtitle: 'Job #${job.id.substring(0, 8)}',
+      ),
+      bottomBar: Padding(
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            StitchButton(
+              label: _busy ? 'Confirming...' : 'Confirm & track live',
+              icon: Icons.navigation_outlined,
+              minHeight: StitchSizes.primaryButtonHeight,
+              onPressed: _busy ? null : () => _transition('confirm'),
+            ),
+            const SizedBox(height: StitchSpacing.sm),
+            StitchButton(
+              label: freeLeft > 0
+                  ? 'Cancel free (0:${freeLeft.toString().padLeft(2, '0')})'
+                  : 'Cancel request',
+              icon: Icons.close,
+              variant: StitchButtonVariant.dangerOutline,
+              onPressed: () async {
+                final repo = ref.read(requestRepositoryProvider);
+                if (repo == null) return;
+                setState(() => _busy = true);
+                await repo.cancelJob(
+                  widget.jobId,
+                  reason: 'customer_cancelled_before_arrival',
+                );
+                if (mounted) context.go(AppRoutes.customer);
+              },
+            ),
+          ],
         ),
-        const SizedBox(height: 3),
-        Text(label, style: Theme.of(context).textTheme.labelSmall),
-      ],
-    ),
-  );
-}
-
-class _JobStepLine extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: Divider(color: context.vlinkColors.brandDeep.withAlpha(100)),
-  );
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            StitchStatusBadge(
+              label: 'Mechanic accepted',
+              icon: Icons.check_circle,
+              backgroundColor: StitchColors.successContainer,
+              foregroundColor: StitchColors.onSuccessContainer,
+            ),
+            const SizedBox(height: StitchSpacing.md),
+            Text(
+              'Your mechanic is getting ready',
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+            const SizedBox(height: StitchSpacing.xs),
+            Text(
+              job.pickupAddress ?? 'Pickup pin confirmed',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: StitchSpacing.lg),
+            StitchCard(
+              padding: const EdgeInsets.all(StitchSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              job.requiresQuote
+                                  ? 'Inspection quote'
+                                  : 'Agreed price',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                            Text(
+                              job.agreedPrice != null
+                                  ? VLinkFormatters.inr(job.agreedPrice!)
+                                  : 'After inspection',
+                              style: Theme.of(context).textTheme.headlineMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (job.routeDistanceKm != null)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'Distance',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                            Text(
+                              '${job.routeDistanceKm!.toStringAsFixed(1)} km',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: StitchSpacing.md),
+                  StitchButton(
+                    label: 'Message mechanic',
+                    icon: Icons.chat_bubble_outline,
+                    variant: StitchButtonVariant.secondary,
+                    onPressed: () =>
+                        context.push('/job/${widget.jobId}/chat'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
