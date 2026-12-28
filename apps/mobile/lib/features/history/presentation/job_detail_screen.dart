@@ -2,17 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
 class JobDetailScreen extends ConsumerStatefulWidget {
   const JobDetailScreen({super.key, required this.jobId});
+
   final String jobId;
+
   @override
   ConsumerState<JobDetailScreen> createState() => _JobDetailScreenState();
 }
 
 class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
   JobDetail? job;
+
   @override
   void initState() {
     super.initState();
@@ -31,81 +36,126 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
   Widget build(BuildContext context) {
     final current = job;
     if (current == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const StitchScaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
     }
-    return VScaffold(
-      title: 'Job detail',
-      actions: [
-        IconButton(
+
+    final isDone = current.status == JobStatus.completed ||
+        current.status == JobStatus.paid;
+    final isCancelled = current.status == JobStatus.cancelled ||
+        current.status == JobStatus.expired;
+
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Service receipt',
+        subtitle: 'Job #${current.id.substring(0, 8)}',
+        onBack: () => context.pop(),
+        trailing: StitchIconButton(
+          icon: Icons.refresh_outlined,
           tooltip: 'Refresh',
+          size: StitchSizes.headerIconButton,
           onPressed: load,
-          icon: const Icon(Icons.refresh_outlined),
         ),
-      ],
-      children: [
-        VOverline('Receipt', icon: Icons.receipt_long_outlined),
-        const SizedBox(height: 10),
-        VCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Job ${current.id.substring(0, 8)}',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 10),
-              VStatusChip(
-                current.status == JobStatus.completed
-                    ? VStatus.completed
-                    : current.status == JobStatus.cancelled
-                    ? VStatus.cancelled
-                    : VStatus.info,
-                label: current.status.wireValue,
-              ),
-              const SizedBox(height: 12),
-              Text(current.pickupAddress ?? 'Pickup location not available'),
-            ],
-          ),
-        ),
-        const VSectionTitle('Payment'),
-        VCard(
-          child: Row(
-            children: [
-              Expanded(child: Text('Payment status')),
-              VStatusChip(
-                current.paymentStatus == PaymentStatus.paid
-                    ? VStatus.completed
-                    : VStatus.pending,
-                label: current.paymentStatus.wireValue,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        VCard(
-          child: Row(
-            children: [
-              Expanded(child: Text('Total')),
-              Text(
-                VLinkFormatters.inr(
-                  current.finalAmount ?? current.agreedPrice ?? 0,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        children: [
+          StitchCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    StitchStatusBadge(
+                      label: current.status.wireValue,
+                      backgroundColor: isDone
+                          ? StitchColors.successContainer
+                          : isCancelled
+                              ? StitchColors.dangerContainer
+                              : StitchColors.primaryContainer,
+                      foregroundColor: isDone
+                          ? StitchColors.onSuccessContainer
+                          : isCancelled
+                              ? StitchColors.onDangerContainer
+                              : StitchColors.onPrimaryContainer,
+                    ),
+                    const Spacer(),
+                    if (current.createdAt != null)
+                      Text(
+                        VLinkFormatters.dateTimeIst(current.createdAt!),
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                  ],
                 ),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ],
+                const SizedBox(height: StitchSpacing.md),
+                Text(
+                  current.pickupAddress ?? 'Pickup location not available',
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+              ],
+            ),
           ),
-        ),
-        if (current.paymentStatus == PaymentStatus.paid) ...[
-          const SizedBox(height: 16),
-          VButton(
-            label: 'Rate service',
-            icon: Icons.star_outline,
-            onPressed: () => context.push('/review/${current.id}'),
+          const SizedBox(height: StitchSpacing.lg),
+          Text('Payment', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: StitchSpacing.sm),
+          StitchCard(
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    const Expanded(child: Text('Payment status')),
+                    StitchStatusBadge(
+                      label: current.paymentStatus.wireValue,
+                      backgroundColor:
+                          current.paymentStatus == PaymentStatus.paid
+                              ? StitchColors.successContainer
+                              : StitchColors.warningContainer,
+                      foregroundColor:
+                          current.paymentStatus == PaymentStatus.paid
+                              ? StitchColors.onSuccessContainer
+                              : StitchColors.onWarningContainer,
+                    ),
+                  ],
+                ),
+                const Divider(height: StitchSpacing.lg),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Total',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    Text(
+                      VLinkFormatters.inr(
+                        current.finalAmount ?? current.agreedPrice ?? 0,
+                      ),
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (current.paymentStatus == PaymentStatus.paid) ...[
+            const SizedBox(height: StitchSpacing.lg),
+            StitchButton(
+              label: 'Rate service',
+              icon: Icons.star_outline,
+              minHeight: StitchSizes.primaryButtonHeight,
+              onPressed: () => context.push('/review/${current.id}'),
+            ),
+          ],
+          const SizedBox(height: StitchSpacing.sm),
+          StitchButton(
+            label: 'Report a problem',
+            icon: Icons.flag_outlined,
+            variant: StitchButtonVariant.secondary,
+            onPressed: () => context.push('/job/${current.id}/report'),
           ),
         ],
-        const SizedBox(height: 10),
-        VButton(label: 'Report a problem', icon: Icons.flag_outlined, kind: VButtonKind.outline, onPressed: () => context.push('/job/${current.id}/report')),
-      ],
+      ),
     );
   }
 }

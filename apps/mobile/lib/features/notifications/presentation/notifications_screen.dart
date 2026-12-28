@@ -2,12 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
+import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 
+/// Notifications screen matching `Notifications.html` & `Partner Notifications.html`.
 class NotificationsScreen extends ConsumerStatefulWidget {
   const NotificationsScreen({super.key});
+
   @override
   ConsumerState<NotificationsScreen> createState() =>
       _NotificationsScreenState();
@@ -16,6 +22,7 @@ class NotificationsScreen extends ConsumerStatefulWidget {
 class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   List<AppNotification> items = const [];
   RealtimeChannel? channel;
+
   @override
   void initState() {
     super.initState();
@@ -34,7 +41,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         .limit(50);
     if (!mounted) return;
     setState(() => items = rows.map(AppNotification.fromJson).toList());
-    channel = client
+    channel ??= client
         .channel('notifications_${user.id}')
         .onPostgresChanges(
           event: PostgresChangeEvent.insert,
@@ -69,76 +76,118 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final unread = items.where((item) => !item.isRead).length;
-    return VScaffold(
-      title: 'Notifications',
-      actions: [
-        IconButton(
-          tooltip: 'Refresh notifications',
+    final isPartner = ref.watch(sessionControllerProvider).mechanic != null;
+
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: isPartner ? 'Partner notifications' : 'Notifications',
+        subtitle: unread == 0 ? 'All caught up' : '$unread unread',
+        onBack: () => context.pop(),
+        trailing: StitchIconButton(
+          icon: Icons.refresh_outlined,
+          tooltip: 'Refresh',
+          size: StitchSizes.headerIconButton,
           onPressed: load,
-          icon: const Icon(Icons.refresh_outlined),
         ),
-      ],
-      children: [
-        VOverline(
-          unread == 0 ? 'All caught up' : '$unread unread',
-          icon: unread == 0 ? Icons.check_circle_outline : Icons.mark_email_unread_outlined,
-        ),
-        const SizedBox(height: 12),
-        if (items.isEmpty)
-          const VCard(
-            child: VEmptyState(
-              icon: Icons.notifications_none_outlined,
-              title: 'No notifications yet',
-              message: 'Job updates, messages, and account alerts will appear here.',
-            ),
-          )
-        else
-          for (final item in items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: VCard(
-                color: item.isRead
-                    ? null
-                    : Theme.of(context).colorScheme.secondaryContainer.withAlpha(90),
-                onTap: () => markRead(item),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      item.isRead ? Icons.notifications_none : Icons.notifications_active,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(item.title, style: Theme.of(context).textTheme.titleSmall),
-                          if (item.body?.isNotEmpty == true) ...[
-                            const SizedBox(height: 4),
-                            Text(item.body!, style: Theme.of(context).textTheme.bodyMedium),
-                          ],
-                        ],
+      ),
+      body: items.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+                child: StitchCard(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.notifications_none_outlined,
+                        size: 40,
+                        color: StitchColors.onSurfaceMuted,
                       ),
-                    ),
-                    if (!item.isRead)
-                      Semantics(
-                        label: 'Unread',
-                        child: Container(
-                          width: 9,
-                          height: 9,
-                          margin: const EdgeInsets.only(top: 5),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
+                      const SizedBox(height: StitchSpacing.md),
+                      Text(
+                        'No notifications yet',
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                  ],
+                      const SizedBox(height: StitchSpacing.xs),
+                      Text(
+                        'Job updates, messages, and account alerts will appear here.',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
                 ),
               ),
+            )
+          : ListView.separated(
+              padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+              itemCount: items.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(height: StitchSpacing.sm),
+              itemBuilder: (context, index) {
+                final item = items[index];
+                return StitchCard(
+                  backgroundColor: item.isRead
+                      ? StitchColors.card
+                      : StitchColors.primaryContainer,
+                  borderColor: item.isRead
+                      ? StitchColors.outlineVariant
+                      : StitchColors.onPrimary,
+                  onTap: () => markRead(item),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: item.isRead
+                              ? StitchColors.surfaceSubtle
+                              : StitchColors.card,
+                          borderRadius: BorderRadius.circular(StitchRadii.md),
+                        ),
+                        child: Icon(
+                          item.isRead
+                              ? Icons.notifications_none
+                              : Icons.notifications_active_outlined,
+                          color: StitchColors.onSurface,
+                        ),
+                      ),
+                      const SizedBox(width: StitchSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    item.title,
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                ),
+                                Text(
+                                  VLinkFormatters.timeIst(item.createdAt),
+                                  style: Theme.of(context).textTheme.labelSmall,
+                                ),
+                              ],
+                            ),
+                            if (item.body?.isNotEmpty == true) ...[
+                              const SizedBox(height: StitchSpacing.xs),
+                              Text(
+                                item.body!,
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
-      ],
     );
   }
 }

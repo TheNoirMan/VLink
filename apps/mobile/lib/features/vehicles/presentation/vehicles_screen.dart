@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 import 'package:vlink_mobile/features/vehicles/data/vehicle_repository.dart';
 
-/// C5 Vehicles CRUD screen.
+/// Vehicles CRUD screen styled with Stitch tokens.
 class VehiclesScreen extends ConsumerStatefulWidget {
   const VehiclesScreen({super.key, this.onVehicleSelected});
 
@@ -19,6 +22,12 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
     final saved = await showModalBottomSheet<Vehicle>(
       context: context,
       isScrollControlled: true,
+      backgroundColor: StitchColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(StitchRadii.lg),
+        ),
+      ),
       builder: (ctx) => _VehicleEditorSheet(existing: existing),
     );
     if (saved != null) {
@@ -31,14 +40,24 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
 
   Future<void> _deleteVehicle(Vehicle vehicle) async {
     final l10n = VLinkLocalizations.of(context);
-    final ok = await showConfirmDialog(
-      context,
-      title: l10n.deleteVehicle,
-      message: l10n.deleteVehicleConfirm,
-      confirmLabel: l10n.delete,
-      destructive: true,
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.deleteVehicle),
+        content: Text(l10n.deleteVehicleConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
     );
-    if (!ok || !mounted) return;
+    if (ok != true || !mounted) return;
     final repo = ref.read(vehicleRepositoryProvider);
     if (repo == null) return;
     final res = await repo.deleteVehicle(vehicle.id);
@@ -55,86 +74,135 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
-    final colors = context.vlinkColors;
     final vehiclesAsync = ref.watch(myVehiclesProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.vehiclesTitle)),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: colors.brand,
-        foregroundColor: colors.brandInk,
-        onPressed: () => _openEditor(),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.addVehicle),
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: l10n.vehiclesTitle,
+        subtitle: 'Choose or manage your saved vehicles',
+        onBack: () => context.pop(),
+      ),
+      bottomBar: Padding(
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: StitchButton(
+          label: l10n.addVehicle,
+          icon: Icons.add,
+          minHeight: StitchSizes.primaryButtonHeight,
+          onPressed: () => _openEditor(),
+        ),
       ),
       body: vehiclesAsync.when(
-        loading: () =>
-            Center(child: CircularProgressIndicator(color: colors.brandDeep)),
-        error: (err, _) => ErrorState(
-          message: localizeAppError(AppError.fromException(err), l10n),
-          onRetry: () => ref.invalidate(myVehiclesProvider),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (err, _) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+            child: StitchCard(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(localizeAppError(AppError.fromException(err), l10n)),
+                  const SizedBox(height: StitchSpacing.md),
+                  StitchButton(
+                    label: 'Retry',
+                    onPressed: () => ref.invalidate(myVehiclesProvider),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
         data: (vehicles) {
           if (vehicles.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.all(20),
-              child: VCard(
-                child: VEmptyState(
-                  icon: Icons.directions_car_outlined,
-                  title: l10n.noVehiclesTitle,
-                  message: l10n.noVehiclesSubtitle,
-                  action: VButton(
-                    label: l10n.addVehicle,
-                    icon: Icons.add,
-                    onPressed: () => _openEditor(),
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+                child: StitchCard(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.directions_car_outlined,
+                        size: 40,
+                        color: StitchColors.onSurfaceMuted,
+                      ),
+                      const SizedBox(height: StitchSpacing.md),
+                      Text(
+                        l10n.noVehiclesTitle,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: StitchSpacing.xs),
+                      Text(
+                        l10n.noVehiclesSubtitle,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
                   ),
                 ),
               ),
             );
           }
           return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+            padding: const EdgeInsets.all(StitchSpacing.pageMargin),
             itemCount: vehicles.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: StitchSpacing.sm),
             itemBuilder: (context, index) {
               final v = vehicles[index];
-              return VCard(
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: CircleAvatar(
-                    backgroundColor: colors.brandTint,
-                    child: Icon(
-                      v.type == VehicleType.bike
-                          ? Icons.two_wheeler
-                          : Icons.directions_car,
-                      color: colors.brandDeep,
+              return StitchCard(
+                onTap: widget.onVehicleSelected != null
+                    ? () => widget.onVehicleSelected!(v)
+                    : () => _openEditor(v),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: StitchColors.primaryContainer,
+                        borderRadius: BorderRadius.circular(StitchRadii.md),
+                      ),
+                      child: Icon(
+                        v.type == VehicleType.bike
+                            ? Icons.two_wheeler
+                            : Icons.directions_car,
+                        color: StitchColors.onPrimaryContainer,
+                      ),
                     ),
-                  ),
-                  title: Text(v.displayLabel),
-                  subtitle: Text(
-                    v.type == VehicleType.bike
-                        ? l10n.vehicleBike
-                        : l10n.vehicleCar,
-                  ),
-                  onTap: widget.onVehicleSelected != null
-                      ? () => widget.onVehicleSelected!(v)
-                      : () => _openEditor(v),
-                  trailing: PopupMenuButton<String>(
-                    onSelected: (action) {
-                      if (action == 'edit') _openEditor(v);
-                      if (action == 'delete') _deleteVehicle(v);
-                    },
-                    itemBuilder: (_) => [
-                      PopupMenuItem(
-                        value: 'edit',
-                        child: Text(l10n.editVehicle),
+                    const SizedBox(width: StitchSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            v.displayLabel,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          Text(
+                            v.type == VehicleType.bike
+                                ? l10n.vehicleBike
+                                : l10n.vehicleCar,
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                        ],
                       ),
-                      PopupMenuItem(
-                        value: 'delete',
-                        child: Text(l10n.deleteVehicle),
-                      ),
-                    ],
-                  ),
+                    ),
+                    PopupMenuButton<String>(
+                      onSelected: (action) {
+                        if (action == 'edit') _openEditor(v);
+                        if (action == 'delete') _deleteVehicle(v);
+                      },
+                      itemBuilder: (_) => [
+                        PopupMenuItem(
+                          value: 'edit',
+                          child: Text(l10n.editVehicle),
+                        ),
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(l10n.deleteVehicle),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               );
             },
@@ -227,11 +295,15 @@ class _VehicleEditorSheetState extends ConsumerState<_VehicleEditorSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
-    final colors = context.vlinkColors;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + bottomInset),
+      padding: EdgeInsets.fromLTRB(
+        StitchSpacing.xl,
+        StitchSpacing.xl,
+        StitchSpacing.xl,
+        StitchSpacing.xl + bottomInset,
+      ),
       child: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -243,12 +315,7 @@ class _VehicleEditorSheetState extends ConsumerState<_VehicleEditorSheet> {
                 widget.existing == null ? l10n.addVehicle : l10n.editVehicle,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: 16),
-              Text(
-                l10n.vehicleTypeLabel,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-              const SizedBox(height: 8),
+              const SizedBox(height: StitchSpacing.lg),
               SegmentedButton<VehicleType>(
                 segments: [
                   ButtonSegment(
@@ -265,42 +332,45 @@ class _VehicleEditorSheetState extends ConsumerState<_VehicleEditorSheet> {
                 selected: {_type},
                 onSelectionChanged: (sel) => setState(() => _type = sel.first),
               ),
-              const SizedBox(height: 14),
-              LabeledTextField(
+              const SizedBox(height: StitchSpacing.md),
+              StitchTextField(
                 label: l10n.makeLabel,
                 controller: _makeCtrl,
                 hintText: l10n.makeHint,
-                textInputAction: TextInputAction.next,
                 validator: (v) =>
                     (v?.trim().isEmpty ?? true) ? l10n.makeHint : null,
               ),
-              const SizedBox(height: 12),
-              LabeledTextField(
+              const SizedBox(height: StitchSpacing.md),
+              StitchTextField(
                 label: l10n.modelLabel,
                 controller: _modelCtrl,
                 hintText: l10n.modelHint,
-                textInputAction: TextInputAction.next,
                 validator: (v) =>
                     (v?.trim().isEmpty ?? true) ? l10n.modelHint : null,
               ),
-              const SizedBox(height: 12),
-              LabeledTextField(
+              const SizedBox(height: StitchSpacing.md),
+              StitchTextField(
                 label: l10n.regNumberLabel,
                 controller: _regCtrl,
                 hintText: l10n.regNumberHint,
-                textInputAction: TextInputAction.done,
                 validator: (v) =>
                     (v?.trim().length ?? 0) < 4 ? l10n.regNumberHint : null,
               ),
               if (_errorText != null) ...[
-                const SizedBox(height: 12),
-                Text(_errorText!, style: TextStyle(color: colors.error)),
+                const SizedBox(height: StitchSpacing.md),
+                Text(
+                  _errorText!,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelMedium
+                      ?.copyWith(color: StitchColors.danger),
+                ),
               ],
-              const SizedBox(height: 20),
-              PrimaryButton(
-                label: l10n.save,
-                isLoading: _saving,
-                onPressed: _save,
+              const SizedBox(height: StitchSpacing.xl),
+              StitchButton(
+                label: _saving ? 'Saving...' : l10n.save,
+                minHeight: StitchSizes.primaryButtonHeight,
+                onPressed: _saving ? null : _save,
               ),
             ],
           ),

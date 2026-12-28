@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
+import 'package:vlink_mobile/core/theme/vlink_stitch_theme.dart';
+import 'package:vlink_mobile/core/widgets/stitch_widgets.dart';
 
-/// C3 Complete Profile screen: required full name and 10-digit Indian mobile.
+/// Complete/Edit Profile screen matching `EditProfile.html`.
 class CompleteProfileScreen extends ConsumerStatefulWidget {
   const CompleteProfileScreen({super.key});
 
@@ -50,7 +53,10 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
 
     if (!mounted) return;
     result.when(
-      ok: (_) => setState(() => _saving = false),
+      ok: (_) {
+        setState(() => _saving = false);
+        if (context.canPop()) context.pop();
+      },
       err: (error) {
         final l10n = VLinkLocalizations.of(context);
         setState(() {
@@ -65,124 +71,113 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
     final profile = ref.watch(sessionControllerProvider).profile;
-    final colors = context.vlinkColors;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.completeProfileTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.signOut,
-            icon: const Icon(Icons.logout),
-            onPressed: () =>
-                ref.read(sessionControllerProvider.notifier).signOut(),
-          ),
-        ],
+    return StitchScaffold(
+      header: StitchStickyHeader(
+        title: 'Edit profile',
+        subtitle: 'Keep your contact details up to date',
+        onBack: context.canPop() ? () => context.pop() : null,
+        trailing: StitchIconButton(
+          icon: Icons.logout,
+          tooltip: l10n.signOut,
+          size: StitchSizes.headerIconButton,
+          onPressed: () =>
+              ref.read(sessionControllerProvider.notifier).signOut(),
+        ),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      VOverline('Profile details', icon: Icons.person_outline),
-                      const SizedBox(height: 12),
-                      Row(
+      bottomBar: Container(
+        decoration: const BoxDecoration(
+          color: StitchColors.surface,
+          border: Border(top: BorderSide(color: StitchColors.outlineVariant)),
+        ),
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: StitchButton(
+          label: _saving ? 'Saving...' : l10n.saveAndContinue,
+          minHeight: StitchSizes.primaryButtonHeight,
+          onPressed: _saving ? null : _submit,
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(StitchSpacing.pageMargin),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              StitchCard(
+                child: Row(
+                  children: [
+                    VAvatar(
+                      name: _nameController.text.isNotEmpty
+                          ? _nameController.text
+                          : (profile?.fullName ?? 'VLink'),
+                      size: 56,
+                      verified: true,
+                    ),
+                    const SizedBox(width: StitchSpacing.lg),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          AvatarWithFallback(
-                            imageUrl: profile?.avatarUrl,
-                            name: _nameController.text.isNotEmpty
-                                ? _nameController.text
-                                : profile?.fullName,
-                            radius: 28,
+                          Text(
+                            profile?.email ?? 'Account email',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (profile?.email != null) ...[
-                                  Text(
-                                    l10n.emailLabel,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge,
-                                  ),
-                                  Text(
-                                    profile!.email!,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .bodyMedium,
-                                  ),
-                                ],
-                              ],
-                            ),
+                          const SizedBox(height: StitchSpacing.xs),
+                          Text(
+                            l10n.completeProfileSubtitle,
+                            style: Theme.of(context).textTheme.labelSmall,
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
-                      Text(
-                        l10n.completeProfileSubtitle,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                      const SizedBox(height: 10),
-                      VStatusChip(VStatus.info, label: 'Required to continue'),
-                      const SizedBox(height: 20),
-                      LabeledTextField(
-                        label: l10n.fullNameLabel,
-                        controller: _nameController,
-                        hintText: l10n.fullNameHint,
-                        textInputAction: TextInputAction.next,
-                        validator: (val) => VLinkValidators.isValidName(val)
-                            ? null
-                            : l10n.fullNameRequired,
-                      ),
-                      const SizedBox(height: 16),
-                      LabeledTextField(
-                        label: l10n.phoneLabel,
-                        controller: _phoneController,
-                        hintText: l10n.phoneHint,
-                        prefixText: '+91 ',
-                        maxLength: 14,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.done,
-                        validator: (val) =>
-                            VLinkValidators.isValidIndianPhone(val)
-                            ? null
-                            : l10n.phoneInvalid,
-                      ),
-                      if (_submitError != null) ...[
-                        const SizedBox(height: 16),
-                        VCard(
-                          color: colors.error.withAlpha(20),
-                          child: Row(
-                            children: [
-                              Icon(Icons.error_outline, color: colors.error),
-                              const SizedBox(width: 10),
-                              Expanded(child: Text(_submitError!, style: TextStyle(color: colors.error))),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: PrimaryButton(
-                label: l10n.saveAndContinue,
-                isLoading: _saving,
-                onPressed: _submit,
+              const SizedBox(height: StitchSpacing.lg),
+              StitchCard(
+                child: Column(
+                  children: [
+                    StitchTextField(
+                      label: l10n.fullNameLabel,
+                      controller: _nameController,
+                      hintText: l10n.fullNameHint,
+                      validator: (val) => VLinkValidators.isValidName(val)
+                          ? null
+                          : l10n.fullNameRequired,
+                    ),
+                    const SizedBox(height: StitchSpacing.md),
+                    StitchTextField(
+                      label: l10n.phoneLabel,
+                      controller: _phoneController,
+                      hintText: l10n.phoneHint,
+                      keyboardType: TextInputType.phone,
+                      prefixIcon: Icons.call_outlined,
+                      validator: (val) =>
+                          VLinkValidators.isValidIndianPhone(val)
+                              ? null
+                              : l10n.phoneInvalid,
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              if (_submitError != null) ...[
+                const SizedBox(height: StitchSpacing.lg),
+                StitchCard(
+                  backgroundColor: StitchColors.dangerContainer,
+                  borderColor: StitchColors.danger,
+                  child: Text(
+                    _submitError!,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: StitchColors.onDangerContainer,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
